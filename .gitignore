@@ -4,3 +4,7 @@ data/.llm_daily_usage.json
 __pycache__/
 *.pyc
 .env
+
+# Lokala editorinställningar (maskinspecifika sökvägar och
+# permission-listor). Delas inte.
+.claude/settings.local.json
