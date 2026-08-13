@@ -15,3 +15,6 @@ __pycache__/
 # Lokala editorinställningar (maskinspecifika sökvägar och
 # permission-listor). Delas inte.
 .claude/settings.local.json
+
+# Graphify knowledge-graph build output
+graphify-out/
