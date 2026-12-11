@@ -19,3 +19,7 @@ graphify-out/
 # Interna granskningsprotokoll inför publicering. Arbetsmaterial, inte
 # något besökare i repot har nytta av.
 PRE_PUBLISH_REVIEW.md
+
+# Local development settings
+.cursor/
+.claude/
