@@ -54,7 +54,7 @@ def load_allow(root):
     path = os.path.join(root, ".provenance-allow")
     if not os.path.exists(path):
         return None
-    pats = [l.strip() for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")]
+    pats = [line.strip() for line in open(path, encoding="utf-8") if line.strip() and not line.startswith("#")]
     return re.compile("|".join(pats)) if pats else None
 
 
