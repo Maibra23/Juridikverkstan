@@ -72,9 +72,12 @@ Fyll i din nyckel:
 HF_TOKEN = "hf_..."
 
 # Valfritt.
-LLM_MODEL = "Qwen/Qwen3-8B"     # eller "Qwen/Qwen3-14B"
 LLM_DAILY_CAP = "300"           # delat dagstak för antalet anrop
 ```
+
+Modellen är fast: Qwen3-14B hos DeepInfra, med Qwen3-Next-80B-A3B-Instruct som
+reserv om 14B inte svarar, samma uppsättning som ekonomistyrning och
+Redovisningsakademin. `LLM_MODEL` och `LLM_PROVIDER` läses inte längre.
 
 Skapa nyckeln under [Access Tokens](https://huggingface.co/settings/tokens) och
 ge den enbart behörigheten *Make calls to Inference Providers*. Filen

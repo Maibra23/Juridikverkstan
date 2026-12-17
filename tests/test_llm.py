@@ -1,9 +1,10 @@
 """Tester för utils.llm.
 
-Täcker tokenupplösning, modellnormalisering, <think>-strippning,
-prompt-hashning, sessionstak (nya hashar debiteras, cacheträffar inte)
-och felhierarkin LLMUnavailableError/LLMSessionCapError/LLMDailyCapError.
-Undviker riktiga nätverksanrop; InferenceClient exercerar vi inte här.
+Täcker tokenupplösning, modellkedjan och routningen till DeepInfra,
+<think>-strippning, prompt-hashning, sessionstak (nya hashar debiteras,
+cacheträffar inte) och felhierarkin
+LLMUnavailableError/LLMSessionCapError/LLMDailyCapError. Undviker riktiga
+nätverksanrop; InferenceClient ersätts med en fejk.
 """
 
 from __future__ import annotations
@@ -11,18 +12,18 @@ from __future__ import annotations
 import pytest
 
 from utils.llm import (
-    ALTERNATIVE_MODEL,
     DEFAULT_MODEL,
     DEFAULT_PROVIDER,
+    FALLBACK_MODEL,
+    MODEL_CHAIN,
     SESSION_CALL_CAP,
-    SUPPORTED_MODELS,
     LLMUnavailableError,
     _strip_think_tags,
     get_active_model,
     get_hf_token,
     get_llm_config,
     is_llm_available,
-    normalize_model,
+    routed_model,
     verify_lagrum,
 )
 
@@ -58,52 +59,117 @@ def test_get_llm_config_defaults(monkeypatch):
     assert config.provider == DEFAULT_PROVIDER
 
 
-def test_get_llm_config_from_env(monkeypatch):
+def test_get_llm_config_ignores_old_model_and_provider_settings(monkeypatch):
     monkeypatch.setenv("HF_TOKEN", "hf_x")
-    monkeypatch.setenv("LLM_MODEL", "Qwen/Qwen3-14B")
-    monkeypatch.setenv("LLM_PROVIDER", "together")
+    monkeypatch.setenv("LLM_MODEL", "Qwen/Qwen3-8B")
+    monkeypatch.setenv("LLM_PROVIDER", "featherless-ai")
     config = get_llm_config()
     assert config.token == "hf_x"
-    assert config.model == ALTERNATIVE_MODEL
-    assert config.provider == "together"
+    assert config.model == DEFAULT_MODEL
+    assert config.provider == DEFAULT_PROVIDER
 
 
-# --- Modellval --------------------------------------------------------------
+# --- Modellkedja och provider -----------------------------------------------
 
-def test_supported_models_are_the_two_qwen_variants():
-    assert SUPPORTED_MODELS == (DEFAULT_MODEL, ALTERNATIVE_MODEL)
-    assert DEFAULT_MODEL == "Qwen/Qwen3-8B"
-    assert ALTERNATIVE_MODEL == "Qwen/Qwen3-14B"
-
-
-def test_normalize_model_accepts_full_and_short_names():
-    assert normalize_model("Qwen/Qwen3-8B") == DEFAULT_MODEL
-    assert normalize_model("Qwen3-14B") == ALTERNATIVE_MODEL
-    assert normalize_model("qwen3-14b") == ALTERNATIVE_MODEL
-    assert normalize_model("Qwen/Qwen3-32B") is None
-    assert normalize_model(None) is None
-
-
-def test_unsupported_model_falls_back_to_default(monkeypatch):
-    monkeypatch.delenv("HF_TOKEN", raising=False)
-    monkeypatch.setenv("LLM_MODEL", "Qwen/Qwen3-32B")
+def test_models_and_provider_match_the_other_apps():
+    assert DEFAULT_MODEL == "Qwen/Qwen3-14B"
+    assert FALLBACK_MODEL == "Qwen/Qwen3-Next-80B-A3B-Instruct"
+    assert MODEL_CHAIN == (DEFAULT_MODEL, FALLBACK_MODEL)
+    assert DEFAULT_PROVIDER == "deepinfra"
     assert get_active_model() == DEFAULT_MODEL
-    assert get_llm_config().model == DEFAULT_MODEL
 
 
-def test_active_model_uses_alternative_when_configured(monkeypatch):
-    monkeypatch.setenv("LLM_MODEL", "Qwen3-14B")
-    assert get_active_model() == ALTERNATIVE_MODEL
+def test_routed_model():
+    assert routed_model(DEFAULT_MODEL) == "Qwen/Qwen3-14B:deepinfra"
+    assert routed_model(FALLBACK_MODEL) == "Qwen/Qwen3-Next-80B-A3B-Instruct:deepinfra"
+    assert routed_model("Qwen/Qwen3-14B:together") == "Qwen/Qwen3-14B:together"
 
 
-def test_session_override_takes_precedence(monkeypatch):
-    import streamlit as st
+class _Svar:
+    def __init__(self, text: str) -> None:
+        message = type("M", (), {"content": text})()
+        self.choices = [type("C", (), {"message": message})()]
 
-    from utils.llm import MODEL_SESSION_KEY
 
-    monkeypatch.setenv("LLM_MODEL", DEFAULT_MODEL)
-    monkeypatch.setattr(st, "session_state", {MODEL_SESSION_KEY: ALTERNATIVE_MODEL})
-    assert get_active_model() == ALTERNATIVE_MODEL
+class _HttpFel(Exception):
+    def __init__(self, status: int) -> None:
+        super().__init__(f"HTTP {status}")
+        self.response = type("R", (), {"status_code": status})()
+
+
+class _FejkRouter:
+    def __init__(self, fel: dict[str, Exception] | None = None) -> None:
+        self.fel = fel or {}
+        self.modeller: list[str] = []
+        self.meddelanden: list[str] = []
+
+    def chat_completion(self, *, messages, model, **_kwargs):
+        self.modeller.append(model)
+        self.meddelanden.append(messages[-1]["content"])
+        if model in self.fel:
+            raise self.fel[model]
+        return _Svar(f"svar från {model}")
+
+
+PRIMAR = "Qwen/Qwen3-14B:deepinfra"
+RESERV = "Qwen/Qwen3-Next-80B-A3B-Instruct:deepinfra"
+
+
+def _klient(router: _FejkRouter):
+    from utils.llm import LLMClient
+
+    klient = LLMClient(token="hf_x")
+    klient._client = router
+    return klient
+
+
+def test_client_uses_the_router(monkeypatch):
+    import huggingface_hub
+
+    from utils.llm import ROUTER_URL, LLMClient
+
+    installningar: dict = {}
+
+    class _Fangad:
+        def __init__(self, **kwargs):
+            installningar.update(kwargs)
+
+    monkeypatch.setattr(huggingface_hub, "InferenceClient", _Fangad)
+    LLMClient(token="hf_x")
+    assert installningar["base_url"] == ROUTER_URL
+    assert installningar["api_key"] == "hf_x"
+
+
+def test_chat_goes_to_the_default_model_first(monkeypatch):
+    monkeypatch.delenv("LLM_THINKING", raising=False)
+    router = _FejkRouter()
+    assert _klient(router).chat("sys", "fråga") == f"svar från {PRIMAR}"
+    assert router.modeller == [PRIMAR]
+
+
+def test_chat_falls_back_when_the_default_model_fails(monkeypatch):
+    monkeypatch.delenv("LLM_THINKING", raising=False)
+    router = _FejkRouter({PRIMAR: _HttpFel(400)})
+    assert _klient(router).chat("sys", "fråga") == f"svar från {RESERV}"
+    assert router.modeller == [PRIMAR, RESERV]
+    # Instruct-reserven tänker aldrig och får ingen /no_think-växel.
+    assert router.meddelanden[0].endswith("/no_think")
+    assert router.meddelanden[1] == "fråga"
+
+
+@pytest.mark.parametrize("status", [401, 402, 403])
+def test_chat_does_not_fall_back_on_a_token_error(status):
+    router = _FejkRouter({PRIMAR: _HttpFel(status)})
+    with pytest.raises(LLMUnavailableError):
+        _klient(router).chat("sys", "fråga")
+    assert router.modeller == [PRIMAR]
+
+
+def test_chat_raises_when_every_model_fails():
+    router = _FejkRouter({PRIMAR: _HttpFel(500), RESERV: _HttpFel(500)})
+    with pytest.raises(LLMUnavailableError):
+        _klient(router).chat("sys", "fråga")
+    assert router.modeller == [PRIMAR, RESERV]
 
 
 # --- <think>-strippning -----------------------------------------------------

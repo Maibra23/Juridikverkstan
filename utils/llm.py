@@ -1,9 +1,11 @@
 """LLM-klient för Hugging Face Inference Providers.
 
 Centraliserar all LLM-åtkomst för appen. Ansvarar för:
-- Läsning av HF_TOKEN och modellval från st.secrets eller miljövariabler
+- Läsning av HF_TOKEN från st.secrets eller miljövariabler
 - LLMClient: tunt lager runt InferenceClient med chat och stream_chat,
-  inklusive strippning av Qwen3:s <think>-block
+  inklusive strippning av Qwen3:s <think>-block. Anropen går till DeepInfra
+  via Hugging Face-routern, till Qwen3-14B och vid fel till reservmodellen
+- Loggning av varje misslyckat anrop, så att orsaken syns i Streamlits logg
 - cached_chat: st.cache_data-cachad chatt, nyckelad på hash av
   systemprompt + användarprompt + parametrar + modell
 - Sessionstak (40 anrop) räknat i st.session_state; endast nya
@@ -18,6 +20,7 @@ i utils.lagrum. verify_lagrum här är en tunn delegering dit.
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import re
 from collections.abc import Iterator
@@ -31,16 +34,25 @@ try:
 except ImportError:
     pass
 
-DEFAULT_MODEL = "Qwen/Qwen3-8B"
-ALTERNATIVE_MODEL = "Qwen/Qwen3-14B"
-# Appen kör på exakt dessa två modeller: 8B som standard, 14B som
-# alternativ. Allt annat avvisas och faller tillbaka till standardmodellen.
-SUPPORTED_MODELS = (DEFAULT_MODEL, ALTERNATIVE_MODEL)
-# Session-state-nyckel för att byta modell i runtime utan att röra secrets
-# eller env. Sidopanelens modellväljare satte den tidigare; kontrollen togs
-# bort, men nyckeln och overridet fungerar fortfarande (t.ex. för tester).
-MODEL_SESSION_KEY = "llm_model"
-DEFAULT_PROVIDER = "auto"
+logger = logging.getLogger(__name__)
+
+# Samma modeller och provider som ekonomistyrning och Redovisningsakademin,
+# med den provider som Wraith använder. Båda är fasta: LLM_MODEL och
+# LLM_PROVIDER läses inte längre, så ingen secret kan flytta appen till en
+# modell som ingen provider serverar. Qwen3-8B, den tidigare standarden,
+# serveras inte längre av någon provider.
+DEFAULT_MODEL = "Qwen/Qwen3-14B"
+# Prövas när standardmodellen fallerar av något annat skäl än token eller
+# konto (se _INGEN_RESERV_STATUS), till exempel när providern slutar servera den.
+FALLBACK_MODEL = "Qwen/Qwen3-Next-80B-A3B-Instruct"
+MODEL_CHAIN = (DEFAULT_MODEL, FALLBACK_MODEL)
+DEFAULT_PROVIDER = "deepinfra"
+# Routerns OpenAI-kompatibla endpoint tar "modell:provider". huggingface_hub
+# saknar klient för deepinfra: provider="deepinfra" avvisas, och "auto" löser
+# Qwen3-14B till deepinfra och fallerar sedan på samma sätt i 0.x-versionerna.
+ROUTER_URL = "https://router.huggingface.co/v1"
+# Unauthorized, payment required, forbidden: en annan modell skulle fallera likadant.
+_INGEN_RESERV_STATUS = frozenset({401, 402, 403})
 DEFAULT_TIMEOUT = 60
 # Tutorsvaren är högst 400 ord (utils.prompts.MAX_SVARSLANGD_ORD), cirka 800
 # tokens på svenska. Taket ger marginal men hindrar att ett svar som skenar
@@ -65,10 +77,35 @@ def _tankande_pa() -> bool:
 
 
 def _utan_tankande(user_prompt: str, model: str) -> str:
-    """Lägg till Qwen3:s /no_think-växel sist i användarmeddelandet."""
-    if "qwen3" not in model.lower() or "/no_think" in user_prompt or _tankande_pa():
+    """Lägg till Qwen3:s /no_think-växel sist i användarmeddelandet.
+
+    Instruct-modeller som reservmodellen tänker aldrig och får prompten orörd.
+    """
+    namn = model.lower()
+    if (
+        "qwen3" not in namn
+        or "instruct" in namn
+        or "/no_think" in user_prompt
+        or _tankande_pa()
+    ):
         return user_prompt
     return f"{user_prompt}\n/no_think"
+
+
+def routed_model(model: str, provider: str = DEFAULT_PROVIDER) -> str:
+    """Modell-id för routern: "Qwen/Qwen3-14B:deepinfra".
+
+    Ett id som redan anger provider används som det är.
+    """
+    if ":" in model or not provider or provider == "auto":
+        return model
+    return f"{model}:{provider}"
+
+
+def _statuskod(exc: BaseException) -> int | None:
+    """HTTP-status för ett misslyckat anrop, om felet bär ett svar."""
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    return status if isinstance(status, int) else None
 
 
 def _strip_think_tags(text: str) -> str:
@@ -156,53 +193,14 @@ def _read_setting(key: str, default: str | None = None) -> str | None:
     return os.environ.get(key, default)
 
 
-def normalize_model(model: str | None) -> str | None:
-    """Mappa valfritt namn till en av de två stödda modellerna, annars None.
-
-    Accepterar både fullt id ("Qwen/Qwen3-14B") och kort visningsnamn
-    ("Qwen3-14B", skiftlägesokänsligt). Returnerar None för allt som inte
-    är en stödd modell.
-    """
-    if not model:
-        return None
-    candidate = model.strip()
-    if candidate in SUPPORTED_MODELS:
-        return candidate
-    short = candidate.split("/")[-1].lower()
-    for supported in SUPPORTED_MODELS:
-        if supported.split("/")[-1].lower() == short:
-            return supported
-    return None
-
-
 def get_active_model() -> str:
-    """Avgör vilken modell appen ska använda just nu.
-
-    Prioritet: runtime-override i session state (MODEL_SESSION_KEY) >
-    LLM_MODEL > standardmodellen. Sidopanelen har ingen kontroll som sätter
-    overridet längre (den togs bort), men mekanismen fungerar fortfarande,
-    t.ex. för tester. Ogiltiga värden ignoreras så att appen alltid kör på
-    antingen Qwen3-8B eller Qwen3-14B.
-    """
-    try:
-        import streamlit as st
-
-        override = normalize_model(st.session_state.get(MODEL_SESSION_KEY))
-        if override:
-            return override
-    except (ImportError, Exception):
-        pass
-
-    configured = normalize_model(_read_setting("LLM_MODEL"))
-    return configured or DEFAULT_MODEL
+    """Modellen appen frågar först: alltid Qwen3-14B."""
+    return DEFAULT_MODEL
 
 
 def get_llm_config() -> LLMConfig:
     """Läs in full LLM-konfiguration från secrets eller env."""
-    token = get_hf_token()
-    model = get_active_model()
-    provider = _read_setting("LLM_PROVIDER", DEFAULT_PROVIDER) or DEFAULT_PROVIDER
-    return LLMConfig(token=token, model=model, provider=provider)
+    return LLMConfig(token=get_hf_token(), model=get_active_model(), provider=DEFAULT_PROVIDER)
 
 
 def is_llm_available() -> bool:
@@ -220,8 +218,9 @@ def _hash_prompt(system_prompt: str, user_prompt: str, **kwargs) -> str:
 class LLMClient:
     """Tunt lager runt huggingface_hub.InferenceClient.
 
-    Alla undantag fångas och kastas om som LLMUnavailableError så att
-    anroparna har en enda feltyp att hantera.
+    Anropen går först till ``model`` och sedan till resten av MODEL_CHAIN,
+    alla via ``provider``. Varje fel loggas, och det sista kastas om som
+    LLMUnavailableError så att anroparna har en enda feltyp att hantera.
     """
 
     def __init__(
@@ -244,7 +243,18 @@ class LLMClient:
         self.model = model
         self.provider = provider
         self.timeout = timeout
-        self._client = InferenceClient(token=token, timeout=timeout)
+        self._client = InferenceClient(base_url=ROUTER_URL, api_key=token, timeout=timeout)
+
+    def models(self) -> list[str]:
+        """Modellerna att pröva i ordning: klientens modell, sedan kedjan."""
+        return [self.model] + [m for m in MODEL_CHAIN if m != self.model]
+
+    @staticmethod
+    def _meddelanden(system_prompt: str, user_prompt: str, model: str) -> list[dict]:
+        return [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": _utan_tankande(user_prompt, model)},
+        ]
 
     def chat(
         self,
@@ -254,21 +264,23 @@ class LLMClient:
         temperature: float = DEFAULT_TEMPERATURE,
     ) -> str:
         """Enkelt chat-anrop. Returnerar textinnehållet."""
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": _utan_tankande(user_prompt, self.model)},
-        ]
-        try:
-            response = self._client.chat_completion(
-                messages=messages,
-                model=self.model,
-                max_tokens=max_new_tokens,
-                temperature=temperature,
-            )
-            raw = response.choices[0].message.content or ""
-            return _strip_think_tags(raw)
-        except Exception as exc:
-            raise LLMUnavailableError(f"LLM-anrop misslyckades: {exc}") from exc
+        senaste: Exception | None = None
+        for model in self.models():
+            try:
+                response = self._client.chat_completion(
+                    messages=self._meddelanden(system_prompt, user_prompt, model),
+                    model=routed_model(model, self.provider),
+                    max_tokens=max_new_tokens,
+                    temperature=temperature,
+                )
+                raw = response.choices[0].message.content or ""
+                return _strip_think_tags(raw)
+            except Exception as exc:
+                senaste = exc
+                logger.warning("LLM-anrop till %s misslyckades: %s", model, exc)
+                if _statuskod(exc) in _INGEN_RESERV_STATUS:
+                    break
+        raise LLMUnavailableError(f"LLM-anrop misslyckades: {senaste}") from senaste
 
     def stream_chat(
         self,
@@ -280,42 +292,50 @@ class LLMClient:
         """Strömmande chat-anrop. Yieldar textbitar.
 
         Buffrar bort eventuella <think>...</think>-block och yieldar bara
-        innehållet efter tänkandet.
+        innehållet efter tänkandet. Nästa modell i kedjan prövas bara om
+        inget har yieldats än.
         """
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": _utan_tankande(user_prompt, self.model)},
-        ]
-        try:
-            stream = self._client.chat_completion(
-                messages=messages,
-                model=self.model,
-                max_tokens=max_new_tokens,
-                temperature=temperature,
-                stream=True,
-            )
-            in_think = False
-            for chunk in stream:
-                if chunk.choices and chunk.choices[0].delta:
-                    delta = chunk.choices[0].delta.content
-                    if not delta:
-                        continue
-                    if "<think>" in delta:
-                        in_think = True
-                        delta = delta.split("<think>")[0]
-                        if delta.strip():
-                            yield delta
-                        continue
-                    if in_think:
-                        if "</think>" in delta:
-                            in_think = False
-                            delta = delta.split("</think>", 1)[1]
+        senaste: Exception | None = None
+        for model in self.models():
+            yieldat = False
+            try:
+                stream = self._client.chat_completion(
+                    messages=self._meddelanden(system_prompt, user_prompt, model),
+                    model=routed_model(model, self.provider),
+                    max_tokens=max_new_tokens,
+                    temperature=temperature,
+                    stream=True,
+                )
+                in_think = False
+                for chunk in stream:
+                    if chunk.choices and chunk.choices[0].delta:
+                        delta = chunk.choices[0].delta.content
+                        if not delta:
+                            continue
+                        if "<think>" in delta:
+                            in_think = True
+                            delta = delta.split("<think>")[0]
                             if delta.strip():
+                                yieldat = True
                                 yield delta
-                        continue
-                    yield delta
-        except Exception as exc:
-            raise LLMUnavailableError(f"LLM-strömmen misslyckades: {exc}") from exc
+                            continue
+                        if in_think:
+                            if "</think>" in delta:
+                                in_think = False
+                                delta = delta.split("</think>", 1)[1]
+                                if delta.strip():
+                                    yieldat = True
+                                    yield delta
+                            continue
+                        yieldat = True
+                        yield delta
+                return
+            except Exception as exc:
+                senaste = exc
+                logger.warning("LLM-strömmen från %s misslyckades: %s", model, exc)
+                if yieldat or _statuskod(exc) in _INGEN_RESERV_STATUS:
+                    break
+        raise LLMUnavailableError(f"LLM-strömmen misslyckades: {senaste}") from senaste
 
 
 def cached_chat(

@@ -112,6 +112,7 @@ def _skickat_meddelande(monkeypatch, modell: str, tankande: str | None = None) -
         monkeypatch.setenv("LLM_THINKING", tankande)
     klient = llm_mod.LLMClient.__new__(llm_mod.LLMClient)
     klient.model = modell
+    klient.provider = llm_mod.DEFAULT_PROVIDER
     klient._client = _FangadKlient()
     klient.chat("system", "fråga")
     return klient._client.meddelanden[-1]["content"]
