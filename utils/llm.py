@@ -4,7 +4,8 @@ Centraliserar all LLM-åtkomst för appen. Ansvarar för:
 - Läsning av HF_TOKEN från st.secrets eller miljövariabler
 - LLMClient: tunt lager runt InferenceClient med chat och stream_chat,
   inklusive strippning av Qwen3:s <think>-block. Anropen går till DeepInfra
-  via Hugging Face-routern, till Qwen3-14B och vid fel till reservmodellen
+  via Hugging Face-routern: Qwen3-14B hos DeepInfra, sedan hos NextBit, och
+  först därefter den dyrare reservmodellen
 - Loggning av varje misslyckat anrop, så att orsaken syns i Streamlits logg
 - cached_chat: st.cache_data-cachad chatt, nyckelad på hash av
   systemprompt + användarprompt + parametrar + modell
@@ -36,17 +37,24 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
-# Samma modeller och provider som ekonomistyrning och Redovisningsakademin,
-# med den provider som Wraith använder. Båda är fasta: LLM_MODEL och
+# Samma modeller och providers som ekonomistyrning och Redovisningsakademin,
+# med den provider som Wraith använder först. Allt är fast: LLM_MODEL och
 # LLM_PROVIDER läses inte längre, så ingen secret kan flytta appen till en
 # modell som ingen provider serverar. Qwen3-8B, den tidigare standarden,
 # serveras inte längre av någon provider.
 DEFAULT_MODEL = "Qwen/Qwen3-14B"
-# Prövas när standardmodellen fallerar av något annat skäl än token eller
-# konto (se _INGEN_RESERV_STATUS), till exempel när providern slutar servera den.
-FALLBACK_MODEL = "Qwen/Qwen3-Next-80B-A3B-Instruct"
-MODEL_CHAIN = (DEFAULT_MODEL, FALLBACK_MODEL)
 DEFAULT_PROVIDER = "deepinfra"
+# Samma modell hos en andra provider, prövas före reservmodellen.
+BACKUP_PROVIDER = "nextbit"
+# Betydligt dyrare, så den prövas bara när Qwen3-14B fallerar hos båda
+# providers av något annat skäl än token eller konto (se _INGEN_RESERV_STATUS).
+FALLBACK_MODEL = "Qwen/Qwen3-Next-80B-A3B-Instruct"
+# Varje anrop går igenom dessa "modell:provider"-vägar i tur och ordning.
+ROUTES = (
+    f"{DEFAULT_MODEL}:{DEFAULT_PROVIDER}",
+    f"{DEFAULT_MODEL}:{BACKUP_PROVIDER}",
+    f"{FALLBACK_MODEL}:{DEFAULT_PROVIDER}",
+)
 # Routerns OpenAI-kompatibla endpoint tar "modell:provider". huggingface_hub
 # saknar klient för deepinfra: provider="deepinfra" avvisas, och "auto" löser
 # Qwen3-14B till deepinfra och fallerar sedan på samma sätt i 0.x-versionerna.
@@ -218,8 +226,8 @@ def _hash_prompt(system_prompt: str, user_prompt: str, **kwargs) -> str:
 class LLMClient:
     """Tunt lager runt huggingface_hub.InferenceClient.
 
-    Anropen går först till ``model`` och sedan till resten av MODEL_CHAIN,
-    alla via ``provider``. Varje fel loggas, och det sista kastas om som
+    Anropen går först till ``model`` hos ``provider`` och sedan till resten
+    av ROUTES. Varje fel loggas, och det sista kastas om som
     LLMUnavailableError så att anroparna har en enda feltyp att hantera.
     """
 
@@ -245,9 +253,10 @@ class LLMClient:
         self.timeout = timeout
         self._client = InferenceClient(base_url=ROUTER_URL, api_key=token, timeout=timeout)
 
-    def models(self) -> list[str]:
-        """Modellerna att pröva i ordning: klientens modell, sedan kedjan."""
-        return [self.model] + [m for m in MODEL_CHAIN if m != self.model]
+    def routes(self) -> list[str]:
+        """"modell:provider"-vägarna att pröva i ordning: klientens först."""
+        forsta = routed_model(self.model, self.provider)
+        return [forsta] + [vag for vag in ROUTES if vag != forsta]
 
     @staticmethod
     def _meddelanden(system_prompt: str, user_prompt: str, model: str) -> list[dict]:
@@ -265,11 +274,11 @@ class LLMClient:
     ) -> str:
         """Enkelt chat-anrop. Returnerar textinnehållet."""
         senaste: Exception | None = None
-        for model in self.models():
+        for vag in self.routes():
             try:
                 response = self._client.chat_completion(
-                    messages=self._meddelanden(system_prompt, user_prompt, model),
-                    model=routed_model(model, self.provider),
+                    messages=self._meddelanden(system_prompt, user_prompt, vag),
+                    model=vag,
                     max_tokens=max_new_tokens,
                     temperature=temperature,
                 )
@@ -277,7 +286,7 @@ class LLMClient:
                 return _strip_think_tags(raw)
             except Exception as exc:
                 senaste = exc
-                logger.warning("LLM-anrop till %s misslyckades: %s", model, exc)
+                logger.warning("LLM-anrop till %s misslyckades: %s", vag, exc)
                 if _statuskod(exc) in _INGEN_RESERV_STATUS:
                     break
         raise LLMUnavailableError(f"LLM-anrop misslyckades: {senaste}") from senaste
@@ -292,16 +301,16 @@ class LLMClient:
         """Strömmande chat-anrop. Yieldar textbitar.
 
         Buffrar bort eventuella <think>...</think>-block och yieldar bara
-        innehållet efter tänkandet. Nästa modell i kedjan prövas bara om
+        innehållet efter tänkandet. Nästa väg i kedjan prövas bara om
         inget har yieldats än.
         """
         senaste: Exception | None = None
-        for model in self.models():
+        for vag in self.routes():
             yieldat = False
             try:
                 stream = self._client.chat_completion(
-                    messages=self._meddelanden(system_prompt, user_prompt, model),
-                    model=routed_model(model, self.provider),
+                    messages=self._meddelanden(system_prompt, user_prompt, vag),
+                    model=vag,
                     max_tokens=max_new_tokens,
                     temperature=temperature,
                     stream=True,
@@ -332,7 +341,7 @@ class LLMClient:
                 return
             except Exception as exc:
                 senaste = exc
-                logger.warning("LLM-strömmen från %s misslyckades: %s", model, exc)
+                logger.warning("LLM-strömmen från %s misslyckades: %s", vag, exc)
                 if yieldat or _statuskod(exc) in _INGEN_RESERV_STATUS:
                     break
         raise LLMUnavailableError(f"LLM-strömmen misslyckades: {senaste}") from senaste

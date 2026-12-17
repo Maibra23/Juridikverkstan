@@ -15,7 +15,7 @@ from utils.llm import (
     DEFAULT_MODEL,
     DEFAULT_PROVIDER,
     FALLBACK_MODEL,
-    MODEL_CHAIN,
+    ROUTES,
     SESSION_CALL_CAP,
     LLMUnavailableError,
     _strip_think_tags,
@@ -74,8 +74,8 @@ def test_get_llm_config_ignores_old_model_and_provider_settings(monkeypatch):
 def test_models_and_provider_match_the_other_apps():
     assert DEFAULT_MODEL == "Qwen/Qwen3-14B"
     assert FALLBACK_MODEL == "Qwen/Qwen3-Next-80B-A3B-Instruct"
-    assert MODEL_CHAIN == (DEFAULT_MODEL, FALLBACK_MODEL)
     assert DEFAULT_PROVIDER == "deepinfra"
+    assert ROUTES == (PRIMAR, BACKUP, RESERV)
     assert get_active_model() == DEFAULT_MODEL
 
 
@@ -112,6 +112,7 @@ class _FejkRouter:
 
 
 PRIMAR = "Qwen/Qwen3-14B:deepinfra"
+BACKUP = "Qwen/Qwen3-14B:nextbit"
 RESERV = "Qwen/Qwen3-Next-80B-A3B-Instruct:deepinfra"
 
 
@@ -147,14 +148,22 @@ def test_chat_goes_to_the_default_model_first(monkeypatch):
     assert router.modeller == [PRIMAR]
 
 
-def test_chat_falls_back_when_the_default_model_fails(monkeypatch):
+def test_chat_tries_nextbit_when_deepinfra_fails(monkeypatch):
     monkeypatch.delenv("LLM_THINKING", raising=False)
-    router = _FejkRouter({PRIMAR: _HttpFel(400)})
+    router = _FejkRouter({PRIMAR: _HttpFel(429)})
+    assert _klient(router).chat("sys", "fråga") == f"svar från {BACKUP}"
+    assert router.modeller == [PRIMAR, BACKUP]
+    assert router.meddelanden[1].endswith("/no_think")
+
+
+def test_chat_falls_back_when_both_providers_fail(monkeypatch):
+    monkeypatch.delenv("LLM_THINKING", raising=False)
+    router = _FejkRouter({PRIMAR: _HttpFel(400), BACKUP: _HttpFel(503)})
     assert _klient(router).chat("sys", "fråga") == f"svar från {RESERV}"
-    assert router.modeller == [PRIMAR, RESERV]
+    assert router.modeller == [PRIMAR, BACKUP, RESERV]
     # Instruct-reserven tänker aldrig och får ingen /no_think-växel.
     assert router.meddelanden[0].endswith("/no_think")
-    assert router.meddelanden[1] == "fråga"
+    assert router.meddelanden[2] == "fråga"
 
 
 @pytest.mark.parametrize("status", [401, 402, 403])
@@ -166,10 +175,10 @@ def test_chat_does_not_fall_back_on_a_token_error(status):
 
 
 def test_chat_raises_when_every_model_fails():
-    router = _FejkRouter({PRIMAR: _HttpFel(500), RESERV: _HttpFel(500)})
+    router = _FejkRouter({PRIMAR: _HttpFel(500), BACKUP: _HttpFel(500), RESERV: _HttpFel(500)})
     with pytest.raises(LLMUnavailableError):
         _klient(router).chat("sys", "fråga")
-    assert router.modeller == [PRIMAR, RESERV]
+    assert router.modeller == [PRIMAR, BACKUP, RESERV]
 
 
 # --- <think>-strippning -----------------------------------------------------

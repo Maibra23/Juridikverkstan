@@ -585,8 +585,9 @@ en varningsruta; ett korrekt svar som stoppas kostar undervisning.
 
 ### Tutorn
 
-- Modell: `Qwen/Qwen3-14B` hos DeepInfra, med `Qwen/Qwen3-Next-80B-A3B-Instruct`
-  som reserv (sedan 2026-12-17; mätningarna nedan gjordes mot Qwen3-8B)
+- Modell: `Qwen/Qwen3-14B` hos DeepInfra, sedan hos NextBit, med
+  `Qwen/Qwen3-Next-80B-A3B-Instruct` som sista reserv (sedan 2026-12-17;
+  mätningarna nedan gjordes mot Qwen3-8B)
 - Sessionstak: **40 anrop** (`llm.SESSION_CALL_CAP`)
 - Dagstak: **300 anrop** (`llm_budget.DEFAULT_DAILY_CALL_CAP`)
 - Svarslängd: 400 ord för fallgranskning, 250 för begrepp
@@ -689,8 +690,9 @@ modellstorlek inte gjorde det.
 
 **Uppdatering 2026-12-17.** Qwen3-8B serveras inte längre av någon provider
 hos Hugging Face, så varje anrop föll tillbaka på ett kuraterat fall. Appen
-kör nu Qwen3-14B hos DeepInfra, med Qwen3-Next-80B-A3B-Instruct som reserv,
-samma uppsättning som ekonomistyrning och Redovisningsakademin. Modellen är
+kör nu Qwen3-14B hos DeepInfra, sedan hos NextBit, med
+Qwen3-Next-80B-A3B-Instruct som sista reserv, samma uppsättning som
+ekonomistyrning och Redovisningsakademin. Modellen är
 fast i koden; `LLM_MODEL` läses inte längre. Mätningen ovan visar var 14B är
 svagare: den upprepar oftare en påhittad paragraf som studenten citerat.
 Granskningen och lagrumsverifieringen fångar sådana svar, men profilen bör
