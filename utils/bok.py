@@ -95,10 +95,13 @@ BOK_CSS = """
 }
 
 /* Rubrikrött för primärknappen och sidans rubrikrader. */
-[data-testid="stMain"] [data-testid="stBaseButton-primary"] {
+/* Popovrar ritas utanför huvudytan men ska se ut som resten av sidan. */
+:is([data-testid="stMain"], [data-testid="stPopoverBody"])
+    [data-testid="stBaseButton-primary"] {
     background: var(--rubrik); border-color: var(--rubrik);
 }
-[data-testid="stMain"] [data-testid="stBaseButton-primary"]:hover {
+:is([data-testid="stMain"], [data-testid="stPopoverBody"])
+    [data-testid="stBaseButton-primary"]:hover {
     background: var(--rubrik-mork); border-color: var(--rubrik-mork);
 }
 .jok-hero .eyebrow, .jok-section .eyebrow { color: var(--rubrik); }
@@ -129,7 +132,8 @@ BOK_CSS = """
     border-color: var(--ram-falt) !important;
 }
 /* Samma sak för svarsalternativens ringar och för en framstegsrad på noll. */
-[data-testid="stMain"] [data-testid="stRadioOption"]:not(:has(input:checked))
+:is([data-testid="stMain"], [data-testid="stPopoverBody"])
+    [data-testid="stRadioOption"]:not(:has(input:checked))
     > div > div:first-child { border-color: var(--ram-falt); }
 [data-testid="stMain"] [data-testid="stProgressBarTrack"] { background: var(--ram); }
 
@@ -254,9 +258,12 @@ BOK_CSS = """
 }
 /* Telefon och liten platta: ingen kant för registret, sidopanelen räcker. */
 @media (max-width: 1000px) {
+    /* Marginalen är smalare än knappen som öppnar sidopanelen, så listen den
+       sitter i måste täcka texten som rullar förbi. */
+    [data-testid="stHeader"] { background: var(--lader-djup); }
     [data-testid="stMainBlockContainer"] {
         --sidmarginal: 18px; width: calc(100% - 16px);
-        margin: 52px 8px 24px; padding: 24px var(--sidmarginal) 40px;
+        margin: 68px 8px 24px; padding: 24px var(--sidmarginal) 40px;
     }
     [data-testid="stLayoutWrapper"]:has(> .st-key-register) { display: none; }
     .st-key-vanstersida .jok-case h3 { font-size: var(--t-h2); }

@@ -301,6 +301,16 @@ def _stil(hojd: int) -> str:
     background: {_YTA}; border: 1px solid {_RAM}; border-radius: 8px;
     color: {_LANK}; font-family: sans-serif; font-size: 14px; cursor: pointer;
   }}
+  /* På telefon får kartan hela bredden och panelen ligger under den. */
+  @media (max-width: 560px) {{
+    #jok-kraft-yta {{ flex-direction: column; }}
+    #jok-kraft-duk {{ min-height: 0; }}
+    #jok-kraft-panel {{
+      width: 100%; flex: 0 0 42%; overflow-y: auto;
+      border-left: 0; border-top: 1px solid {_RAM};
+    }}
+    .jok-kraft-vaxande {{ flex: none; overflow: visible; }}
+  }}
 </style>
 """
 

@@ -328,7 +328,7 @@ def cta_mal(
             nasta.namn,
             nasta.sida,
             False,
-            "Nästa i appen efter det du redan gjort."
+            "Första modulen i appen som du inte har börjat på."
             if pabborjade
             else NY_STUDENT_SKAL,
         )
