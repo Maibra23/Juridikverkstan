@@ -7,7 +7,7 @@ Ansvarar för allt visuellt som delas mellan sidorna:
   ur utils.navigation och en statusrad för återstående LLM-anrop
   (session + dagsbudget), som utökas med modellnamn först när något
   faktiskt är begränsat
-- hero, section_heading, pipeline_steps, footer_note:
+- hero, titelsida, section_heading, pipeline_steps, footer_note:
   HTML-byggstenar för landningssidor och modulsidor
 - render_session_cap_card / render_daily_cap_card: vänliga svenska
   informationskort när anropsbudgeten är slut
@@ -28,14 +28,14 @@ from utils.css import CSS_MALL
 from utils.navigation import NAV_TRAD, Modul, Nod
 from utils.rnts import RNTS_STEG
 
-APP_VERSION = "0.1.0"
-APP_UPDATED = "2026-11-23"
+APP_VERSION = "1.0.0"
+APP_UPDATED = "2026-12-24"
 
 # --- Palett (design_system.md avsnitt 1) ------------------------------------
-BLACK = "#1A2332"       # Bläck: primär text och rubriker
-PARCHMENT = "#FAF7F2"   # Pergament: appbakgrund
+BLACK = "#1C1A17"       # Bläck: primär text och rubriker
+PARCHMENT = "#FBF8F1"   # Pergament: boksidan
 PANEL = "#FFFFFF"       # Panel: kortbakgrund
-BORDER = "#E5E0D8"      # Kortram
+BORDER = "#E2DACB"      # Kortram
 BLUE = "#2C5F8A"        # Myndighetsblå: primär accent
 GOLD = "#B8860B"        # Paragrafguld: enbart lagrum
 GREEN = "#2E7D4F"       # Godkänd
@@ -71,6 +71,15 @@ def hero(eyebrow: str, title: str, lead: str) -> str:
     )
 
 
+def titelsida(namn: str, devis: str, ingress: str) -> str:
+    """Bokens titelsida: appens namn, vad den tränar och hur (startsidan)."""
+    return (
+        f'<div class="jok-titelsida"><h1>{html.escape(namn)}</h1>'
+        f'<p class="devis">{html.escape(devis)}</p>'
+        f"<p>{html.escape(ingress)}</p></div>"
+    )
+
+
 def section_heading(eyebrow: str, title: str) -> str:
     """Avsnittsrubrik med liten kapitälsetikett."""
     return (
@@ -91,6 +100,30 @@ def render_case(rubrik: str, metadata: str, scenariotext: str, kalla: str = "") 
     return (
         f'<div class="jok-case"><h3>{html.escape(rubrik)}</h3>{meta}'
         f"<p>{html.escape(scenariotext)}</p></div>"
+    )
+
+
+# Längsta lagtext som visas hel. Längre paragrafer fälls ihop efter inledningen,
+# så att en enda paragraf inte skjuter fallet ur bild.
+PARAGRAF_HEL = 600
+
+
+def render_paragraf(ref: str, text: str) -> str:
+    """Uppslagen lagtext på bokens vänstersida, för ett verifierat lagrum."""
+    if len(text) <= PARAGRAF_HEL:
+        kropp = f"<p>{html.escape(text)}</p>"
+    else:
+        # Bryt vid ett ordmellanrum, så att inget ord klyvs.
+        brytpunkt = text.rfind(" ", 0, PARAGRAF_HEL // 2)
+        brytpunkt = brytpunkt if brytpunkt > 0 else PARAGRAF_HEL // 2
+        kropp = (
+            f"<p>{html.escape(text[:brytpunkt])} …</p>"
+            "<details><summary>Visa hela paragrafen</summary>"
+            f"<p>{html.escape(text)}</p></details>"
+        )
+    return (
+        '<div class="bok-paragraf">'
+        f'<div class="ref">{html.escape(ref)}</div>{kropp}</div>'
     )
 
 
@@ -153,16 +186,16 @@ def render_rnts_steg(steg: tuple[tuple[str, str], ...], vagrat: bool = False) ->
 
 
 def pipeline_steps(steps: list[str]) -> str:
-    """Vågrät stegrad för arbetsgången, t.ex. RNTS-metoden på startsidan.
+    """Numrerad lista över arbetsgången, t.ex. RNTS-metoden på startsidan.
 
     Ren text utan ram: stegen är en beskrivning av metoden, inte knappar, och
     ska inte kunna misstas för navigering (design_system.md 4, princip 6).
     """
     inner = "".join(
-        f'<span><span class="nr">{i}</span> {html.escape(s)}</span>'
+        f'<li><span class="nr" aria-hidden="true">{i}</span>{html.escape(s)}</li>'
         for i, s in enumerate(steps, 1)
     )
-    return f'<div class="jok-metod" aria-label="Arbetsgången">{inner}</div>'
+    return f'<ol class="jok-metod" aria-label="Arbetsgången">{inner}</ol>'
 
 
 def stat_rad(poster: tuple[tuple[str, str], ...]) -> str:
@@ -488,7 +521,7 @@ def footer_note(version: str = APP_VERSION, updated: str = APP_UPDATED) -> str:
         '<div class="jok-footer">'
         "Detta är ett studieverktyg, inte juridisk rådgivning. "
         "Kontrollera alltid lagrum mot lagen.nu. "
-        f"Version {html.escape(version)}, uppdaterad {html.escape(updated)}."
+        f"Version {html.escape(version)}, uppdaterad <span>{html.escape(updated)}</span>."
         "</div>"
     )
 

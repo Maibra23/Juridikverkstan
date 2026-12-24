@@ -23,3 +23,6 @@ PRE_PUBLISH_REVIEW.md
 # Local development settings
 .cursor/
 .claude/
+
+# Skärmbilder från den visuella kontrollen (före och efter). Arbetsmaterial.
+qa/out/

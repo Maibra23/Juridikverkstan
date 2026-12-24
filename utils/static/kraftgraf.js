@@ -15,7 +15,7 @@
     // Statisk litteral utan inflätad data: ingen väg in för nodetiketter
     // eller annat innehåll, och därmed ingen injektionsyta.
     container.innerHTML =
-      "<p style='padding:1rem;color:#1A2332;font-family:sans-serif'>" +
+      "<p style='padding:1rem;color:#1C1A17;font-family:sans-serif'>" +
       "Kunde inte ladda grafbiblioteket (kräver internetåtkomst). " +
       "Områdesträdet nedanför fungerar ändå.</p>";
     return;

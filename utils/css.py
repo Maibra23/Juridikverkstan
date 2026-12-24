@@ -17,8 +17,10 @@ CSS_MALL = """
             --gron: {GREEN}; --varn-fg: {WARN_FG}; --varn-bg: {WARN_BG};
             --varn-mork: {WARN_DARK}; --fel: {ERROR};
 
-            /* Typskala (design_system.md 2.1). Sex steg, en roll var. */
-            --t-hero: 28px;     /* sidrubrik, en per sida */
+            /* Typskala (design_system.md 2.1). En roll per steg. */
+            --t-titel: 48px;    /* appens namn på startsidan */
+            --t-hero: 34px;     /* sidrubrik, en per sida */
+            --t-fall: 28px;     /* rättsfallets rubrik i boken */
             --t-h2: 22px;       /* avsnittsrubrik */
             --t-h3: 18px;       /* kortrubrik */
             --t-brod: 17px;     /* brödtext, scenarier */
@@ -30,20 +32,31 @@ CSS_MALL = """
             --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
             --s5: 24px; --s6: 32px; --s7: 48px;
 
-            /* Typsnittsstackar (design_system.md 2). Endast systemtypsnitt:
-               inga typsnittsfiler, ingen CDN. */
-            --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
-            --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            /* Typsnittsstackar (design_system.md 2). Filerna ligger i
+               static/fonts och deklareras i .streamlit/config.toml. */
+            --font-serif: "Spectral", Georgia, "Iowan Old Style", "Times New Roman", serif;
+            --font-mono: "Fira Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+            --font-sans: "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
             /* Dämpade toner och textguld (design_system.md 1). Guld som TEXT
                använder den mörkare nyansen: --guld klarar bara 3.2:1 och duger
                för ramar och grafnoder, inte för 13px-text. */
             --gra: #6B6459; --gra-dampad: #736C5E; --guld-text: #8A6608;
 
+            /* Boken (design_system.md 4, utils/bok.py): rubrikrött, lädret,
+               text på lädret och sidans kanter. */
+            --rubrik: #8E1B1B; --rubrik-mork: #741414;
+            --lader: #3B1A17; --lader-ljus: #4E2420; --lader-djup: #2C1210;
+            --lader-kant: #5A2A25; --pa-lader: #F1E6D6; --pa-lader-2: #D9C9B4;
+            --sidskugga: #E9E2D2; --fals: #D9CFBA; --sidkant: #CFC5B2;
+
+            /* Ramar på boksidan. Skrivfältens ram klarar 3:1 mot sidan, så att
+               det syns var man skriver. Övriga ramar är dekor och använder --ram. */
+            --ram-falt: #8F8778;
+
             /* Hörnradier och kortskugga. */
             --r1: 6px; --r2: 10px; --r3: 12px;
-            --skugga: 0 1px 3px rgba(26,35,50,.06);
+            --skugga: 0 1px 3px rgba(28,26,23,.06);
         }}
         /* Text bara för skärmläsare, t.ex. stepperns tillstånd och att en
            länk öppnas i ny flik. Standardmönstret för visuellt dold text. */
@@ -93,14 +106,32 @@ CSS_MALL = """
             background: var(--panel); border: 1px solid var(--ram);
             border-radius: 999px; padding: .35rem .9rem; font-size: var(--t-etikett);
         }}
-        /* Metodraden på startsidan: text, inte knappar. */
+        /* Startsidan är bokens titelsida: namnet, devisen och metoden. */
+        .jok-titelsida {{ max-width: 46rem; margin: var(--s5) 0 var(--s5) 0; }}
+        .jok-titelsida h1 {{
+            font-family: var(--font-serif); color: var(--bl); font-weight: 600;
+            font-size: var(--t-titel); line-height: 1.1; margin: 0; padding: 0;
+        }}
+        .jok-titelsida p {{
+            font-size: var(--t-brod); line-height: 1.65; color: var(--bl); margin: 0;
+        }}
+        .jok-titelsida .devis {{
+            font-family: var(--font-serif); font-size: var(--t-h2); line-height: 1.4;
+            color: var(--rubrik); margin: var(--s2) 0 var(--s4) 0;
+        }}
+        /* Metoden som numrerad lista: text, inte knappar. */
         .jok-metod {{
-            display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5);
-            margin: var(--s2) 0 var(--s4) 0; font-size: var(--t-ui); color: var(--bl);
+            list-style: none; max-width: 28rem; padding: 0 !important;
+            margin: 0 0 var(--s4) 0; border-top: 1px solid var(--ram);
+        }}
+        .jok-metod li {{
+            display: flex; align-items: baseline; gap: var(--s3);
+            margin: 0 !important; padding: 5px 0 !important; border-bottom: 1px solid var(--ram);
+            font-family: var(--font-serif); font-size: var(--t-h3); color: var(--bl);
         }}
         .jok-metod .nr {{
             font-family: var(--font-mono); font-size: var(--t-etikett);
-            color: var(--bla); font-weight: 700; margin-right: var(--s1);
+            color: var(--rubrik); font-weight: 700;
         }}
         /* Framstegstal på startsidan. */
         .jok-stat-rad {{
@@ -195,8 +226,8 @@ CSS_MALL = """
         }}
         /* Navigeringshierarki i sidopanelen (design_system.md 4.1).
            Nivåerna skiljs åt med indrag, storlek och färgstyrka, inte med
-           ikoner: huvudkategori (versaler, blå) > underkategori (bläck)
-           > undergren (grå) > modul (st.page_link). */
+           ikoner: huvudkategori (versaler) > underkategori > undergren
+           > modul (st.page_link). Färgerna på lädret sätts i utils/bok.py. */
         /* Sidopanelens vertikala rytm följer spacingskalan (2.2): avståndet
            MELLAN grupper är alltid större än avståndet INOM en grupp, så
            närheten bär strukturen utan att kräva ramar eller linjer. */
@@ -242,7 +273,7 @@ CSS_MALL = """
         .jok-legend-post {{ display: inline-flex; align-items: center; gap: .4rem; }}
         .jok-swatch {{
             display: inline-block; width: .85rem; height: .85rem;
-            border-radius: 3px; border: 1px solid rgba(26,35,50,.25);
+            border-radius: 3px; border: 1px solid rgba(28,26,23,.25);
             flex: 0 0 auto;
         }}
 
@@ -331,6 +362,8 @@ CSS_MALL = """
             margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--ram);
             font-size: var(--t-etikett); color: var(--gra); max-width: 46rem;
         }}
+        /* Datumet ska inte brytas vid bindestrecken. */
+        .jok-footer span {{ white-space: nowrap; }}
 
         /* Vilket RNTS-steg en aktivitet tränar. Dämpad kapitälrad: informativ
            en gång, därefter tyst. */
@@ -344,7 +377,9 @@ CSS_MALL = """
         /* Smal skärm (telefon). Typskalan och spacingskalan gäller fortfarande;
            bara stegen byts, så att inget nytt värde införs. */
         @media (max-width: 640px) {{
-            .jok-hero h1 {{ font-size: var(--t-h2); }}
+            .jok-hero h1 {{ font-size: var(--t-fall); }}
+            .jok-titelsida h1 {{ font-size: var(--t-hero); }}
+            .jok-titelsida .devis {{ font-size: var(--t-h3); }}
             .jok-case, .jok-lagkort, .jok-begrepp {{ padding: var(--s4); }}
             .jok-stat-rad {{ gap: var(--s4); }}
             .jok-lagkort .avsnittsrad .spann {{ flex-basis: 5rem; }}

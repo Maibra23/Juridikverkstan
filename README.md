@@ -6,6 +6,8 @@ först och får återkoppling efteråt, aldrig ett färdigt modellsvar att kopie
 > Juridikverkstan är ett studieverktyg och ger inte juridisk rådgivning.
 > Kontrollera alltid lagrum mot [lagen.nu](https://lagen.nu).
 
+![Startsidan med appens namn, metodens fyra steg och en knapp till nästa modul](docs/bilder/startsida.png)
+
 ## Om appen
 
 Den som lär sig juridik har sällan brist på läsmaterial. Bristen sitter i
@@ -23,6 +25,11 @@ lagar innan det visas. Ett lagrum som inte kan verifieras blir en synlig
 varning, inte en tystad felaktighet. Registret är i sin tur kontrollerat mot
 lagarnas egen kapitelindelning hämtad från Riksdagens öppna data, så att ett
 påhittat paragrafnummer inte kan slinka igenom.
+
+![Ett uppslag med rättsfallet till vänster och de fyra RNTS-fälten till höger](docs/bilder/uppslag.png)
+
+Rättsfallet ligger på ena sidan av uppslaget och din analys på den andra. När
+du anger ett lagrum som finns i registret slås paragrafens text upp bredvid.
 
 Innehållet i siffror:
 
@@ -105,10 +112,14 @@ En rundtur på fem minuter:
 1. **Hem** visar var du står och pekar ut ett enda nästa steg.
 2. **Juridisk metod** introducerar RNTS. Börja här om metoden är ny för dig.
 3. Välj en modul, till exempel **Avtalsrätt**. Fyll i alla fyra RNTS-fälten och
-   tryck på *Rätta*. Facit ligger bakom ett eget klick, så du hinner tänka
-   färdigt först.
+   jämför sedan med *Jag har försökt, visa facit*. Facit ligger bakom ett eget
+   klick, så du hinner tänka färdigt först. Flikarna i sidans högerkant tar dig
+   till en annan modul, och det du skrivit ligger kvar när du kommer tillbaka.
 4. **Rättskartan** visar hur rättsområdena hänger samman. Trädvyn är förvald,
    kraftvyn väljer du aktivt när du vill se sambanden som en graf.
+
+   ![Rättskartan i trädvyn](docs/bilder/rattskartan.png)
+
 5. **Kunskapstest** och **Kunskapskarta** sammanfattar det du gjort.
 
 Framstegen är bundna till sessionen. De lever så länge fliken är öppen och
@@ -138,7 +149,7 @@ Vill du bidra med kod:
 3. Kör hela kvalitetsgrinden lokalt innan du öppnar en *pull request*:
 
 ```bash
-python -m pytest -q                              # 1735 tester, 130 överhoppade
+python -m pytest -q                              # 1799 tester, 130 överhoppade
 python -m ruff check .                           # lint
 python -m mypy --ignore-missing-imports utils    # typkontroll
 node --test tests/js/                            # grafens skiktlogik
@@ -160,11 +171,18 @@ Tre regler är hårdare än de ser ut, och en granskning kommer att fråga om de
 Vänligt och sakligt tonläge gäller i ärenden och kodgranskning. Kritik riktas
 mot koden eller texten, aldrig mot personen.
 
+## Ändringar
+
+Vad som är nytt i varje version står i [CHANGELOG.md](CHANGELOG.md).
+
 ## Licens
 
 Utgiven under MIT-licensen. Du får använda, ändra, sprida och sälja koden,
 även i egna projekt, så länge upphovsrättsnotisen och licenstexten följer med.
 Se [LICENSE](LICENSE) för hela villkoret.
+
+Typsnitten Spectral, Fira Sans och Fira Mono i `static/fonts/` följer SIL Open
+Font License, se `static/fonts/OFL.txt`.
 
 Författningstexten i `data/lagtext/` och `data/lagstruktur/` kommer från
 Riksdagens öppna data. Svenska författningar omfattas inte av upphovsrätt

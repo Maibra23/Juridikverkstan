@@ -30,6 +30,8 @@ st.set_page_config(
     menu_items={"Get Help": None, "Report a bug": None},
 )
 
+from utils.bevara import minns  # noqa: E402
+from utils.bok import inject_bok, rendera_register  # noqa: E402
 from utils.navigation import registrera_besok  # noqa: E402
 from utils.ui import inject_css, render_sidebar  # noqa: E402
 
@@ -56,11 +58,21 @@ SIDOR = [
     st.Page("sidor/11_Kunskapsutmaning.py", title="Kunskapsutmaning"),
 ]
 
+# Först av allt: varje Streamlit-anrop är en punkt där körningen kan avbrytas av
+# nästa, och då måste det studenten nyss skrev redan vara kopierat.
+minns(st.session_state)
 inject_css()
+inject_bok()
 # position="hidden": Streamlits egen platta sidlista ritas inte, så att den
 # inte konkurrerar med det hierarkiska trädet i sidopanelen.
 aktiv_sida = st.navigation(SIDOR, position="hidden")
 st.session_state["_jok_aktiv_sida"] = aktiv_sida.title
 registrera_besok(st.session_state, aktiv_sida.title)
 render_sidebar()
-aktiv_sida.run()
+# Registret ritas före sidan men ligger efter den i dokumentet. Då syns flikarna
+# direkt, och tangentbordet når sidans innehåll före de tolv genvägarna.
+sidplats = st.container()
+with st.container():
+    rendera_register(aktiv_sida.title)
+with sidplats:
+    aktiv_sida.run()

@@ -20,6 +20,7 @@ from typing import Any, Mapping
 
 import streamlit as st
 
+from utils.bevara import aterstall
 from utils.export import registrera_case_genomford
 from utils.generator import generera_case
 from utils.lagrum import (
@@ -29,6 +30,7 @@ from utils.lagrum import (
     lagen_nu_url,
     validera_lagrum,
 )
+from utils.lagtext import hamta_paragraftext
 from utils.navigation import rubrikkedja
 from utils.obsidian import registrera_case_analys
 from utils.prompts import MAX_TECKEN_PER_FALT, build_case_prompt, build_quiz_prompt
@@ -59,6 +61,7 @@ from utils.ui import (
     render_case,
     render_info,
     render_lagrum_chip,
+    render_paragraf,
     render_rnts_steg,
     render_tranar,
     render_varning,
@@ -198,16 +201,19 @@ def _rendera_rattsfall(filnamn: str, modul: Modulscenarier) -> None:
     n_kalla = f"gen_kalla_{filnamn}"
     n_raknare = f"gen_raknare_{filnamn}"
 
-    # Fallet först, generatorn sedan (design_system.md 4, Case-vyn): appens
-    # kuraterade fall är standardinnehållet och väljs överst. Platsen för
-    # väljaren reserveras här men fylls först när knapparna nedan har hanterats,
-    # så att ett klick på "Visa appens rättsfall" eller "Generera" syns direkt.
-    valjarplats = st.container()
-
+    # Valet av rättsfall och generatorn delar en rad ovanför uppslaget
+    # (design_system.md 4, Case-vyn): fallet, beskedet om hur det kom till och
+    # analysen följer sedan i läsordning. Platsen för väljaren reserveras här men
+    # fylls först när knapparna har hanterats, så att ett klick på "Visa appens
+    # rättsfall" syns direkt.
     hade_genererat = n_case in st.session_state
-    with st.container(border=True):
-        st.caption("Nytt fiktivt rättsfall")
-        with st.container(horizontal=True, vertical_alignment="bottom"):
+    with st.container(
+        key="fallval", horizontal=True, vertical_alignment="bottom", gap="medium"
+    ):
+        valjarplats = st.container(key="fallval_egna")
+        with st.container(
+            key="fallval_nytt", horizontal=True, vertical_alignment="bottom"
+        ):
             niva = svarighetsvaljare(f"gen_niva_{filnamn}")
             generera = st.button(
                 "Generera nytt rättsfall",
@@ -258,10 +264,10 @@ def _rendera_rattsfall(filnamn: str, modul: Modulscenarier) -> None:
         return
 
     rubriker = [c.rubrik for c in modul.case]
+    valnyckel = f"case_val_{modul.modul}"
+    aterstall(st.session_state, valnyckel)
     with valjarplats:
-        val = st.selectbox(
-            "Välj rättsfall", options=rubriker, key=f"case_val_{modul.modul}"
-        )
+        val = st.selectbox("Välj rättsfall", options=rubriker, key=valnyckel)
     case = next(c for c in modul.case if c.rubrik == val)
 
     rendera_case_ovning(modul.modul, case, kalla=KALLA_KURATERAD)
@@ -293,11 +299,12 @@ def rendera_case_ovning(modul: str, case: Case, kalla: str = "") -> None:
     ``modul`` är modulens visningsnamn (används för framsteg och Obsidianexport).
     ``kalla`` är fallets källa (se kalla_text) och visas på scenariokortet.
     """
-    # Två kolumner på bred skärm: fallet till vänster, steppern och fälten
-    # till höger, så att studenten ser faktan medan hen skriver. Streamlit
-    # staplar kolumnerna i samma ordning på smal skärm.
-    kol_fall, kol_analys = st.columns([5, 6], gap="large")
-    with kol_fall:
+    # Ett uppslag på bred skärm: fallet på vänster sida, steppern och fälten på
+    # höger, så att studenten ser faktan medan hen skriver. När boken blir för
+    # smal för två läsbara sidor staplas de i samma ordning (utils/bok.py).
+    with st.container(key="uppslag"):
+        kol_fall, kol_analys = st.columns(2, gap=None)
+    with kol_fall, st.container(key="vanstersida"):
         st.html(
             render_case(
                 rubrik=case.rubrik,
@@ -311,14 +318,52 @@ def rendera_case_ovning(modul: str, case: Case, kalla: str = "") -> None:
                 kalla=kalla_text(kalla),
             )
         )
-    with kol_analys:
+        # Lagtexten fylls när Normfältet är ritat. Den visar bara paragrafer som
+        # studenten själv har angett: annars vore uppslaget ett facit.
+        lagplats = st.container(key="lagtext_bred")
+    with kol_analys, st.container(key="hogersida"):
         # Steppern står ovanför fälten men beror på deras innehåll, så platsen
         # reserveras först och fylls när fälten är ritade.
         stegplats = st.container()
         svar = _rnts_formular(case)
         with stegplats:
             st.html(render_rnts_steg(_rnts_statusar(svar), vagrat=True))
+        with lagplats:
+            _uppslagna_paragrafer(svar.get("norm", ""))
+        _tutor_och_facit(modul, case, svar)
 
+
+# Så många paragrafer får plats bredvid fallet utan att tränga undan det.
+MAX_PARAGRAFER = 3
+
+
+def verifierade_paragrafer(norm_text: str) -> list[tuple[str, str]]:
+    """(lagrum, lagtext) för varje verifierat lagrum i Normfältet, en gång var."""
+    paragrafer: dict[str, str] = {}
+    for ref in extrahera_lagrum(norm_text or ""):
+        if validera_lagrum(ref) != STATUS_VERIFIERAD:
+            continue
+        text = hamta_paragraftext(ref)
+        # Samma paragraf kan skrivas på flera sätt ("36 § AvtL", "36 § avtalslagen").
+        if text and text not in paragrafer.values():
+            paragrafer[ref.ra] = text
+    return list(paragrafer.items())
+
+
+def _uppslagna_paragrafer(norm_text: str) -> None:
+    """Lagtexten för de verifierade lagrum studenten har skrivit i Normfältet."""
+    paragrafer = verifierade_paragrafer(norm_text)
+    for ra, text in paragrafer[:MAX_PARAGRAFER]:
+        st.html(render_paragraf(ra, text))
+    if len(paragrafer) > MAX_PARAGRAFER:
+        st.caption(
+            f"Lagtexten visas för de {MAX_PARAGRAFER} första av dina "
+            f"{len(paragrafer)} lagrum. Övriga läser du via länkarna vid Norm."
+        )
+
+
+def _tutor_och_facit(modul: str, case: Case, svar: dict[str, str]) -> None:
+    """Registrera fallet, och rita tutorknappen och facit under analysen."""
     # Ett rättsfall räknas som genomfört när hela RNTS-analysen är ifylld
     # (deterministiskt, ingen LLM krävs). Läses av framstegsvyn och exporten.
     if all((svar.get(nyckel) or "").strip() for nyckel, _e, _h in RNTS_FALT):
@@ -351,9 +396,11 @@ def _rnts_formular(case: Case) -> dict[str, str]:
     """Rita RNTS-fälten och returnera studentens svar som en dict."""
     svar: dict[str, str] = {}
     for nyckel, etikett, hjalp in RNTS_FALT:
+        faltnyckel = f"rnts_{case.id}_{nyckel}"
+        aterstall(st.session_state, faltnyckel)
         varde = st.text_area(
             etikett,
-            key=f"rnts_{case.id}_{nyckel}",
+            key=faltnyckel,
             placeholder=hjalp,
             height=90,
             max_chars=MAX_TECKEN_PER_FALT,
@@ -361,6 +408,11 @@ def _rnts_formular(case: Case) -> dict[str, str]:
         svar[nyckel] = varde
         if nyckel == "norm":
             _norm_feedback(varde)
+            # När sidorna staplas ligger vänstersidan ovanför fälten. Lagtext där
+            # skulle knuffa bort fältet studenten skriver i, så då visas den här i
+            # stället. utils/bok.py visar alltid exakt en av de två platserna.
+            with st.container(key="lagtext_smal"):
+                _uppslagna_paragrafer(varde)
     return svar
 
 
@@ -480,12 +532,14 @@ def quizframsteg(ratt: int, besvarade: int, antal: int) -> str:
 def _rendera_quizfraga(modul: str, nr: int, fraga: Flervalsfraga) -> None:
     st.markdown(f"**Fråga {nr}.** {fraga.fraga}")
     alternativtexter = [a.text for a in fraga.alternativ]
+    valnyckel = f"quiz_val_{modul}_{fraga.id}"
+    aterstall(st.session_state, valnyckel)
     valt = st.radio(
         "Välj ett svar",
         options=list(range(len(fraga.alternativ))),
         format_func=lambda idx: alternativtexter[idx],
         index=None,
-        key=f"quiz_val_{modul}_{fraga.id}",
+        key=valnyckel,
         label_visibility="collapsed",
     )
 
@@ -580,9 +634,11 @@ def _rendera_facitgrind(nyckel: str, rubrik: str = "Jag har försökt, visa faci
 
 def _rendera_jaktfraga(modul: str, nr: int, jakt: Lagrumsjakt) -> None:
     st.markdown(f"**{nr}.** {jakt.situation}")
+    svarsnyckel = f"jakt_svar_{modul}_{jakt.id}"
+    aterstall(st.session_state, svarsnyckel)
     svar = st.text_input(
         "Ditt lagrum",
-        key=f"jakt_svar_{modul}_{jakt.id}",
+        key=svarsnyckel,
         placeholder="T.ex. 4 § AvtL, 4 paragrafen avtalslagen eller 2 kap. 1 § SkL",
     )
     rattad_nyckel = _jakt_ratta_nyckel(modul, jakt.id)
@@ -634,9 +690,3 @@ def _lagrum_chip_rad(ref: str) -> None:
             verifierad=verifierad,
         )
     )
-
-
-def _esc(text: str) -> str:
-    import html
-
-    return html.escape(text or "")

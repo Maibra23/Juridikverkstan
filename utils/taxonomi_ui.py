@@ -59,7 +59,7 @@ _GRENETIKETT: dict[str, str] = {
     "internationell_ratt": "Internationell rätt och EU-rätt",
 }
 
-_ROTFARG = {"bg": "#1A2332", "kant": "#0D131D", "text": "#FAF7F2"}
+_ROTFARG = {"bg": "#1C1A17", "kant": "#000000", "text": "#FBF8F1"}
 _LAGFARG = {"bg": "#B8860B", "kant": "#8A6608", "text": "#FFFFFF"}
 # Referenslag: blek guld med guldkant, samma guldsläkt (det ÄR en lag) men
 # ihålig i stället för fylld, så att appens lagar syns som de tyngre noderna
@@ -168,7 +168,7 @@ def _vis_noder(graf: Taxonomigraf) -> list[dict]:
                 "font": {
                     "color": farg["text"]
                     if nod["grupp"] not in (GRUPP_LAG, GRUPP_REFERENS)
-                    else "#1A2332",
+                    else "#1C1A17",
                     "size": 16 if niva <= 1 else 13,
                 },
                 "level": niva,
@@ -187,13 +187,13 @@ def bygg_html(graf: Taxonomigraf, hojd: int = 620) -> str:
 
     return f"""
 <div style="position:relative;">
-  <div id="taxonomigraf" style="height:{hojd}px;border:1px solid #E5E0D8;
+  <div id="taxonomigraf" style="height:{hojd}px;border:1px solid #E2DACB;
        border-radius:8px;background:#FFFFFF;"></div>
   <button id="jok-aterstall-vy" type="button" hidden
           title="Visa hela kartan igen (Esc)"
           style="position:absolute;top:12px;right:12px;padding:.4rem .7rem;
-                 background:#FFFFFF;border:1px solid #E5E0D8;border-radius:8px;
-                 color:#2C5F8A;font-family:serif;font-size:14px;cursor:pointer;">
+                 background:#FFFFFF;border:1px solid #E2DACB;border-radius:8px;
+                 color:#2C5F8A;font-family:sans-serif;font-size:14px;cursor:pointer;">
     Återställ vyn
   </button>
 </div>

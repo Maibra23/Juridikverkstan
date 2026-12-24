@@ -1,12 +1,12 @@
-"""Startsida: hero-block, en enda call-to-action och framsteg.
+"""Startsida: bokens titelsida, en enda call-to-action och framsteg.
 
 Registreras som standardsida i sidregistret i streamlit_app.py. CSS och
 sidopanel injiceras centralt av ingångspunkten, inte här.
 
-Modullistan visas inte här: sidopanelen (utils.navigation.NAV_TRAD) är
-appens enda navigering. Startsidan gör i stället det sidopanelen inte kan
-visa var du är i appen och ge dig ett enda tydligt nästa steg, så att
-de två aldrig konkurrerar om att vara "kartan över appen".
+Modullistan visas inte här: den finns redan i sidopanelen
+(utils.navigation.NAV_TRAD) och i registret (utils.bok). Startsidan gör i
+stället det de inte kan: visar var du är i appen och ger dig ett enda tydligt
+nästa steg, så att de aldrig konkurrerar om att vara "kartan över appen".
 
 Ingen affärslogik: all LLM-, lagrumslogik och scenariologik ligger i utils/.
 """
@@ -25,30 +25,36 @@ from utils.navigation import SENAST_BESOKT_NYCKEL, cta_mal, sida_for_namn
 from utils.obsidian import bygg_valv, hamta_case_analyser
 from utils.quiz import alla_resultat
 from utils.rnts import RNTS_STEG
-from utils.ui import footer_note, hero, pipeline_steps, section_heading, stat_rad
+from utils.ui import (
+    footer_note,
+    pipeline_steps,
+    section_heading,
+    stat_rad,
+    titelsida,
+)
 
 
 def render_landing() -> None:
     """Rendera hela landningssidan."""
     st.html(
-        hero(
-            eyebrow="JURIDIKVERKSTAN",
-            title="Träna att tänka juridiskt, inte att läsa passivt",
-            lead=(
+        titelsida(
+            namn="Juridikverkstan",
+            devis="Träna att tänka juridiskt, inte att läsa passivt",
+            ingress=(
                 "Öva fallbaserat: identifiera rättsfrågan, hitta rätt lagrum, "
                 "tillämpa normen och dra en slutsats."
             ),
         )
     )
 
+    # Metoden i en blick: de fyra stegen som varje övning tränar.
+    st.html(pipeline_steps(list(RNTS_STEG)))
     # Disclaimer högt upp: appen ger inte juridisk rådgivning (PRD 4). Den
     # fullständiga texten står i footer_note(); kravet var synlighet, inte
     # dominans, så här räcker en caption.
     st.caption(
         "Studieverktyg, inte juridisk rådgivning. Mata inte in personuppgifter."
     )
-    # Metoden i en blick: de fyra stegen som varje övning tränar.
-    st.html(pipeline_steps(list(RNTS_STEG)))
 
     _render_cta()
     _render_framsteg()
@@ -59,8 +65,8 @@ def render_landing() -> None:
 def _render_cta() -> None:
     """Startsidans enda call-to-action: ett kort som svarar på vad och varför.
 
-    Modulerna nås i övrigt uteslutande via sidopanelen: en andra länklista
-    här skulle bara upprepa den, i en annan ordning, med olika omfattning.
+    Modulerna nås i övrigt via sidopanelen och registret: ännu en länklista
+    här skulle bara upprepa dem, i en annan ordning, med olika omfattning.
     """
     try:
         senast = st.session_state.get(SENAST_BESOKT_NYCKEL)
@@ -77,7 +83,7 @@ def _render_cta() -> None:
     if mal.skal:
         st.caption(mal.skal)
     prefix = "Fortsätt" if mal.ateruppta else "Börja med"
-    if st.button(f"{prefix}: {mal.titel} →", type="primary"):
+    if st.button(f"{prefix}: {mal.titel}", type="primary"):
         st.switch_page(mal.sida)
 
     # Den sekundära vägen: har studenten en pågående modul som inte är målet,

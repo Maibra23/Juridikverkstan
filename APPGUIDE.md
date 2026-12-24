@@ -57,13 +57,22 @@ Längst ned i panelen ligger en statuspanel: en rad, som i normalläget bara
 säger att tutorn är tillgänglig och utökas med modellnamn och kvarvarande
 anrop först när något faktiskt är begränsat.
 
+### Registret i sidans kant
+
+Huvudytan är en boksida, och i dess högerkant sitter tolv färgade flikar, en
+per övningsmodul, som tumregistret i en lagbok. De är genvägar mellan
+modulerna; trädet i sidopanelen är fortfarande hela navigeringen. I fönster
+som är 1000 px eller smalare visas inget register. Det du har skrivit ligger
+kvar när du byter modul och kommer tillbaka (`utils/bevara.py`).
+
 ### 1. Hem, orientering och nästa steg
 
-Du landar på `0_Hem`: hjältesektion, disclaimer, och **Nästa steg**, en
+Du landar på `0_Hem`: en titelsida med appens namn, disclaimer, RNTS-metodens
+fyra steg som en numrerad lista, och **Nästa steg**, en
 enda call-to-action-knapp mot nästa ej påbörjade ovningsmodul, med en rad som
 säger varför. Längst ned **Framsteg**, osynligt tills du har något att visa.
-Ingen modullista och ingen arbetsgångsindikator: sidopanelen är appens enda
-navigering, så startsidan visar var du är i stället för att upprepa den.
+Ingen modullista: sidopanelen visar redan alla moduler, så startsidan visar
+var du är i stället för att upprepa den.
 
 ### 2. Rättskartan, dit man bör gå härnäst
 
@@ -84,7 +93,11 @@ det direkt: skriver du `4 § AvtL` dyker ett guldchip upp, klickbart till
 lagen.nu. Skriver du något ogiltigt får du en gul varning. Ingen LLM är
 inblandad, det är ren mönstermatchning mot lagrumsregistret.
 
-Till vänster visar en stegindikator status per RNTS-steg: tom cirkel, blå
+När lagrummet är verifierat slås också paragrafens text upp, under
+rättsfallet i uppslaget eller under Normfältet när fönstret är smalt. Bara
+lagrum du själv har skrivit visas, så texten avslöjar aldrig facit.
+
+Ovanför fälten visar en stegindikator status per RNTS-steg: tom cirkel, blå
 "pågår", gul "behöver mer" eller grön bock.
 
 Först när du skrivit klart trycker du **"Be tutorn granska min analys"**.
@@ -175,11 +188,14 @@ ovanför titeln visar var modulen sitter i rättssystemet, till exempel
    "Appens rättsfall" eller "Genererat rättsfall, lagrum kontrollerade mot
    registret".
 4. **RNTS-formuläret**, fyra textfält: Rättsfrågan, Norm, Tillämpning,
-   Slutsats. På bred skärm står scenariokortet till vänster och formuläret
-   till höger, med en vågrät stepper ovanför fälten som visar status per steg.
+   Slutsats. På bred skärm är vyn ett uppslag: rättsfallet på vänster sida och
+   formuläret på höger, med en vågrät stepper ovanför fälten som visar status
+   per steg. På smal skärm ligger de under varandra.
 5. **Normfältet rättas medan du skriver.** Skriver du `4 § AvtL` dyker ett
    guldchip upp direkt, klickbart till lagen.nu. Skriver du något ogiltigt får
-   du en gul varning. Detta sker helt utan LLM (`modulvy._norm_feedback`).
+   du en gul varning. För högst tre verifierade lagrum visas även paragrafens
+   text. Detta sker helt utan LLM (`modulvy._norm_feedback` och
+   `modulvy._uppslagna_paragrafer`).
 6. **Steppern** markerar Norm som godkänd först när *alla* lagrum i fältet
    verifierats. Övriga steg räknas som påbörjade så snart de har text.
 7. **"Be tutorn granska min analys"**, enda stället där LLM anropas i fliken,
@@ -291,7 +307,7 @@ men namnet *Kunskapstest* leder fel. Ett blandat slumptest över alla moduler
 
 Tomt läge tills du genomfört minst ett rättsfall, med en förklaring av hur du
 fyller den. Därefter en interaktiv graf: **guld = lagrum, blå = rättsfall,
-mörkblå = modul.**
+nästan svart = modul.**
 
 Poängen är att lagrum som återkommer i flera fall blir **gemensamma noder**,
 så du ser hur samma paragraf tillämpas i olika situationer.
@@ -497,8 +513,9 @@ korten, och de betyder alltid samma sak:
 | Färg | Hex | Betyder |
 |---|---|---|
 | **Paragrafguld** | `#B8860B` | **Alltid och enbart lagrum.** Ser du guld är det en paragraf |
-| Myndighetsblå | `#2C5F8A` | Rättsfall, och appens primära accent |
-| Bläck | `#1A2332` | Modulnoder och strukturnoder, brödtext |
+| Myndighetsblå | `#2C5F8A` | Rättsfall, länkar och valda kontroller |
+| Rubrikrött | `#8E1B1B` | Vyns primära knapp och raden ovanför rubriker |
+| Bläck | `#1C1A17` | Modulnoder och strukturnoder, brödtext |
 | Grön | `#2E7D4F` | Godkänt |
 | Gul | `#C9971C` | Varning, "behöver mer" |
 | Röd | `#B3402A` | Fel |

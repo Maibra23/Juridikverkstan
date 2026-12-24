@@ -27,9 +27,9 @@ _VIS_NETWORK_CDN = (
 
 # Designsystemets palett (design_system.md avsnitt 1).
 _FARGER = {
-    "lagrum": {"bg": "#B8860B", "kant": "#8A6608", "text": "#1A2332"},
-    "rattsfall": {"bg": "#2C5F8A", "kant": "#1F4460", "text": "#FAF7F2"},
-    "modul": {"bg": "#1A2332", "kant": "#0D131D", "text": "#FAF7F2"},
+    "lagrum": {"bg": "#B8860B", "kant": "#8A6608", "text": "#1C1A17"},
+    "rattsfall": {"bg": "#2C5F8A", "kant": "#1F4460", "text": "#FBF8F1"},
+    "modul": {"bg": "#1C1A17", "kant": "#000000", "text": "#FBF8F1"},
 }
 
 
@@ -73,7 +73,7 @@ def _bygg_html(graf: Graf, hojd: int = 600) -> str:
     )
 
     return f"""
-<div id="kunskapsgraf" style="height:{hojd}px;border:1px solid #E5E0D8;
+<div id="kunskapsgraf" style="height:{hojd}px;border:1px solid #E2DACB;
      border-radius:8px;background:#FFFFFF;"></div>
 <script src="{_VIS_NETWORK_CDN}"></script>
 <script>
@@ -82,7 +82,7 @@ def _bygg_html(graf: Graf, hojd: int = 600) -> str:
     const kanter = {kanter_json};
     if (typeof vis === "undefined") {{
       document.getElementById("kunskapsgraf").innerHTML =
-        "<p style='padding:1rem;color:#1A2332;font-family:sans-serif'>" +
+        "<p style='padding:1rem;color:#1C1A17;font-family:sans-serif'>" +
         "Kunde inte ladda grafbiblioteket (kräver internetåtkomst).</p>";
       return;
     }}
