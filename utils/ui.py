@@ -94,6 +94,30 @@ def render_case(rubrik: str, metadata: str, scenariotext: str, kalla: str = "") 
     )
 
 
+# Längsta lagtext som visas hel. Längre paragrafer fälls ihop efter inledningen,
+# så att en enda paragraf inte skjuter fallet ur bild.
+PARAGRAF_HEL = 600
+
+
+def render_paragraf(ref: str, text: str) -> str:
+    """Uppslagen lagtext på bokens vänstersida, för ett verifierat lagrum."""
+    if len(text) <= PARAGRAF_HEL:
+        kropp = f"<p>{html.escape(text)}</p>"
+    else:
+        # Bryt vid ett ordmellanrum, så att inget ord klyvs.
+        brytpunkt = text.rfind(" ", 0, PARAGRAF_HEL // 2)
+        brytpunkt = brytpunkt if brytpunkt > 0 else PARAGRAF_HEL // 2
+        kropp = (
+            f"<p>{html.escape(text[:brytpunkt])} …</p>"
+            "<details><summary>Visa hela paragrafen</summary>"
+            f"<p>{html.escape(text)}</p></details>"
+        )
+    return (
+        '<div class="bok-paragraf">'
+        f'<div class="ref">{html.escape(ref)}</div>{kropp}</div>'
+    )
+
+
 # --- RNTS-stepper (design_system.md avsnitt 3) --------------------------------
 
 RNTS_STATUS_EJ_PABORJAD = "ej-paborjad"   # tom cirkel

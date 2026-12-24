@@ -18,7 +18,8 @@ CSS_MALL = """
             --varn-mork: {WARN_DARK}; --fel: {ERROR};
 
             /* Typskala (design_system.md 2.1). Sex steg, en roll var. */
-            --t-hero: 28px;     /* sidrubrik, en per sida */
+            --t-hero: 34px;     /* sidrubrik, en per sida */
+            --t-fall: 28px;     /* rättsfallets rubrik i boken */
             --t-h2: 22px;       /* avsnittsrubrik */
             --t-h3: 18px;       /* kortrubrik */
             --t-brod: 17px;     /* brödtext, scenarier */
@@ -40,6 +41,17 @@ CSS_MALL = """
                använder den mörkare nyansen: --guld klarar bara 3.2:1 och duger
                för ramar och grafnoder, inte för 13px-text. */
             --gra: #6B6459; --gra-dampad: #736C5E; --guld-text: #8A6608;
+
+            /* Boken (design_system.md 4, utils/bok.py): rubrikrött, lädret,
+               text på lädret och sidans kanter. */
+            --rubrik: #8E1B1B; --rubrik-mork: #741414;
+            --lader: #3B1A17; --lader-ljus: #4E2420; --lader-djup: #2C1210;
+            --lader-kant: #5A2A25; --pa-lader: #F1E6D6; --pa-lader-2: #D9C9B4;
+            --sidskugga: #E9E2D2; --fals: #D9CFBA; --sidkant: #CFC5B2;
+
+            /* Ramar på boksidan. Skrivfältens ram klarar 3:1 mot sidan, så att
+               det syns var man skriver. Uppgiftsramen är ren dekor. */
+            --ram-falt: #8F8778; --ram-uppgift: #E2DACB;
 
             /* Hörnradier och kortskugga. */
             --r1: 6px; --r2: 10px; --r3: 12px;
