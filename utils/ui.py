@@ -32,8 +32,8 @@ APP_VERSION = "0.1.0"
 APP_UPDATED = "2026-11-23"
 
 # --- Palett (design_system.md avsnitt 1) ------------------------------------
-BLACK = "#1A2332"       # Bläck: primär text och rubriker
-PARCHMENT = "#FAF7F2"   # Pergament: appbakgrund
+BLACK = "#1C1A17"       # Bläck: primär text och rubriker
+PARCHMENT = "#FBF8F1"   # Pergament: boksidan
 PANEL = "#FFFFFF"       # Panel: kortbakgrund
 BORDER = "#E5E0D8"      # Kortram
 BLUE = "#2C5F8A"        # Myndighetsblå: primär accent

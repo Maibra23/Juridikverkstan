@@ -775,9 +775,53 @@ def test_temat_satter_sans_for_ui_och_serif_for_rubriker():
     till att det felet inte kan komma tillbaka obemärkt.
     """
     tema = _tema()["theme"]
-    assert tema["font"] == "sans-serif"
-    assert tema["headingFont"] == "serif"
-    assert tema["codeFont"] == "monospace"
+    for nyckel, forst, reserv in (
+        ("font", "Fira Sans", "sans-serif"),
+        ("headingFont", "Spectral", "serif"),
+        ("codeFont", "Fira Mono", "monospace"),
+    ):
+        stack = [namn.strip() for namn in tema[nyckel].split(",")]
+        assert (stack[0], stack[-1]) == (forst, reserv)
+
+
+def test_temat_och_css_mallen_har_samma_typsnittsstackar():
+    """Streamlits egna ytor och appens kort ska aldrig glida isär."""
+    tema = _tema()["theme"]
+    for nyckel, token in (
+        ("font", "sans"),
+        ("headingFont", "serif"),
+        ("codeFont", "mono"),
+    ):
+        traff = re.search(rf"--font-{token}:([^;]*);", utils.css.CSS_MALL)
+        assert traff
+        stack = [namn.strip(' "') for namn in traff.group(1).split(",")]
+        assert stack == [namn.strip() for namn in tema[nyckel].split(",")]
+
+
+def test_typsnittsfilerna_finns_och_serveras():
+    """En saknad fil ger ett tyst byte till reservtypsnittet."""
+    import pathlib
+
+    rot = pathlib.Path(__file__).resolve().parent.parent
+    konfig = _tema()
+    assert konfig["server"]["enableStaticServing"] is True
+    deklarerade = set()
+    for typsnitt in konfig["theme"]["fontFaces"]:
+        fil = rot / typsnitt["url"].removeprefix("app/")
+        assert fil.is_file(), fil
+        deklarerade.add(fil.name)
+    mapp = rot / "static" / "fonts"
+    assert deklarerade == {fil.name for fil in mapp.glob("*.woff2")}
+    assert (mapp / "OFL.txt").is_file()
+
+
+def test_temats_grundfarger_foljer_paletten():
+    from utils import ui
+
+    tema = _tema()["theme"]
+    assert tema["backgroundColor"] == ui.PARCHMENT
+    assert tema["textColor"] == ui.BLACK
+    assert tema["borderColor"] == ui.BORDER
 
 
 def test_temats_semantiska_farger_foljer_paletten():
@@ -822,7 +866,7 @@ def _token(namn: str) -> str:
 
 
 @pytest.mark.parametrize("token", ["guld-text", "gra", "gra-dampad"])
-@pytest.mark.parametrize("bakgrund", ["#FFFFFF", "#FAF7F2"])
+@pytest.mark.parametrize("bakgrund", ["#FFFFFF", "#FBF8F1"])
 def test_texttokens_klarar_wcag_aa(token, bakgrund):
     """Text i 13px ska nå minst 4.5:1 mot både kort och pergament."""
     assert _kontrast(_token(token), bakgrund) >= 4.5

@@ -5,24 +5,28 @@
 [browser]
 gatherUsageStats = false
 
+[server]
+# Serverar typsnitten i static/fonts. Allt i static/ är publikt läsbart.
+enableStaticServing = true
+
 [theme]
 # Palett ur design_system.md avsnitt 1. Detaljerade komponentstilar ligger
 # i den centrala CSS-strängen i utils/css.py.
 primaryColor = "#2C5F8A"
-backgroundColor = "#FAF7F2"
+backgroundColor = "#FBF8F1"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1A2332"
+textColor = "#1C1A17"
 linkColor = "#2C5F8A"
 borderColor = "#E5E0D8"
 baseRadius = "0.5rem"
 
-# Typsnitt (design_system.md avsnitt 2): kontroller och UI i sans, rubriker
-# i serif, lagrum och kod i monospace. Alla tre följer med Streamlit, så
-# ingen typsnittsfil och ingen CDN behövs. Lång lästext (scenarier,
-# tutorsvar) sätts i serif direkt i CSS-mallen.
-font = "sans-serif"
-headingFont = "serif"
-codeFont = "monospace"
+# Typsnitt (design_system.md avsnitt 2): kontroller och UI i Fira Sans,
+# rubriker i Spectral, lagrum och kod i Fira Mono. Filerna ligger i
+# static/fonts och hämtas aldrig från en CDN. Reservstackarna är samma som
+# i :root i utils/css.py.
+font = "Fira Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+headingFont = "Spectral, Georgia, Iowan Old Style, Times New Roman, serif"
+codeFont = "Fira Mono, ui-monospace, SF Mono, Menlo, Consolas, monospace"
 
 # Semantiska färger, så att st.success, st.error, st.warning och st.info
 # följer appens palett i stället för Streamlits standardfärger.
@@ -34,6 +38,72 @@ greenBackgroundColor = "#EAF4EE"
 redBackgroundColor = "#FBEDEA"
 yellowBackgroundColor = "#FFF8E1"
 blueBackgroundColor = "#EAF1F7"
+
+[[theme.fontFaces]]
+family = "Spectral"
+url = "app/static/fonts/spectral-latin-400-normal.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Spectral"
+url = "app/static/fonts/spectral-latin-400-italic.woff2"
+weight = 400
+style = "italic"
+
+[[theme.fontFaces]]
+family = "Spectral"
+url = "app/static/fonts/spectral-latin-600-normal.woff2"
+weight = 600
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Spectral"
+url = "app/static/fonts/spectral-latin-700-normal.woff2"
+weight = 700
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Sans"
+url = "app/static/fonts/fira-sans-latin-400-normal.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Sans"
+url = "app/static/fonts/fira-sans-latin-400-italic.woff2"
+weight = 400
+style = "italic"
+
+[[theme.fontFaces]]
+family = "Fira Sans"
+url = "app/static/fonts/fira-sans-latin-500-normal.woff2"
+weight = 500
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Sans"
+url = "app/static/fonts/fira-sans-latin-600-normal.woff2"
+weight = 600
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Sans"
+url = "app/static/fonts/fira-sans-latin-700-normal.woff2"
+weight = 700
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Mono"
+url = "app/static/fonts/fira-mono-latin-400-normal.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Fira Mono"
+url = "app/static/fonts/fira-mono-latin-700-normal.woff2"
+weight = 700
+style = "normal"
 
 [client]
 # Ett fel visar ett allmänt meddelande, inte källkod och stackspår.

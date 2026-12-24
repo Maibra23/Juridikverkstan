@@ -17,7 +17,8 @@ CSS_MALL = """
             --gron: {GREEN}; --varn-fg: {WARN_FG}; --varn-bg: {WARN_BG};
             --varn-mork: {WARN_DARK}; --fel: {ERROR};
 
-            /* Typskala (design_system.md 2.1). Sex steg, en roll var. */
+            /* Typskala (design_system.md 2.1). En roll per steg. */
+            --t-titel: 48px;    /* appens namn på startsidan */
             --t-hero: 34px;     /* sidrubrik, en per sida */
             --t-fall: 28px;     /* rättsfallets rubrik i boken */
             --t-h2: 22px;       /* avsnittsrubrik */
@@ -31,11 +32,11 @@ CSS_MALL = """
             --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
             --s5: 24px; --s6: 32px; --s7: 48px;
 
-            /* Typsnittsstackar (design_system.md 2). Endast systemtypsnitt:
-               inga typsnittsfiler, ingen CDN. */
-            --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
-            --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            /* Typsnittsstackar (design_system.md 2). Filerna ligger i
+               static/fonts och deklareras i .streamlit/config.toml. */
+            --font-serif: "Spectral", Georgia, "Iowan Old Style", "Times New Roman", serif;
+            --font-mono: "Fira Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+            --font-sans: "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
             /* Dämpade toner och textguld (design_system.md 1). Guld som TEXT
                använder den mörkare nyansen: --guld klarar bara 3.2:1 och duger
@@ -55,7 +56,7 @@ CSS_MALL = """
 
             /* Hörnradier och kortskugga. */
             --r1: 6px; --r2: 10px; --r3: 12px;
-            --skugga: 0 1px 3px rgba(26,35,50,.06);
+            --skugga: 0 1px 3px rgba(28,26,23,.06);
         }}
         /* Text bara för skärmläsare, t.ex. stepperns tillstånd och att en
            länk öppnas i ny flik. Standardmönstret för visuellt dold text. */
@@ -207,8 +208,8 @@ CSS_MALL = """
         }}
         /* Navigeringshierarki i sidopanelen (design_system.md 4.1).
            Nivåerna skiljs åt med indrag, storlek och färgstyrka, inte med
-           ikoner: huvudkategori (versaler, blå) > underkategori (bläck)
-           > undergren (grå) > modul (st.page_link). */
+           ikoner: huvudkategori (versaler) > underkategori > undergren
+           > modul (st.page_link). Färgerna på lädret sätts i utils/bok.py. */
         /* Sidopanelens vertikala rytm följer spacingskalan (2.2): avståndet
            MELLAN grupper är alltid större än avståndet INOM en grupp, så
            närheten bär strukturen utan att kräva ramar eller linjer. */
@@ -254,7 +255,7 @@ CSS_MALL = """
         .jok-legend-post {{ display: inline-flex; align-items: center; gap: .4rem; }}
         .jok-swatch {{
             display: inline-block; width: .85rem; height: .85rem;
-            border-radius: 3px; border: 1px solid rgba(26,35,50,.25);
+            border-radius: 3px; border: 1px solid rgba(28,26,23,.25);
             flex: 0 0 auto;
         }}
 
