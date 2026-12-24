@@ -37,5 +37,5 @@ desamma som tidigare.
 
 ### Rättat
 
-- Kraftvyns informationsruta läggs under kartan på telefon i stället för ovanpå
-  den.
+- Kraftvyns informationsruta ligger under kartan på telefon i stället för bredvid
+  den, så att kartan får hela bredden.
