@@ -1,15 +1,17 @@
 # design_system.md: UI riktlinjer för juridikappen
 
-Målbild: lugnt, förtroendeingivande och läsbart, som en modern juridisk publikation snarare än en dashboard. Designen ska bära långa textstycken (scenarier, analyser) utan trötthet.
+Målbild: lugnt, förtroendeingivande och läsbart, som en lagbok uppslagen på ett skrivbord snarare än en dashboard. Designen ska bära långa textstycken (scenarier, analyser) utan trötthet.
 
 ## 1. Färgpalett
 
 Definieras i .streamlit/config.toml och i en central CSS sträng i utils/css.py.
 
-* **Bläck** `#1A2332` : primär text och rubriker. Mörkblå snarare än svart, mjukare för långläsning.
-* **Pergament** `#FAF7F2` : appbakgrund. Varm off white som signalerar dokument och bok.
-* **Panel** `#FFFFFF` : kortbakgrund, med tunn ram `#E5E0D8`.
-* **Myndighetsblå** `#2C5F8A` : primär accent, knappar, länkar, aktiva flikar.
+* **Bläck** `#1C1A17` : primär text och rubriker. Varmt svart, som tryckfärg på papper.
+* **Pergament** `#FBF8F1` : boksidan. Varm off white som signalerar dokument och bok.
+* **Panel** `#FFFFFF` : kortbakgrund, med tunn ram `#E2DACB`. Samma ramfärg i korten, i temat och runt graferna.
+* **Myndighetsblå** `#2C5F8A` : länkar, aktiva flikar, valda kontroller, pågående steg. Temats `primaryColor`.
+* **Rubrikrött** `#8E1B1B` : raden ovanför en rubrik, startsidans underrubrik och vyns enda primära knapp. Aldrig felmeddelanden; de har sin egen röda och alltid ord.
+* **Läder** `#3B1A17` med ljusare och mörkare ton: ytan runt boken och sidopanelen.
 * **Paragrafguld** `#B8860B` : sekundär accent, används uteslutande för lagrumschips och paragrafsymboler. Att guld alltid betyder lagrum ger snabb visuell igenkänning.
 * **Godkänd** `#2E7D4F` : korrekt svar, verifierade referenser.
 * **Varning** accent `#C9971C`, bakgrund `#FFF8E1`, ram och text `#8A6914` : overifierade lagrum, stale förklaringar. Ramar och text på varningsbakgrund använder den mörka nyansen så att kontrasten klarar WCAG (ram ≥ 3:1, text ≥ 4.5:1).
@@ -25,11 +27,14 @@ hårdkodas:
 | `--gra` | `#6B6459` | Metadata, dämpade etiketter | 5.5:1 mot vitt |
 | `--gra-dampad` | `#736C5E` | "(kommer)"-rader i sidopanelen | minst 4.5:1 mot vitt och pergament |
 | `--guld-text` | `#8A6608` | Guld som **text**, t.ex. paragrafspann i lagkorten | minst 4.5:1 mot vitt och pergament |
+| `--rubrik` | `#8E1B1B` | Rubrikrött, även under vit text | minst 4.5:1 åt båda hållen |
+| `--pa-lader`, `--pa-lader-2` | `#F1E6D6`, `#D9C9B4` | Text på läder, stark och dämpad | minst 4.5:1 mot lädrets toner |
+| `--ram-falt` | `#8F8778` | Skrivfältens ram och svarsalternativens ringar | minst 3:1 mot pergament och vitt |
 
 `--guld` (`#B8860B`) når bara cirka 3.2:1 och används därför endast för ramar,
 linjer och grafnoder, aldrig för text. `tests/test_ui.py` räknar ut kontrasten
-för alla tre texttokens och vaktar att typsnittsstackar och gråtoner bara
-deklareras i `:root`.
+för de grå och guldfärgade texttokens och vaktar att typsnittsstackar och
+gråtoner bara deklareras i `:root`. `tests/test_bok.py` räknar på resten.
 
 config.toml bär paletten även för Streamlits egna komponenter, så att
 st.success, st.error, st.warning och st.info, ramar och länkar följer appens
@@ -37,15 +42,15 @@ färger utan CSS-överskrivningar:
 ```toml
 [theme]
 primaryColor = "#2C5F8A"
-backgroundColor = "#FAF7F2"
+backgroundColor = "#FBF8F1"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1A2332"
+textColor = "#1C1A17"
 linkColor = "#2C5F8A"
-borderColor = "#E5E0D8"
+borderColor = "#E2DACB"
 baseRadius = "0.5rem"
-font = "sans-serif"
-headingFont = "serif"
-codeFont = "monospace"
+font = "Fira Sans, system-ui, ..."       # hela stacken står i config.toml
+headingFont = "Spectral, Georgia, ..."
+codeFont = "Fira Mono, ui-monospace, ..."
 greenColor = "#2E7D4F"          # samt greenBackgroundColor = "#EAF4EE"
 redColor = "#B3402A"            # samt redBackgroundColor = "#FBEDEA"
 yellowColor = "#8A6914"         # samt yellowBackgroundColor = "#FFF8E1"
@@ -59,17 +64,19 @@ toolbarMode = "minimal"         # ingen Deploy-knapp i sidhuvudet
 
 ## 2. Typografi
 
-* **Rubriker**: systemserif, Georgia, "Iowan Old Style", "Times New Roman". Serif för rubriker ger den juridiska, bokliga karaktären. Inga typsnittsfiler skeppas och ingen CDN används; stackarna är rena systemstackar så att appen ser likadan ut lokalt och på Streamlit Cloud.
-* **UI**: knappar, etiketter, fält, flikar, tabeller och bildtexter i sans (temats `font = "sans-serif"`). Kontroller ska se ut som kontroller, inte som brödtext.
-* **Lång lästext**: scenarier, tutorsvar och begreppsfält sätts i serif direkt i CSS-mallen, eftersom de läses som en text och inte som ett gränssnitt.
-* Temats `font`, `headingFont` och `codeFont` pekar på typsnitt som följer med Streamlit, så regeln om inga typsnittsfiler och ingen CDN gäller fortfarande.
-* **Lagrum och kod**: systemmonospace, ui-monospace, "SF Mono", Menlo, Consolas. Monospace för lagrum gör dem lätta att skanna och kopiera.
-* Storlekar: brödtext 17px med radavstånd 1.65 (långläsning), rubriknivåer 28/22/18px, chips och metadata 14px.
+* **Rubriker**: Spectral. Serif för rubriker ger den juridiska, bokliga karaktären.
+* **UI**: knappar, etiketter, fält, flikar, tabeller och bildtexter i Fira Sans. Kontroller ska se ut som kontroller, inte som brödtext.
+* **Lång lästext**: scenarier, lagtext, tutorsvar och begreppsfält sätts i Spectral direkt i CSS-mallen, eftersom de läses som en text och inte som ett gränssnitt.
+* **Lagrum och kod**: Fira Mono. Monospace för lagrum gör dem lätta att skanna och kopiera.
+* **Filerna följer med appen.** Elva woff2-filer och licensen (SIL OFL) ligger i `static/fonts` och deklareras under `[[theme.fontFaces]]` i config.toml. Inget hämtas från en CDN eller från Google när appen körs. Reservstackarna i `:root` och i config.toml är samma, och `tests/test_ui.py` vaktar det.
+* Filerna täcker latinska tecken. Pilar och matematiska tecken saknas i dem och ska därför inte användas i gränssnittstext.
+* Graferna ritas i egna `components.html`-ramar dit appens typsnitt inte når. De använder systemets sans.
+* Storlekar: brödtext 17px med radavstånd 1.65 (långläsning), rubriknivåer 34/28/22/18px, chips och metadata 13px.
 * Maxbredd för löptext: 46rem. Scenariotext får aldrig löpa över hela skärmbredden.
 
 ### 2.1 Typskala
 
-Sex steg, en roll var, deklarerade som CSS-variabler i `:root` i CSS-mallen
+Åtta steg, en roll var, deklarerade som CSS-variabler i `:root` i CSS-mallen
 `utils/css.py` (injiceras av `inject_css()` i `utils/ui.py`). Inga px-värden
 för `font-size` får förekomma utanför den deklarationen, med ett dokumenterat
 undantag för `utils/taxonomi_ui.py`s vis-network-iframe: den ritas i en egen
@@ -79,7 +86,9 @@ det.
 
 | Token | px | Roll |
 |---|---|---|
-| `--t-hero` | 28 | Sidrubrik, en per sida |
+| `--t-titel` | 48 | Appens namn på startsidan, bara där |
+| `--t-hero` | 34 | Sidrubrik, en per sida |
+| `--t-fall` | 28 | Rättsfallets rubrik i boken, sidrubrik på telefon |
 | `--t-h2` | 22 | Avsnittsrubrik |
 | `--t-h3` | 18 | Kortrubrik |
 | `--t-brod` | 17 | Brödtext, scenarier |
@@ -103,10 +112,12 @@ handsatta och konverteras när respektive komponent ändå ändras.
 
 ## 3. Komponentbibliotek (utils/ui.py)
 
-Alla komponenter är Pythonfunktioner som renderar st.markdown med klasser ur den centrala CSS strängen.
+Alla komponenter är Pythonfunktioner som ger HTML med klasser ur den centrala CSS strängen, ritad med `st.html`. Bokens egen form (sidan, uppslaget, registret, lädret) ligger för sig i `utils/bok.py`, se avsnitt 4.
 
 * **render_lagrum_chip(ref)**: guldkantad pill med paragrafsymbol, lagrummet i monospace och lagens fulla namn som tooltip. Klick öppnar lagen.nu i ny flik. Verifierad chip har guldram, overifierad chip har varningsbakgrund och prefixet "Ej verifierad:".
-* **render_rnts_steg(steg, status)**: fyrstegs vertikal stepper (Rättsfrågan, Norm, Tillämpning, Slutsats) med statusikoner: tom cirkel (ej påbörjad), blå (under arbete), grön bock (godkänd), gul (behöver mer). Visas till vänster om formuläret på bred skärm, ovanför på smal.
+* **render_rnts_steg(steg, vagrat)**: stepper i fyra steg (Rättsfrågan, Norm, Tillämpning, Slutsats) med statusikoner: tom cirkel (ej påbörjad), blå (under arbete), grön bock (godkänd), gul (behöver mer). I rättsfallsvyn är den vågrät och står ovanför fälten i alla bredder.
+* **render_paragraf(ref, text)**: uppslagen lagtext mellan två tunna guldlinjer. Lång text visas med sin inledning och resten bakom "Visa hela paragrafen". Används bara för lagrum som studenten själv har skrivit och som registret har verifierat.
+* **titelsida(namn, devis, ingress)**: startsidans titelsida, vänsterställd som resten av boken. Appens namn är sidans enda `h1`.
 * **render_case(rubrik, metadata, scenariotext)**: scenariokort med rubrik,
   faktatext, diskret metadatarad (svårighetsgrad, uppskattad tid) och en tunn
   guldlinje överst. Basen för alla innehållsblock. `render_kort` och
@@ -115,7 +126,7 @@ Alla komponenter är Pythonfunktioner som renderar st.markdown med klasser ur de
 * **render_tutortext(text, rapport)**: tutorsvar där verifierade lagrum ersatts av chips och overifierade avsnitt fått gul markering. RNTS rubrikerna i svaret renderas som små kapitäler i myndighetsblått.
 * **render_varning(text)** och **render_info(text)**: gula respektive blå informationskort, används för budgettak, stale förklaringar och disclaimer. Båda tillåter **fet** och *kursiv*; resten av texten escapas.
 
-**Knappar.** Exakt en primär knapp per vy, för vyns huvudsakliga nästa steg: CTA:n på Hem, "Be tutorn granska min analys" i rättsfallsfliken, "Generera nytt rättsfall" på Kunskapsutmaning (sidans enda handling). Valfria eller upprepade handlingar är sekundära: generering i modulfliken, tutorn i quizet, "Svara", "Rätta", facitgrinden, rensknappar. Navigering görs med `st.page_link`, och sidlänkar i innehållsytan har länkfärg.
+**Knappar.** Exakt en primär knapp per vy, för vyns huvudsakliga nästa steg: CTA:n på Hem, "Be tutorn granska min analys" i rättsfallsfliken, "Generera nytt rättsfall" på Kunskapsutmaning (sidans enda handling). Den primära knappen är rubrikröd med vit text. Blått är länkar, fokus och val, så rött och blått säger alltid olika saker. Valfria eller upprepade handlingar är sekundära: generering i modulfliken, tutorn i quizet, "Svara", "Rätta", facitgrinden, rensknappar. Navigering görs med `st.page_link`, och sidlänkar i innehållsytan har länkfärg.
 
 **Upprepade övningsobjekt** (quizfråga, lagrumsjaktsuppgift, Kunskapstests modulrader) ligger i `st.container(border=True)` i stället för mellan avdelare; ramen ärver temats `borderColor` och `baseRadius`.
 
@@ -133,10 +144,16 @@ Alla komponenter är Pythonfunktioner som renderar st.markdown med klasser ur de
 
 ## 4. Layout och navigering
 
-* **Innehållskolumnen**: appen kör `layout="wide"` och huvudkolumnen begränsas **inte** i CSS. En centrerad kolumn på 46 rem prövades 2026-08-07 och valdes bort: den gjorde varje sida smal, inte bara löptexten, och Rättskartan och Kunskapskartan behövde undantag för att deras grafer inte skulle klämmas ihop. 46 rem-regeln i avsnitt 2 gäller därför appens egna innehållsblock (`.jok-*`), som sätter sin egen maxbredd. Följden att Streamlits egna widgets (captions, knappar, flikar) saknar breddtak är accepterad.
-* **Startsidan**: hjältesektion med kursnamn och en mening om metoden, disclaimer, en enda call-to-action-knapp (pekar på nästa ej påbörjade ovningsmodul i kursordning, med en rad som säger varför; först när alla övningsmoduler är påbörjade faller den tillbaka på senast besökta modul) och en framstegssektion (påbörjade moduler, genomförda rättsfall och quizresultat som tre tal med etikett via `stat_rad`, en rad om att sessionen är flyktig, exportknappar). Under disclaimern en lugn textrad med RNTS-metodens fyra steg (`pipeline_steps`), ren text utan ram så att den inte misstas för navigering. Ingen modullista: sidopanelen är appens enda navigering, så startsidan visar var du är i appen i stället för att upprepa vad som redan finns i den. Disclaimer i sidfoten.
+* **Boken** (`utils/bok.py`): huvudytan är en papperssida som ligger på läder, och sidopanelen är av samma läder. Formen bär en funktion: rättsfallet och analysen ligger på var sin sida av ett uppslag, precis som en student arbetar med lagboken öppen bredvid sina anteckningar.
+* **Registret**: tolv färgade flikar i sidans högerkant, en per övningsmodul, som tumregistret i en lagbok. Det är en genväg och aldrig den enda vägen: sidopanelens träd är appens fullständiga navigering. Namnen är kortformer (Avtal, Köp, Straff) och ligger tillsammans med färgerna i `REGISTER`. Den öppna modulens flik är ingen länk, är bredare än de andra och har `aria-current`. Registret ligger sist i dokumentet, så att tangentbordet når sidans innehåll före de tolv genvägarna. Det visas inte på Kunskapstest, som redan listar alla moduler, och inte när fönstret är 1000 px eller smalare.
+* **Brytpunkter**: boken mäter sin egen bredd med en container query, eftersom sidopanelen kan vara öppen eller stängd i samma fönster. Under 940 px staplas uppslagets två sidor, under 760 px även raden för fallval. Vid fönsterbredd 1000 px och smalare försvinner lädret runt sidan och listen med menyknappen blir ogenomskinlig.
+* **Text som överlever ett sidbyte**: `utils/bevara.py` kopierar det studenten skrivit innan en sida byts och lägger tillbaka det efteråt. Registret gör det lätt att hoppa mellan moduler, och då får ett hopp aldrig kosta en halvskriven analys.
+
+* **Innehållskolumnen**: appen kör `layout="wide"` och innehållet följer boksidans bredd, utan en egen smalare spalt. En centrerad kolumn på 46 rem prövades 2026-08-07 och valdes bort: den gjorde varje sida smal, inte bara löptexten, och Rättskartan och Kunskapskartan behövde undantag för att deras grafer inte skulle klämmas ihop. 46 rem-regeln i avsnitt 2 gäller därför appens egna innehållsblock (`.jok-*`), som sätter sin egen maxbredd. Följden att Streamlits egna widgets (captions, knappar, flikar) saknar breddtak är accepterad.
+* **Startsidan**: titelsida med appens namn, en rad om vad den tränar och en mening om metoden, disclaimer, en enda call-to-action-knapp (pekar på nästa ej påbörjade ovningsmodul i kursordning, med en rad som säger varför; först när alla övningsmoduler är påbörjade faller den tillbaka på senast besökta modul) och en framstegssektion (påbörjade moduler, genomförda rättsfall och quizresultat som tre tal med etikett via `stat_rad`, en rad om att sessionen är flyktig, exportknappar). Under disclaimern RNTS-metodens fyra steg som en numrerad lista (`pipeline_steps`), ren text utan ram så att den inte misstas för navigering. Ingen modullista: sidopanelen är appens enda navigering, så startsidan visar var du är i appen i stället för att upprepa vad som redan finns i den. Disclaimer i sidfoten.
 * **Modulsida**: tre flikar i fast ordning: Rättsfall, Quiz, Lagrumsjakt. Samma struktur i alla moduler så att navigationen blir automatisk.
-* **Case vyn**: fallet först. Ordningen i rättsfallsfliken är: TRÄNAR-raden, "Välj rättsfall", en ram "Nytt fiktivt rättsfall" med svårighetsgrad och en sekundär genereringsknapp ("Visa appens rättsfall" visas där bara när ett genererat fall är aktivt), sedan två kolumner på bred skärm: vänster scenariokortet, höger en vågrät stepper ovanför RNTS-fälten. Kolumnerna staplas i samma ordning på smal skärm. Scenariokortets metadatarad säger alltid källan: "Appens rättsfall" eller "Genererat rättsfall, lagrum kontrollerade mot registret". Knappordning: primär "Be tutorn granska min analys" (flikens enda primära knapp), sekundär "Jag har försökt, visa facit" bakom en upplåsningsgrind; facit visas först efter klick, inte i en alltid synlig expander. En sticky fallkolumn är uppskjuten: den kräver CSS på Streamlits interna kolumnelement.
+* **Case vyn**: fallet först. Ordningen i rättsfallsfliken är: TRÄNAR-raden, "Välj rättsfall", en ram "Nytt fiktivt rättsfall" med svårighetsgrad och en sekundär genereringsknapp ("Visa appens rättsfall" visas där bara när ett genererat fall är aktivt), sedan uppslaget: rättsfallet på vänster sida, och på höger sida en vågrät stepper ovanför RNTS-fälten. Alla fyra fälten syns samtidigt. Sidorna staplas i samma ordning när boken blir smal. Scenariokortets metadatarad säger alltid källan: "Appens rättsfall" eller "Genererat rättsfall, lagrum kontrollerade mot registret". Knappordning: primär "Be tutorn granska min analys" (flikens enda primära knapp), sekundär "Jag har försökt, visa facit" bakom en upplåsningsgrind; facit visas först efter klick, inte i en alltid synlig expander. Fallsidan följer inte med när man rullar: lagtexten under fallet gör sidan för hög för det.
+* **Uppslagen lagtext**: när studenten har skrivit ett lagrum som registret verifierar visas paragrafens text. I uppslaget står den under rättsfallet, och när sidorna staplas under Normfältet, så att fältet inte flyttar sig medan man skriver. Högst tre paragrafer visas. Appen visar aldrig en paragraf som studenten inte själv har angett, för då vore uppslaget ett facit.
 * **Modulsidans rubrikrad**: raden ovanför titeln visar modulens plats i rättssystemet ("CIVILRÄTT / FÖRMÖGENHETSRÄTT / KONTRAKTSRÄTT"), härledd ur navigeringsträdet, i stället för att upprepa titeln.
 * **Kunskapstest**: ett nav, inte en lista. En ram per modul med quizfrågor i appens ordning: länk till modulen, "x av y besvarade", andel rätt och en framstegsstapel. Listan visas även i tomläget, så att sidan aldrig är en återvändsgränd.
 * **Sidopanel**: modulnavigering överst, en rad LLM-status nederst. Statusraden
@@ -151,18 +168,19 @@ Sidopanelen speglar svensk rätts systematik i stället för filordningen i sido
 
 | Nivå | Exempel | Komponent | Typografi och färg |
 |---|---|---|---|
-| Huvudkategori | CIVILRÄTT | `.jok-nav-kategori` | 12 px monospace, versaler, teckenmellanrum 0.1 em, myndighetsblå (`--bla`), fet. |
-| Underkategori | Förmögenhetsrätt | `.jok-nav-under` | 13 px, halvfet, bläck (`--bl`). Marginal ovanför för att gruppera. |
-| Undergren | Kontraktsrätt | `.jok-nav-gren` | 12 px, halvfet, grå `#6B6459`, indrag 0.6 rem. |
-| Modul (byggd) | Avtalsrätt | `st.page_link` | Streamlits länkstil, ärver appens accentfärg. |
-| Modul (planerad) | Statsrätt och förvaltningsrätt (kommer) | `.jok-nav-kommer` | 13 px, dämpad grå `#9A9384`, indrag `--s3`. Aldrig klickbar. En rad per grupp, inte en rad per modul. |
+| Huvudkategori | CIVILRÄTT | `.jok-nav-kategori` | `--t-etikett`, monospace, versaler, teckenmellanrum 0.1 em, dämpad (`--pa-lader-2`), fet. |
+| Underkategori | Förmögenhetsrätt | `.jok-nav-under` | `--t-etikett`, halvfet, ljus (`--pa-lader`). Marginal ovanför för att gruppera. |
+| Undergren | Kontraktsrätt | `.jok-nav-gren` | `--t-etikett`, halvfet, dämpad (`--pa-lader-2`), indrag `--s3`. |
+| Modul (byggd) | Avtalsrätt | `st.page_link` | Ljus text (`--pa-lader`), ljusare läder bakom den öppna sidan. |
+| Modul (planerad) | Statsrätt och förvaltningsrätt (kommer) | `.jok-nav-kommer` | `--t-etikett`, dämpad (`--pa-lader-2`), indrag `--s3`. Aldrig klickbar. En rad per grupp, inte en rad per modul. |
 
 Regler:
 
 * Endast moduler med en faktisk sida är länkar. Planerade moduler visas gråtonade med suffixet "(kommer)" så att appens omfattning syns utan att ge trasiga länkar. **Flera planerade moduler i samma grupp delar en rad** ("Statsrätt och förvaltningsrätt (kommer)"): de går ändå inte att öppna, så de behöver inte var sin rad för att visa att de finns. Omfattningen syns, raderna kostar mindre.
 * **En grupp vars enda barn är en modul med samma namn ritar ingen egen rubrik.** Raden skulle bara upprepa ordet direkt under sig självt, vilket Personrätt gjorde bokstavligen. Gruppen finns kvar i `NAV_TRAD`, så systematiken och `rubrikkedja()` är oförändrade, det är bara raden som utgår. Villkoret är namnidentitet, **inte** "har bara ett barn": modullänkar ritas av `st.page_link` och saknar indrag, så grupprubriken är det enda som knyter en modul till sin gren. Fäller man Ersättningsrätt hamnar Skadeståndsrätt visuellt under Kontraktsrätt, och panelen påstår då något juridiskt falskt. Rubriker som bär doktrin står kvar även med ett enda barn.
 * Hela trädet visas samtidigt. Panelen har inga hopfällbara sektioner: en navigering som måste öppnas döljer appens struktur i stället för att visa den, och studenten ska kunna se hela rättssystemet på en gång. Panelen kortas därför genom att ta bort upprepning, aldrig genom att gömma innehåll bakom ett klick.
-* Den vertikala rytmen följer spacingskalan i 2.2: avståndet mellan huvudkategorier (`--s5`) är större än mellan undergrenar (`--s2`), som i sin tur är större än mellan raderna inom en gren (`--s1`). Närheten bär grupperingen, så panelen klarar sig utan ramar och linjer.
+* Den vertikala rytmen följer spacingskalan i 2.2: avståndet mellan huvudkategorier (`--s5`) är större än mellan undergrenar (`--s2`), som i sin tur är större än mellan raderna inom en gren (`--s1`). Närheten bär grupperingen, så panelen klarar sig utan ramar och avdelare.
+* **Vägen till den öppna sidan** markeras på varje rubrik ovanför den: vit text, fet stil och en linje till vänster. Linjen betyder alltid "här är du" och används inte till något annat i panelen.
 * Paragrafguld (`--guld`) används aldrig i navigeringen. Guld är reserverat för lagrum enligt avsnitt 1.
 * Nivåerna får inte skiljas åt med emoji eller ikoner. Hierarkin bärs av indrag
   och färgstyrka. **Förbudet gäller hela appen**, inte bara navigeringen: inga

@@ -362,6 +362,8 @@ CSS_MALL = """
             margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--ram);
             font-size: var(--t-etikett); color: var(--gra); max-width: 46rem;
         }}
+        /* Datumet ska inte brytas vid bindestrecken. */
+        .jok-footer span {{ white-space: nowrap; }}
 
         /* Vilket RNTS-steg en aktivitet tränar. Dämpad kapitälrad: informativ
            en gång, därefter tyst. */

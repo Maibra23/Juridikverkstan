@@ -28,8 +28,8 @@ from utils.css import CSS_MALL
 from utils.navigation import NAV_TRAD, Modul, Nod
 from utils.rnts import RNTS_STEG
 
-APP_VERSION = "0.1.0"
-APP_UPDATED = "2026-11-23"
+APP_VERSION = "1.0.0"
+APP_UPDATED = "2026-12-24"
 
 # --- Palett (design_system.md avsnitt 1) ------------------------------------
 BLACK = "#1C1A17"       # Bläck: primär text och rubriker
@@ -521,7 +521,7 @@ def footer_note(version: str = APP_VERSION, updated: str = APP_UPDATED) -> str:
         '<div class="jok-footer">'
         "Detta är ett studieverktyg, inte juridisk rådgivning. "
         "Kontrollera alltid lagrum mot lagen.nu. "
-        f"Version {html.escape(version)}, uppdaterad {html.escape(updated)}."
+        f"Version {html.escape(version)}, uppdaterad <span>{html.escape(updated)}</span>."
         "</div>"
     )
 
