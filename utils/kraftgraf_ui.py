@@ -85,7 +85,7 @@ SOK_MAX_TRAFFAR = 12
 #
 # Neutrala ytfärger ur appens palett. Ingen av dem är guld.
 
-_RAM = "#E5E0D8"
+_RAM = "#E2DACB"
 _YTA = "#FFFFFF"
 _PANELYTA = "#FDFCFA"
 _TEXT = "#1C1A17"
@@ -299,7 +299,7 @@ def _stil(hojd: int) -> str:
   #jok-kraft-aterstall {{
     position: absolute; top: 12px; right: 12px; padding: .4rem .7rem;
     background: {_YTA}; border: 1px solid {_RAM}; border-radius: 8px;
-    color: {_LANK}; font-family: serif; font-size: 14px; cursor: pointer;
+    color: {_LANK}; font-family: sans-serif; font-size: 14px; cursor: pointer;
   }}
 </style>
 """

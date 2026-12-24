@@ -73,7 +73,7 @@ def _bygg_html(graf: Graf, hojd: int = 600) -> str:
     )
 
     return f"""
-<div id="kunskapsgraf" style="height:{hojd}px;border:1px solid #E5E0D8;
+<div id="kunskapsgraf" style="height:{hojd}px;border:1px solid #E2DACB;
      border-radius:8px;background:#FFFFFF;"></div>
 <script src="{_VIS_NETWORK_CDN}"></script>
 <script>

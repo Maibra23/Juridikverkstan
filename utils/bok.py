@@ -128,6 +128,10 @@ BOK_CSS = """
 [data-testid="stMain"] [data-baseweb="select"]:not(:focus-within) > div:first-child {
     border-color: var(--ram-falt) !important;
 }
+/* Samma sak för svarsalternativens ringar och för en framstegsrad på noll. */
+[data-testid="stMain"] [data-testid="stRadioOption"]:not(:has(input:checked))
+    > div > div:first-child { border-color: var(--ram-falt); }
+[data-testid="stMain"] [data-testid="stProgressBarTrack"] { background: var(--ram); }
 
 /* Uppslagen lagtext: paragrafen som studenten själv har angett. */
 .bok-paragraf {
@@ -240,7 +244,7 @@ BOK_CSS = """
     [data-testid="stLayoutWrapper"]:has(> .st-key-lagtext_smal) { display: block; }
     .st-key-fallval_nytt { border-left: 0 !important; padding-left: 0 !important; }
     .st-key-hogersida {
-        border-top: 1px solid var(--ram-uppgift); padding-top: var(--s5);
+        border-top: 1px solid var(--ram); padding-top: var(--s5);
     }
 }
 /* Valen ovanför fallet radbryts, så att hela svårighetsskalan syns. */

@@ -7,7 +7,7 @@ Ansvarar för allt visuellt som delas mellan sidorna:
   ur utils.navigation och en statusrad för återstående LLM-anrop
   (session + dagsbudget), som utökas med modellnamn först när något
   faktiskt är begränsat
-- hero, section_heading, pipeline_steps, footer_note:
+- hero, titelsida, section_heading, pipeline_steps, footer_note:
   HTML-byggstenar för landningssidor och modulsidor
 - render_session_cap_card / render_daily_cap_card: vänliga svenska
   informationskort när anropsbudgeten är slut
@@ -35,7 +35,7 @@ APP_UPDATED = "2026-11-23"
 BLACK = "#1C1A17"       # Bläck: primär text och rubriker
 PARCHMENT = "#FBF8F1"   # Pergament: boksidan
 PANEL = "#FFFFFF"       # Panel: kortbakgrund
-BORDER = "#E5E0D8"      # Kortram
+BORDER = "#E2DACB"      # Kortram
 BLUE = "#2C5F8A"        # Myndighetsblå: primär accent
 GOLD = "#B8860B"        # Paragrafguld: enbart lagrum
 GREEN = "#2E7D4F"       # Godkänd
@@ -68,6 +68,15 @@ def hero(eyebrow: str, title: str, lead: str) -> str:
     return (
         f'<div class="jok-hero"><div class="eyebrow">{html.escape(eyebrow)}</div>'
         f"<h1>{html.escape(title)}</h1><p>{html.escape(lead)}</p></div>"
+    )
+
+
+def titelsida(namn: str, devis: str, ingress: str) -> str:
+    """Bokens titelsida: appens namn, vad den tränar och hur (startsidan)."""
+    return (
+        f'<div class="jok-titelsida"><h1>{html.escape(namn)}</h1>'
+        f'<p class="devis">{html.escape(devis)}</p>'
+        f"<p>{html.escape(ingress)}</p></div>"
     )
 
 
@@ -177,16 +186,16 @@ def render_rnts_steg(steg: tuple[tuple[str, str], ...], vagrat: bool = False) ->
 
 
 def pipeline_steps(steps: list[str]) -> str:
-    """Vågrät stegrad för arbetsgången, t.ex. RNTS-metoden på startsidan.
+    """Numrerad lista över arbetsgången, t.ex. RNTS-metoden på startsidan.
 
     Ren text utan ram: stegen är en beskrivning av metoden, inte knappar, och
     ska inte kunna misstas för navigering (design_system.md 4, princip 6).
     """
     inner = "".join(
-        f'<span><span class="nr">{i}</span> {html.escape(s)}</span>'
+        f'<li><span class="nr" aria-hidden="true">{i}</span>{html.escape(s)}</li>'
         for i, s in enumerate(steps, 1)
     )
-    return f'<div class="jok-metod" aria-label="Arbetsgången">{inner}</div>'
+    return f'<ol class="jok-metod" aria-label="Arbetsgången">{inner}</ol>'
 
 
 def stat_rad(poster: tuple[tuple[str, str], ...]) -> str:

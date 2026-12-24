@@ -297,7 +297,7 @@ def _rendera_begrepp(b, namn_for: dict[str, str]) -> None:
     kol_modul, kol_djupare = st.columns([1, 1])
     with kol_modul:
         if b.modul_sida:
-            st.page_link(b.modul_sida, label="Öva i modulen →")
+            st.page_link(b.modul_sida, label="Öva i modulen")
     with kol_djupare:
         # LLM-lagret ligger på topp och ersätter aldrig grunddatan ovan.
         with st.popover("Förklara djupare med tutorn", width="stretch"):

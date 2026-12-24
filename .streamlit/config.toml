@@ -17,7 +17,7 @@ backgroundColor = "#FBF8F1"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#1C1A17"
 linkColor = "#2C5F8A"
-borderColor = "#E5E0D8"
+borderColor = "#E2DACB"
 baseRadius = "0.5rem"
 
 # Typsnitt (design_system.md avsnitt 2): kontroller och UI i Fira Sans,

@@ -195,7 +195,9 @@ def test_cta_mal_ny_session_ger_appens_forsta_modul():
     assert mal.titel == "Juridisk metod"
     assert mal.sida == "sidor/1_Juridisk_metod.py"
     assert mal.ateruppta is False
-    assert mal.skal
+    # Den som inte har börjat ska inte läsa om vad den redan gjort.
+    assert "redan gjort" not in mal.skal
+    assert "ny" in mal.skal
 
 
 def test_cta_mal_foredrar_nasta_i_kursordning_framfor_senast_besokt():
@@ -203,6 +205,7 @@ def test_cta_mal_foredrar_nasta_i_kursordning_framfor_senast_besokt():
     mal = cta_mal("Associationsrätt", pabborjade=frozenset({"Juridisk metod"}))
     assert mal.titel == "Personrätt"
     assert mal.ateruppta is False
+    assert "redan gjort" in mal.skal
 
 
 def test_cta_mal_alla_övningsmoduler_paborjade_ger_ateruppta():

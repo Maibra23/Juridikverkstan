@@ -51,8 +51,8 @@ CSS_MALL = """
             --sidskugga: #E9E2D2; --fals: #D9CFBA; --sidkant: #CFC5B2;
 
             /* Ramar på boksidan. Skrivfältens ram klarar 3:1 mot sidan, så att
-               det syns var man skriver. Uppgiftsramen är ren dekor. */
-            --ram-falt: #8F8778; --ram-uppgift: #E2DACB;
+               det syns var man skriver. Övriga ramar är dekor och använder --ram. */
+            --ram-falt: #8F8778;
 
             /* Hörnradier och kortskugga. */
             --r1: 6px; --r2: 10px; --r3: 12px;
@@ -106,14 +106,32 @@ CSS_MALL = """
             background: var(--panel); border: 1px solid var(--ram);
             border-radius: 999px; padding: .35rem .9rem; font-size: var(--t-etikett);
         }}
-        /* Metodraden på startsidan: text, inte knappar. */
+        /* Startsidan är bokens titelsida: namnet, devisen och metoden. */
+        .jok-titelsida {{ max-width: 46rem; margin: var(--s5) 0 var(--s5) 0; }}
+        .jok-titelsida h1 {{
+            font-family: var(--font-serif); color: var(--bl); font-weight: 600;
+            font-size: var(--t-titel); line-height: 1.1; margin: 0; padding: 0;
+        }}
+        .jok-titelsida p {{
+            font-size: var(--t-brod); line-height: 1.65; color: var(--bl); margin: 0;
+        }}
+        .jok-titelsida .devis {{
+            font-family: var(--font-serif); font-size: var(--t-h2); line-height: 1.4;
+            color: var(--rubrik); margin: var(--s2) 0 var(--s4) 0;
+        }}
+        /* Metoden som numrerad lista: text, inte knappar. */
         .jok-metod {{
-            display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5);
-            margin: var(--s2) 0 var(--s4) 0; font-size: var(--t-ui); color: var(--bl);
+            list-style: none; max-width: 28rem; padding: 0 !important;
+            margin: 0 0 var(--s4) 0; border-top: 1px solid var(--ram);
+        }}
+        .jok-metod li {{
+            display: flex; align-items: baseline; gap: var(--s3);
+            margin: 0 !important; padding: 5px 0 !important; border-bottom: 1px solid var(--ram);
+            font-family: var(--font-serif); font-size: var(--t-h3); color: var(--bl);
         }}
         .jok-metod .nr {{
             font-family: var(--font-mono); font-size: var(--t-etikett);
-            color: var(--bla); font-weight: 700; margin-right: var(--s1);
+            color: var(--rubrik); font-weight: 700;
         }}
         /* Framstegstal på startsidan. */
         .jok-stat-rad {{
@@ -357,7 +375,9 @@ CSS_MALL = """
         /* Smal skärm (telefon). Typskalan och spacingskalan gäller fortfarande;
            bara stegen byts, så att inget nytt värde införs. */
         @media (max-width: 640px) {{
-            .jok-hero h1 {{ font-size: var(--t-h2); }}
+            .jok-hero h1 {{ font-size: var(--t-fall); }}
+            .jok-titelsida h1 {{ font-size: var(--t-hero); }}
+            .jok-titelsida .devis {{ font-size: var(--t-h3); }}
             .jok-case, .jok-lagkort, .jok-begrepp {{ padding: var(--s4); }}
             .jok-stat-rad {{ gap: var(--s4); }}
             .jok-lagkort .avsnittsrad .spann {{ flex-basis: 5rem; }}

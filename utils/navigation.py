@@ -301,6 +301,10 @@ class CtaMal:
     skal: str = ""
 
 
+# Skälet som visas för den som inte har börjat öva än.
+NY_STUDENT_SKAL = "Appens första modul. Börja här om du är ny."
+
+
 def cta_mal(
     senast_besokt: str | None,
     pabborjade: frozenset[str] = frozenset(),
@@ -324,7 +328,9 @@ def cta_mal(
             nasta.namn,
             nasta.sida,
             False,
-            "Nästa i appen efter det du redan gjort.",
+            "Nästa i appen efter det du redan gjort."
+            if pabborjade
+            else NY_STUDENT_SKAL,
         )
 
     if senast_besokt:
@@ -341,5 +347,5 @@ def cta_mal(
         FALLBACK_CTA_TITEL,
         FALLBACK_CTA_SIDA,
         False,
-        "Appens första modul. Börja här om du är ny.",
+        NY_STUDENT_SKAL,
     )
