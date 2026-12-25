@@ -68,10 +68,10 @@ def test_registerlag_kraver_fortfarande_registermedlemskap():
 
 
 def test_referenslag_lacker_inte_in_i_kursregistret():
-    """Registret ska förbli exakt appens 21 lagar även med referensnoder i trädet."""
+    """Registret ska förbli exakt appens 22 lagar även med referensnoder i trädet."""
     from utils.lagrum import giltiga_forkortningar
 
-    assert len(giltiga_forkortningar()) == 21
+    assert len(giltiga_forkortningar()) == 22
     assert "RF" not in giltiga_forkortningar()
 
 

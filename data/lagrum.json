@@ -5,7 +5,7 @@
     "kapitelindelad": "https://lagen.nu/SFS#K<kapitel>P<paragraf>",
     "not": "lagen_nu_url per avsnitt pekar på avsnittets första paragraf. Paragrafbokstäver (t.ex. 7 a §) utelämnas ur ankaret eftersom lagen.nu ankrar på grundparagrafen."
   },
-  "antal_lagar": 21,
+  "antal_lagar": 22,
   "lagar": [
     {
       "forkortning": "AvtL",
@@ -1100,6 +1100,154 @@
           "paragraf_fran": "9",
           "paragraf_till": "13",
           "lagen_nu_url": "https://lagen.nu/1981:130#P9",
+          "verifiera": false
+        }
+      ]
+    },
+    {
+      "forkortning": "FL",
+      "namn": "Förvaltningslag",
+      "sfs": "2017:900",
+      "kapitelindelad": false,
+      "lagen_nu_bas_url": "https://lagen.nu/2017:900",
+      "aliaser": [
+        "förvaltningslagen"
+      ],
+      "lagavsnitt": [
+        {
+          "beskrivning": "Lagens tillämpningsområde",
+          "kapitel": null,
+          "paragraf_fran": "1",
+          "paragraf_till": "4",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P1",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Grunderna för god förvaltning",
+          "kapitel": null,
+          "paragraf_fran": "5",
+          "paragraf_till": "8",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P5",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Utgångspunkter för handläggningen och partsinsyn",
+          "kapitel": null,
+          "paragraf_fran": "9",
+          "paragraf_till": "10",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P9",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Åtgärder om handläggningen försenas",
+          "kapitel": null,
+          "paragraf_fran": "11",
+          "paragraf_till": "12",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P11",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Tolkning, ombud och biträde",
+          "kapitel": null,
+          "paragraf_fran": "13",
+          "paragraf_till": "15",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P13",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Jäv",
+          "kapitel": null,
+          "paragraf_fran": "16",
+          "paragraf_till": "18",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P16",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Hur ärenden inleds och när handlingar har kommit in",
+          "kapitel": null,
+          "paragraf_fran": "19",
+          "paragraf_till": "22",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P19",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Utredningsansvaret och muntliga uppgifter",
+          "kapitel": null,
+          "paragraf_fran": "23",
+          "paragraf_till": "24",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P23",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Kommunikation, remiss och dokumentation av uppgifter",
+          "kapitel": null,
+          "paragraf_fran": "25",
+          "paragraf_till": "27",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P25",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Hur beslut fattas och dokumenteras",
+          "kapitel": null,
+          "paragraf_fran": "28",
+          "paragraf_till": "31",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P28",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Motivering av beslut",
+          "kapitel": null,
+          "paragraf_fran": "32",
+          "paragraf_till": "32",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P32",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Underrättelse om innehållet i beslut och hur ett överklagande går till",
+          "kapitel": null,
+          "paragraf_fran": "33",
+          "paragraf_till": "34",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P33",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "När beslut får verkställas",
+          "kapitel": null,
+          "paragraf_fran": "35",
+          "paragraf_till": "35",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P35",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Rättelse och ändring av beslut",
+          "kapitel": null,
+          "paragraf_fran": "36",
+          "paragraf_till": "39",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P36",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Överklagande: vilka beslut, vem och hur",
+          "kapitel": null,
+          "paragraf_fran": "40",
+          "paragraf_till": "43",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P40",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Överklagandetiden och beslutsmyndighetens åtgärder",
+          "kapitel": null,
+          "paragraf_fran": "44",
+          "paragraf_till": "46",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P44",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Överinstansens åtgärder och föreläggande vid försening",
+          "kapitel": null,
+          "paragraf_fran": "47",
+          "paragraf_till": "49",
+          "lagen_nu_url": "https://lagen.nu/2017:900#P47",
           "verifiera": false
         }
       ]

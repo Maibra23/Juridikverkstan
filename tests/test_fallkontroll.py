@@ -388,7 +388,7 @@ def test_kuraterat_innehall_skulle_inte_fallas():
 
 
 def test_lagtextkorpusen_skulle_inte_fallas():
-    """Samma krav på de 21 författningarnas egen ordalydelse."""
+    """Samma krav på de 22 författningarnas egen ordalydelse."""
     from utils.fallkontroll import _frammande_bokstaver
     from utils.lagtext import ladda_lagtext
 

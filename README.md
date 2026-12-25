@@ -20,7 +20,7 @@ därefter öppnas facit. En handledare driven av språkmodell kommenterar det du
 faktiskt skrev, i stället för att lösa uppgiften åt dig.
 
 Det som skiljer appen från en vanlig chattbot är grundningen. Varje lagrum som
-nämns, ditt eget såväl som handledarens, valideras mot ett register med 21
+nämns, ditt eget såväl som handledarens, valideras mot ett register med 22
 lagar innan det visas. Ett lagrum som inte kan verifieras blir en synlig
 varning, inte en tystad felaktighet. Registret är i sin tur kontrollerat mot
 lagarnas egen kapitelindelning hämtad från Riksdagens öppna data, så att ett
@@ -36,11 +36,11 @@ Innehållet i siffror:
 | Innehåll | Antal |
 |---|---|
 | Övningsmoduler | 12 |
-| Lagar i registret | 21 |
+| Lagar i registret | 22 |
 | Rättsfall med facit | 19 |
 | Flervalsfrågor | 86 |
 | Uppgifter i lagrumsjakten | 43 |
-| Nyckelbegrepp | 58 |
+| Nyckelbegrepp | 63 |
 | Delområden i Rättskartan | 30 |
 
 **Teknik.** Python och [Streamlit](https://streamlit.io) för hela gränssnittet.
@@ -162,7 +162,7 @@ Vill du bidra med kod:
 3. Kör hela kvalitetsgrinden lokalt innan du öppnar en *pull request*:
 
 ```bash
-python -m pytest -q                              # 1917 tester, 130 överhoppade
+python -m pytest -q                              # 1924 tester, 136 överhoppade
 python -m ruff check .                           # lint
 python -m mypy --ignore-missing-imports utils    # typkontroll
 node --test tests/js/                            # grafens skiktlogik

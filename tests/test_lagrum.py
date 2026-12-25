@@ -26,15 +26,16 @@ from utils.lagrum import (
 
 # --- Register ---------------------------------------------------------------
 
-def test_register_laddas_med_21_lagar():
+def test_register_laddas_med_22_lagar():
     """Antalet har vuxit med de moduler som tillkommit efter granskningen.
 
     18 -> 20: GFL och LFF med Personrätt och Allmän förmögenhetsrätt.
-    20 -> 21: PreskL med Fordringsrätt. Testet är ett skydd mot att lagar
+    20 -> 21: PreskL med Fordringsrätt.
+    21 -> 22: FL med Förvaltningsrätt. Testet är ett skydd mot att lagar
     tappas bort vid redigering av lagrum.json.
     """
     reg = lagrum_register()
-    assert len(reg) == 21
+    assert len(reg) == 22
 
 
 def test_register_innehaller_forvantade_forkortningar():

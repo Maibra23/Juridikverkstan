@@ -146,7 +146,7 @@ Elva av de sjutton sidorna är skal på 15 till 22 rader som bara anropar
 | `16_Rattskartan` | `utils/rattssystem_graf`, `utils/taxonomi_ui` | `data/rattssystem.json`, `data/nyckelbegrepp.json` |
 
 **Innehållsvolym:** 12 scenariofiler, 19 rättsfall, 86 quizfrågor,
-43 lagrumsjakter, 58 nyckelbegrepp, 21 lagar i registret.
+43 lagrumsjakter, 63 nyckelbegrepp, 22 lagar i registret.
 
 ---
 
@@ -271,10 +271,10 @@ Obsidianvalv som zip (primär), rapport i Markdown, rapport i Excel.
 vad filen innehåller och varnar om något skulle ersättas innan du bekräftar.
 
 Obsidianvalvet är värt att ladda ner **även med noll genomförda fall**, för
-Rättskartan följer alltid med. Grundvalvet är **26 filer, cirka 72 kB**:
+Rättskartan följer alltid med. Grundvalvet är **27 filer, cirka 72 kB**:
 `Start.md`, `Rättskartan.md`, en not per toppgren under `Rättssystemet/`
 (offentlig rätt, civilrätt, internationell rätt & EU-rätt) och en not per lag i
-registret under `Lagar/` (21 st). Modulnoter och rättsfallsnoter tillkommer först
+registret under `Lagar/` (22 st). Modulnoter och rättsfallsnoter tillkommer först
 när RNTS-analyser är genomförda, så valvet växer med studentens arbete.
 
 ### Begränsningar
@@ -376,8 +376,8 @@ fast egendom, leasing, licensavtal) och **Prestation och tjänst**
 pekar bara ut området; transport-, licensnoderna och försäkringsnoderna bärs av
 referenslagar utanför appens urvals graderade register.
 
-Kartan har två lager. Utan referenslagar visas **51 noder och 50 kanter**, ren
-kurskarta med bara de 21 lagar appen rättar mot, och grenar vars underträd
+Kartan har två lager. Utan referenslagar visas **54 noder och 53 kanter**, ren
+kurskarta med bara de 22 lagar appen rättar mot, och grenar vars underträd
 saknar registerlag städas bort så inga tomma översiktsboxar blir kvar. Med
 kryssrutan **Visa även referenslagar** ikryssad växer trädet till **95 noder och
 94 kanter** och ger hela svensk rätt i överblick. Båda lägena är strikta träd.
@@ -501,7 +501,7 @@ innehåll fungerar ändå.
 
 | Graf | Sida | Innehåll | Interaktion |
 |---|---|---|---|
-| **Rättssystemets taxonomi** | `16_Rattskartan` | 51 noder, 50 kanter som kurskarta; 95 noder, 94 kanter med referenslagren påslagna. Strikt träd med ojämnt djup: rot → offentlig rätt / civilrätt → … → lag | Zooma, dra, klicka. **Guldfärgade lagnoder öppnar lagen.nu i ny flik.** **Strukturnoder fokuserar sin gren** och markerar kedjan upp till roten; rotnoden återställer vyn |
+| **Rättssystemets taxonomi** | `16_Rattskartan` | 54 noder, 53 kanter som kurskarta; 95 noder, 94 kanter med referenslagren påslagna. Strikt träd med ojämnt djup: rot → offentlig rätt / civilrätt → … → lag | Zooma, dra, klicka. **Guldfärgade lagnoder öppnar lagen.nu i ny flik.** **Strukturnoder fokuserar sin gren** och markerar kedjan upp till roten; rotnoden återställer vyn |
 | **Din kunskapskarta** | `10_Kunskapskarta` | Dina genomförda fall och deras lagrum | Zooma, dra. Lagrum som återkommer i flera fall blir gemensamma noder |
 
 Nodstorleken i taxonomigrafen följer djupet (26 px i roten ned till 13 px för
@@ -565,7 +565,7 @@ påhittat kapitel gick alltså rakt igenom garden.
 
 ### Lagtextkorpusen, vad modellen läser i stället för att minnas
 
-`data/lagtext/` innehåller **1 005 paragrafer ur 21 lagar**, hämtade med
+`data/lagtext/` innehåller **1 054 paragrafer ur 22 lagar**, hämtade med
 `scripts/hamta_lagtext.py`. Endast författningstext, som är undantagen
 upphovsrätt enligt 9 § upphovsrättslagen. lagen.nu:s egna kommentarer hämtas
 aldrig, de är författade verk, och appen ska lära studenten läsa lagtext.
@@ -656,7 +656,7 @@ Det som återstår är att studenten måste komma ihåg att spara.
 |---|---|
 | Markdown | Quizresultat och genomförda fall per modul |
 | Excel | Samma, som kalkylark |
-| Obsidian (zip) | 26 filer i grundvalvet: Start, Rättskartan, tre toppgrensnoter, 21 lagnoter. Modulnoter och en not per genomförd RNTS-analys tillkommer med studentens arbete |
+| Obsidian (zip) | 27 filer i grundvalvet: Start, Rättskartan, tre toppgrensnoter, 22 lagnoter. Modulnoter och en not per genomförd RNTS-analys tillkommer med studentens arbete |
 
 ---
 
