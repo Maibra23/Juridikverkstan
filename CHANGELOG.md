@@ -3,6 +3,36 @@
 Här står vad som är nytt i varje version av Juridikverkstan, med den senaste
 versionen först.
 
+## Kommande
+
+### Nytt
+
+- Förvaltningslagen finns i registret med hela lagtexten, i Rättskartan och med
+  fem nyckelbegrepp.
+- Du kan spara dina framsteg som en fil på startsidan och öppna den nästa gång.
+- När en paragraf har ändrats kan du läsa den tidigare lydelsen under den
+  gällande.
+- Under varje facit står om en jurist har granskat det.
+- `scripts/kontrollera_lagtext.py` jämför den lagrade lagtexten med den
+  gällande och rapporterar ändringar utan att skriva något.
+
+### Ändrat
+
+- Lagtexten är hämtad på nytt från lagen.nu. Tjugo paragrafer har fått en ny
+  lydelse. Riksdagens öppna data är reservkälla.
+
+### Rättat
+
+- Facit i fastighetsrättens första rättsfall sade att en muntlig
+  överenskommelse aldrig kan ge köparen någon rätt. Det skiljer nu mellan
+  villkoren som måste stå i köpehandlingen och övriga villkor.
+- Siffrorna i lagtextens numrerade listor är tillbaka, och paragrafer som har
+  upphävts visas inte längre som gällande.
+
+### Borttaget
+
+- Skriptet `provenance_audit.py` och den git-krok som körde det.
+
 ## 1.0.0, 2026-12-24
 
 Första numrerade utgåvan. Appen har fått en ny form, en lagbok uppslagen på ett

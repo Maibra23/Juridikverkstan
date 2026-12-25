@@ -147,6 +147,21 @@ ett fält, `granskning`, som säger om en jurist har läst det, vem och när.
 Statusen visas under facit i appen. Lagrummen kontrolleras automatiskt mot
 registret, men det säger bara att paragrafen finns, inte att slutsatsen är rätt.
 
+## Så har AI använts
+
+**När projektet byggs.** AI-verktyget Claude Code har skrivit kod, tester,
+dokumentation och utkast till rättsfall och facit på uppdrag av projektets
+ägare, som har bestämt vad som ska göras och godkänt planen. Lagtexten är inte
+skriven av AI. Den hämtas av ett skript från lagen.nu eller Riksdagen och
+ändras inte till sitt innehåll. AI kan ha fel om juridik. Läs därför facit mot
+lagtexten, särskilt som ingen jurist har granskat det.
+
+**När appen används.** Tutorn och de genererade rättsfallen kommer från en
+språkmodell och kräver nyckel. Lagrummen i svaren kontrolleras automatiskt mot
+registret, och de som inte kan bekräftas får en synlig varning. Kontrollen kan
+inte garantera att resonemanget är rätt. Allt annat i appen är fast innehåll
+och visas utan språkmodell.
+
 ## Utveckling och bidrag
 
 Felrapporter och förslag är välkomna som ett ärende (*issue*) i repot. Skriv
