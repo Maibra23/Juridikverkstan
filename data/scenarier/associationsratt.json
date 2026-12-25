@@ -9,6 +9,7 @@
       "rubrik": "Kaféet som gick i konkurs",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Vännerna Lina och Omar driver sedan två år ett kafé tillsammans under firman 'Lina & Omar Kafé HB', registrerat som handelsbolag. Verksamheten går dåligt och bolaget har en obetald skuld på 300 000 kr till kaffegrossisten. Grossisten kräver nu Lina personligen på hela beloppet. Lina invänder att skulden är bolagets, att hon bara äger hälften och att grossisten i vart fall först borde kräva Omar, som skötte inköpen. Hon undrar också om det hade blivit någon skillnad om de i stället hade drivit kaféet som aktiebolag.",
       "facit": {
         "rattsfraga": "Kan kaffegrossisten kräva Lina personligen på hela bolagsskulden, och hade ett aktiebolag gett henne ett annat skydd?",

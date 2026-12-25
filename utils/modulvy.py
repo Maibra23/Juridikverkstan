@@ -46,6 +46,7 @@ from utils.scenarier import (
     Flervalsfraga,
     Lagrumsjakt,
     Modulscenarier,
+    granskningstext,
     ladda_modul,
 )
 from utils.svarighetsgrad import STANDARDNIVA, SVARIGHETSNIVAER, etikett_for
@@ -496,6 +497,7 @@ def _rendera_facit(case: Case) -> None:
         st.markdown(f"- {punkt}")
 
     st.markdown(f"**Slutsats.** {case.facit.slutsats}")
+    st.caption(granskningstext(case))
 
 
 # --- Flik 2: Quiz -----------------------------------------------------------

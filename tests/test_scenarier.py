@@ -7,12 +7,17 @@ flervalsfråga har exakt ett rätt svar.
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
+from utils.lagrum import STATUS_VERIFIERAD, extrahera_lagrum, validera_lagrum
 from utils.scenarier import (
     Modulscenarier,
     alla_lagrum,
+    bygg_case_fran_dict,
     fragor_utan_exakt_ett_ratt,
+    granskningstext,
     ladda_fil,
     ladda_modul,
     lista_moduler,
@@ -86,8 +91,6 @@ def test_modul_utan_ingress_far_tom_strang():
 
 
 def test_ingress_lases_in_nar_den_finns(tmp_path, monkeypatch):
-    import json
-
     from utils import scenarier
 
     data = {
@@ -151,8 +154,6 @@ def test_kuraterat_facit_ligger_i_modulens_deklarerade_vitlista():
 
 def test_okand_forkortning_i_lagar_stoppar_inlasningen(tmp_path):
     """Ett stavfel ska fälla inläsningen, inte tyst krympa kursplanen."""
-    import json
-
     fil = tmp_path / "trasig.json"
     fil.write_text(
         json.dumps({"modul": "Trasig", "lagar": ["AvtL", "AvtLL"], "case": []}),
@@ -163,8 +164,6 @@ def test_okand_forkortning_i_lagar_stoppar_inlasningen(tmp_path):
 
 
 def test_lagar_som_inte_ar_lista_stoppar_inlasningen(tmp_path):
-    import json
-
     fil = tmp_path / "trasig.json"
     fil.write_text(
         json.dumps({"modul": "Trasig", "lagar": "AvtL", "case": []}), encoding="utf-8"
@@ -178,3 +177,83 @@ def test_fil_utan_lagar_las_fortfarande():
     modul = Modulscenarier(modul="Tom", case=(), flervalsfragor=(), lagrumsjakt=())
     assert modul.lagar == ()
     assert modul.omrade == ""
+
+
+def test_varje_lagrum_i_lopande_text_finns_i_registret():
+    """Även lagrum som bara nämns i en mening ska gå att slå upp."""
+    for namn in lista_moduler():
+        modul = ladda_modul(namn)
+        texter = [
+            t
+            for c in modul.case
+            for t in (
+                c.scenariotext,
+                c.facit.rattsfraga,
+                *c.facit.tillampningspunkter,
+                c.facit.slutsats,
+            )
+        ]
+        texter += [a.forklaring for q in modul.flervalsfragor for a in q.alternativ]
+        for text in texter:
+            for ref in extrahera_lagrum(text):
+                assert validera_lagrum(ref) == STATUS_VERIFIERAD, f"{namn}: {ref.ra}"
+
+
+# --- Granskningsstatus ------------------------------------------------------
+
+
+def _fil_med_granskning(tmp_path, granskning):
+    fall = {
+        "id": "x-1",
+        "rubrik": "R",
+        "scenariotext": "S",
+        "facit": {"rattsfraga": "F", "lagrum": ["1 § AvtL"], "slutsats": "S"},
+    }
+    if granskning is not None:
+        fall["granskning"] = granskning
+    fil = tmp_path / "x.json"
+    fil.write_text(json.dumps({"modul": "X", "case": [fall]}), encoding="utf-8")
+    return fil
+
+
+def test_granskat_fall_visar_vem_och_nar(tmp_path):
+    fil = _fil_med_granskning(
+        tmp_path, {"granskad": True, "av": "Test Testsson", "datum": "2026-01-02"}
+    )
+    text = granskningstext(ladda_fil(fil).case[0])
+    assert text == "Facit är granskat av Test Testsson, 2026-01-02."
+
+
+def test_ogranskat_fall_sager_det(tmp_path):
+    fil = _fil_med_granskning(tmp_path, {"granskad": False, "av": "", "datum": ""})
+    text = granskningstext(ladda_fil(fil).case[0])
+    assert text == "Facit är inte granskat av någon jurist."
+
+
+@pytest.mark.parametrize(
+    "granskning",
+    [
+        None,
+        {"granskad": "ja", "av": "A", "datum": "2026-01-02"},
+        {"granskad": True, "av": "", "datum": "2026-01-02"},
+        {"granskad": True, "av": "A", "datum": ""},
+        {"granskad": True, "av": "A", "datum": "2999-01-01"},
+        {"granskad": False, "av": "A", "datum": ""},
+    ],
+)
+def test_ofullstandig_granskning_stoppar_inlasningen(tmp_path, granskning):
+    with pytest.raises(ValueError, match="x-1"):
+        ladda_fil(_fil_med_granskning(tmp_path, granskning))
+
+
+def test_genererat_fall_kan_inte_intyga_sin_egen_granskning():
+    fall = bygg_case_fran_dict(
+        {
+            "id": "g-1",
+            "rubrik": "R",
+            "scenariotext": "S",
+            "granskning": {"granskad": True, "av": "Modellen", "datum": "2026-01-02"},
+            "facit": {"rattsfraga": "F", "lagrum": [], "slutsats": "S"},
+        }
+    )
+    assert fall.granskning is None

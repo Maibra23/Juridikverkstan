@@ -9,6 +9,7 @@
       "rubrik": "Avtalet som stred mot lagen",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 10,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Två byggföretag, Bygg AB och Grus AB, ingår ett avtal om köp av 40 ton makadam. I avtalet står att leverans ska ske senast den 1 mars och att Grus AB aldrig ansvarar för dröjsmål, oavsett orsak. Leveransen blir tre veckor försenad utan godtagbar förklaring och Bygg AB förlorar en entreprenad. Bygg AB:s vd har läst i köplagen att köparen kan ha rätt till skadestånd vid dröjsmål och undrar om lagens regel eller avtalets friskrivning gäller. En juriststudent får frågan och behöver först avgöra vilken rättskälla som styr.",
       "facit": {
         "rattsfraga": "Gäller avtalets friskrivning från dröjsmålsansvar eller köplagens regler, när avtalet och lagen pekar åt olika håll?",

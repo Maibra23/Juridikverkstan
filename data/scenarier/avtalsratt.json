@@ -9,6 +9,7 @@
       "rubrik": "Det sena svaret",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 10,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Byggfirman Nordtak AB skickar den 3 mars ett skriftligt anbud till bostadsrättsföreningen Almen om att lägga om föreningens tak för 480 000 kr. I anbudet står att svar ska ha kommit Nordtak till handa senast den 10 mars. Föreningens styrelse sammanträder först den 12 mars och skickar då ett brev där de skriver 'Vi accepterar ert anbud och ser fram emot arbetet.' Nordtak har under tiden fått upp ögonen för ett mer lönsamt uppdrag och svarar att något avtal inte finns. Föreningen menar att den har tackat ja och att bindande avtal därför föreligger.",
       "facit": {
         "rattsfraga": "Har ett bindande avtal om takomläggning slutits mellan Nordtak AB och föreningen Almen?",
@@ -27,6 +28,7 @@
       "rubrik": "Fullmäktigen som gick för långt",
       "svarighetsgrad": "medel",
       "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Grossisten Kök & Bar AB anställer Sara som inköpare och ger henne en skriftlig fullmakt att köpa in restaurangutrustning för bolagets räkning. Muntligt säger vd:n till henne att enskilda inköp aldrig får överstiga 100 000 kr utan hans godkännande. Sara träffar leverantören Stålproffsen AB och beställer diskmaskiner för 150 000 kr. Stålproffsen känner till att Sara är inköpare med fullmakt men vet ingenting om beloppsgränsen. När fakturan kommer vägrar Kök & Bar att betala och hänvisar till att Sara överskred sin gräns.",
       "facit": {
         "rattsfraga": "Är Kök & Bar AB bundet av det avtal Sara ingått med Stålproffsen AB trots att hon överskred den muntliga beloppsgränsen?",

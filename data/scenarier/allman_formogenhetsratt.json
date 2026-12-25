@@ -9,6 +9,7 @@
       "rubrik": "Den stulna racercykeln",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Maria ser en annons på en begagnadsajt för en racercykel av välkänt märke. Priset, 18 000 kr, ligger på normal marknadsnivå för en begagnad cykel av den modellen. Hon möter säljaren Kalle på en parkeringsplats, provar cykeln, betalar med Swish och tar med sig cykeln hem. Två månader senare kontaktas Maria av polisen. Cykeln visar sig ha blivit stulen ur ett låst cykelförråd hos Erik tre veckor innan Maria köpte den. Erik anmälde stölden samma dag den upptäcktes och kräver nu tillbaka cykeln. Maria hade ingen som helst anledning att misstänka att något var fel.",
       "facit": {
         "rattsfraga": "Har Maria gjort ett godtrosförvärv av racercykeln, eller kan Erik som ursprunglig ägare få tillbaka den?",
@@ -32,6 +33,7 @@
       "rubrik": "Trumsetet som lånades ut",
       "svarighetsgrad": "medel",
       "uppskattad_tid_min": 15,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Lars äger ett trumset värt cirka 30 000 kr. Han lånar frivilligt ut det till sin vän Petter, som ska använda det under en turné. Efter turnén hör Petter inte av sig. I stället säljer Petter trumsetet vidare till Sanna för 28 000 kr. Sanna hämtar trumsetet hemma hos Petter, betalar kontant och har ingen anledning att tro annat än att Petter är ägare. När Lars till slut får tag på Petter är trumsetet redan hos Sanna. Lars vill ha tillbaka sitt trumset och menar att han aldrig sålt det till någon.",
       "facit": {
         "rattsfraga": "Har Sanna gjort ett godtrosförvärv av trumsetet, och vilken möjlighet har Lars i så fall att få tillbaka det?",

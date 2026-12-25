@@ -9,6 +9,7 @@
       "rubrik": "Skuldebrevet som såldes vidare",
       "svarighetsgrad": "medel",
       "uppskattad_tid_min": 15,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Nadia lånar 150 000 kr av Petter och skriver under ett skuldebrev som är ställt till Petter eller order. Kort därefter upptäcker Nadia att Petter lurat henne om villkoren för det bakomliggande köpet, och hon anser sig ha rätt att hålla inne betalningen. Innan hon hinner göra något överlåter Petter skuldebrevet till Oskar, som betalar 140 000 kr för det och får handlingen i sin hand. Oskar känner inte till något om tvisten mellan Nadia och Petter och har ingen anledning att misstänka något. När Oskar kräver betalning invänder Nadia att hon blivit lurad av Petter och att hon därför inte ska behöva betala.",
       "facit": {
         "rattsfraga": "Kan Nadia rikta sina invändningar mot Petter även mot den nye borgenären Oskar?",
@@ -32,6 +33,7 @@
       "rubrik": "Fakturan som glömdes bort",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Byggfirman Stomme AB utförde en tillbyggnad åt privatpersonen Rolf och skickade en slutfaktura på 85 000 kr i mars 2021. Rolf betalade aldrig. Stomme AB skickade en skriftlig påminnelse i september 2023, men gjorde sedan ingenting mer. I november 2026 kommer en ny ekonomichef till Stomme AB, hittar den obetalda fordran och skickar ett kravbrev. Rolf svarar att fordran är preskriberad eftersom det gått mer än fem år sedan fakturan.",
       "facit": {
         "rattsfraga": "Är Stomme AB:s fordran mot Rolf preskriberad, och vilken preskriptionstid gäller?",

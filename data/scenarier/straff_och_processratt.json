@@ -9,6 +9,7 @@
       "rubrik": "Cykeln utanför biblioteket",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Sara ställer sin olåsta cykel utanför biblioteket. När hon kommer ut ser hon hur Viktor leder iväg cykeln mot busshållplatsen. Sara springer efter, tar tag i pakethållaren och rycker tillbaka cykeln, varvid Viktor tappar balansen och skrapar upp handflatorna. Viktor hävdar senare att han bara skulle 'låna' cykeln för att hinna till bussen och att han tänkte ställa tillbaka den på kvällen, och att Sara dessutom gjorde sig skyldig till misshandel när hon ryckte omkull honom. Åklagaren funderar på åtal.",
       "facit": {
         "rattsfraga": "Har Viktor gjort sig skyldig till stöld trots påståendet om lån, och kan Sara gå fri från ansvar för att hon brukade våld när hon tog tillbaka cykeln?",

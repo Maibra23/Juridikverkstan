@@ -136,6 +136,13 @@ python scripts/hamta_lagtext.py --kalla riksdagen   # använder reservkällan
 python scripts/verifiera_lagavsnitt.py # jämför registret mot lagarnas struktur
 ```
 
+## Granskning av innehållet
+
+Inget facit är granskat av en jurist. Varje rättsfall i `data/scenarier/` har
+ett fält, `granskning`, som säger om en jurist har läst det, vem och när.
+Statusen visas under facit i appen. Lagrummen kontrolleras automatiskt mot
+registret, men det säger bara att paragrafen finns, inte att slutsatsen är rätt.
+
 ## Utveckling och bidrag
 
 Felrapporter och förslag är välkomna som ett ärende (*issue*) i repot. Skriv

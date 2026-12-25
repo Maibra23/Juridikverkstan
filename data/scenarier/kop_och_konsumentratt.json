@@ -9,6 +9,7 @@
       "rubrik": "Diskmaskinen som läckte",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Amina köper en ny diskmaskin för 8 000 kr av Vitvarubutiken AB för att använda hemma i sin lägenhet. I butikens standardvillkor står att reklamation måste ske inom en vecka från köpet och att köparen aldrig kan häva köpet. Efter fem veckor börjar maskinen läcka vatten vid varje disk. Amina kontaktar butiken samma vecka som felet visar sig. Butiken hänvisar till villkoren: reklamationsfristen har gått ut och hävning är ändå utesluten. Amina undrar vad som gäller.",
       "facit": {
         "rattsfraga": "Kan Amina göra felpåföljder gällande trots butikens avtalsvillkor om enveckasfrist och hävningsförbud?",

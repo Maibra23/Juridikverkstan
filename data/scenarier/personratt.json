@@ -9,6 +9,7 @@
       "rubrik": "Sjuttonåringen och elgitarren",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Jonas är 17 år. Utan att säga något till sina föräldrar går han in i en musikaffär och köper en elgitarr för 12 000 kr på avbetalning, 500 kr i månaden i två år. Han skriver under avtalet med eget namn. Tre veckor senare upptäcker föräldrarna avtalet och hör av sig till butiken och säger att de aldrig gått med på köpet. Butiken svarar att Jonas skrivit under själv och att avtalet därför gäller. Jonas har gitarren kvar och har hunnit betala en avbetalning.",
       "facit": {
         "rattsfraga": "Är avbetalningsavtalet bindande för Jonas trots att han är underårig och saknade föräldrarnas samtycke, och vad händer med prestationerna om det inte är bindande?",
@@ -32,6 +33,7 @@
       "rubrik": "Framtidsfullmakten med ett vittne",
       "svarighetsgrad": "medel",
       "uppskattad_tid_min": 15,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Astrid är 74 år och fullt frisk. Hon vill försäkra sig om att dottern Lena ska kunna sköta hennes ekonomi om Astrid en dag inte klarar det själv. Astrid skriver därför ut ett dokument med rubriken Framtidsfullmakt, där hon utser Lena att sköta hennes ekonomiska angelägenheter. Hon undertecknar dokumentet hemma i köket medan grannen Bo tittar på och skriver under som vittne. Något ytterligare vittne finns inte på plats. Tre år senare drabbas Astrid av en demenssjukdom och kan varaktigt inte längre sköta sin ekonomi. Lena tar fram dokumentet och vill använda det mot Astrids bank.",
       "facit": {
         "rattsfraga": "Uppfyller Astrids dokument formkraven för en framtidsfullmakt, och vad gäller om det inte gör det?",

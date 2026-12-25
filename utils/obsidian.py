@@ -28,7 +28,7 @@ from utils.lagrum import (
     lagrum_register,
     validera_lagrum,
 )
-from utils.scenarier import Case
+from utils.scenarier import Case, granskningstext
 
 DISCLAIMER = (
     "Detta valv är studieunderlag från ett övningsverktyg och utgör inte "
@@ -174,6 +174,8 @@ def _rattsfall_kropp(analys: CaseAnalys) -> str:
     rader += [
         "",
         f"**Slutsats:** {facit.slutsats}",
+        "",
+        f"*{granskningstext(case)}*",
         "",
         "## Repetition",
         "",

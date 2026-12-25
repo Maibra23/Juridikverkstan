@@ -9,6 +9,7 @@
       "rubrik": "Målaren och den krossade rutan",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Erik är anställd som målare hos Målericompaniet AB. Under ett arbete på en fasad ställer han slarvigt ifrån sig en burk färg på en stege, trots att förmannen sagt åt honom att alltid använda den avsedda hyllan. Burken faller ner och krossar ett stort skyltfönster hos butiken på bottenvåningen, som får en sakskada på 60 000 kr. Butiken kräver ersättning. Erik menar att han inte kan betala och hänvisar till att han var på arbetet, medan Målericompaniet menar att det var Eriks eget slarv.",
       "facit": {
         "rattsfraga": "Vem ansvarar för sakskadan på skyltfönstret: Erik personligen, hans arbetsgivare, eller båda?",
@@ -27,6 +28,7 @@
       "rubrik": "Det felaktiga värderingsintyget",
       "svarighetsgrad": "medel",
       "uppskattad_tid_min": 14,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Lisa ska köpa en bostadsrätt och litar på ett värderingsintyg som en granne, Karl, upprättat åt henne som en ren väntjänst. Karl har inte begått något brott, men han har varit oaktsam och kraftigt övervärderat lägenheten. Lisa betalar 200 000 kr för mycket och lider alltså en ekonomisk förlust utan att någon sak eller person skadats. Hon var samtidigt själv oförsiktig: hon struntade i att anlita en professionell värderare trots att banken rekommenderat det. Lisa kräver Karl på hela mellanskillnaden.",
       "facit": {
         "rattsfraga": "Kan Lisa få ersättning för sin rena förmögenhetsskada av Karl, och kan beloppet i så fall jämkas?",
