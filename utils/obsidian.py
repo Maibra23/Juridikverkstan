@@ -302,7 +302,7 @@ def bygg_valv(poster: Iterable[CaseAnalys]) -> bytes:
 
 # --- Session-state-spårning -------------------------------------------------
 
-_ANALYS_NYCKEL = "obsidian_analyser"
+ANALYS_NYCKEL = "obsidian_analyser"
 
 
 def registrera_case_analys(modul: str, case: Case, svar: Mapping[str, str]) -> None:
@@ -310,7 +310,7 @@ def registrera_case_analys(modul: str, case: Case, svar: Mapping[str, str]) -> N
     import streamlit as st
 
     try:
-        bok = st.session_state.setdefault(_ANALYS_NYCKEL, {})
+        bok = st.session_state.setdefault(ANALYS_NYCKEL, {})
     except Exception:
         return
     # Immutabel kopia av svaren så senare redigeringar inte muterar posten.
@@ -322,7 +322,7 @@ def hamta_case_analyser() -> tuple[CaseAnalys, ...]:
     import streamlit as st
 
     try:
-        bok = st.session_state.get(_ANALYS_NYCKEL, {})
+        bok = st.session_state.get(ANALYS_NYCKEL, {})
     except Exception:
         return ()
     return tuple(bok.values())

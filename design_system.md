@@ -247,7 +247,8 @@ Saklig, varm och kortfattad svenska. Du tilltal. Inga utropstecken i bedömninga
 
 Framstegen är sessionsbundna: allt ligger i `st.session_state` och försvinner när
 fliken stängs. Målgruppen är publik och anonym, så det finns ingen inloggning och
-därmed ingen ärlig serverlagring per student.
+därmed ingen ärlig serverlagring per student. Studenten sparar därför själv en fil
+och öppnar den nästa gång.
 
 Regeln: **säg det rent ut, och peka på lösningen i samma andetag.** "Framstegen
 gäller den här sessionen. Stänger du fliken är de borta, ladda ner dem nedan för

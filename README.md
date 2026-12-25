@@ -123,8 +123,11 @@ En rundtur på fem minuter:
 5. **Kunskapstest** och **Kunskapskarta** sammanfattar det du gjort.
 
 Framstegen är bundna till sessionen. De lever så länge fliken är öppen och
-försvinner när du stänger den. Vill du spara något laddar du ner en rapport
-eller ett Obsidianvalv från framstegssektionen på startsidan innan du går.
+försvinner när du stänger den. Välj *Spara mina framsteg* på startsidan innan du
+går, så får du en fil som du öppnar på samma sida nästa gång. Filen innehåller
+dina egna svar och inget facit, och den lagras bara hos dig. Rättsfall som du
+låtit appen generera följer inte med. Där finns också en rapport och ett
+Obsidianvalv för den som vill läsa om det gjorda.
 
 Ett par skript sköter underhållet av datan:
 
@@ -159,7 +162,7 @@ Vill du bidra med kod:
 3. Kör hela kvalitetsgrinden lokalt innan du öppnar en *pull request*:
 
 ```bash
-python -m pytest -q                              # 1841 tester, 130 överhoppade
+python -m pytest -q                              # 1917 tester, 130 överhoppade
 python -m ruff check .                           # lint
 python -m mypy --ignore-missing-imports utils    # typkontroll
 node --test tests/js/                            # grafens skiktlogik

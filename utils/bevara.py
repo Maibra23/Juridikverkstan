@@ -8,7 +8,8 @@ till ett enda klick, så texten måste överleva dem.
 Lösningen rör inte fältens nycklar. ``minns`` körs först i varje körning och
 kopierar fälten till en egen post i sessionen. ``aterstall`` körs precis före
 ett fält och lägger tillbaka kopian om Streamlit har glömt värdet. Kopian lever
-bara i sessionen: inget sparas på servern eller mellan besök.
+bara i sessionen: inget sparas på servern. Vill studenten fortsätta en annan dag
+sparar hen framstegen som en fil (utils.sparfil).
 """
 
 from __future__ import annotations

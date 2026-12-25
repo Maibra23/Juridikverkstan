@@ -642,6 +642,7 @@ def _rendera_jaktfraga(modul: str, nr: int, jakt: Lagrumsjakt) -> None:
         "Ditt lagrum",
         key=svarsnyckel,
         placeholder="T.ex. 4 § AvtL, 4 paragrafen avtalslagen eller 2 kap. 1 § SkL",
+        max_chars=MAX_TECKEN_PER_FALT,
     )
     rattad_nyckel = _jakt_ratta_nyckel(modul, jakt.id)
     if st.button("Rätta", key=f"jakt_ratta_{modul}_{jakt.id}"):

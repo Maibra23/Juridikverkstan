@@ -101,7 +101,7 @@ def bygg_excel_rapport(
 
 # --- Session-state-spårning av genomförda case --------------------------------
 
-_CASE_NYCKEL = "case_genomforda"
+CASE_NYCKEL = "case_genomforda"
 
 
 def registrera_case_genomford(modul: str, case_id: str) -> None:
@@ -109,7 +109,7 @@ def registrera_case_genomford(modul: str, case_id: str) -> None:
     import streamlit as st
 
     try:
-        bok = st.session_state.setdefault(_CASE_NYCKEL, {})
+        bok = st.session_state.setdefault(CASE_NYCKEL, {})
     except Exception:
         return
     modulbok = bok.setdefault(modul, {})
@@ -121,7 +121,7 @@ def genomforda_case() -> dict[str, tuple[str, ...]]:
     import streamlit as st
 
     try:
-        bok = st.session_state.get(_CASE_NYCKEL, {})
+        bok = st.session_state.get(CASE_NYCKEL, {})
     except Exception:
         return {}
     return {modul: tuple(sorted(ids)) for modul, ids in bok.items()}

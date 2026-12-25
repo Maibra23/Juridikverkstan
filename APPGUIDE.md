@@ -120,12 +120,10 @@ tillämpas i olika situationer.
 
 ### 6. Innan du stänger fliken
 
-**Ladda ner något.** Allt framsteg lever i webbläsarsessionen och försvinner
-vid omladdning (avsnitt 11). Hem erbjuder tre nedladdningar: studierapport i
-Markdown, samma som Excel, och ett Obsidianvalv som zip.
-
-Detta är appens allvarligaste svaghet, och inget i gränssnittet påminner dig
-om det.
+**Spara dina framsteg.** Allt lever i webbläsarsessionen och försvinner vid
+omladdning (avsnitt 11). *Spara mina framsteg* på Hem ger en fil som du öppnar
+på samma sida nästa gång. Hem erbjuder också tre nedladdningar att läsa i:
+studierapport i Markdown, samma som Excel, och ett Obsidianvalv som zip.
 
 ---
 
@@ -266,8 +264,11 @@ call-to-action-knappen, se avsnitt 2), och sist **Framsteg**.
 
 Osynlig tills något finns att visa. Sedan: tre tal med etikett (påbörjade
 moduler, genomförda rättsfall, ev. "5 av 7" rätt på quiz), en rad om att framstegen
-är sessionsbundna, och **tre nedladdningar**, Obsidianvalv som zip
-(primär), rapport i Markdown, rapport i Excel.
+är sessionsbundna, knappen **Spara mina framsteg**, och **tre nedladdningar**,
+Obsidianvalv som zip (primär), rapport i Markdown, rapport i Excel.
+
+**Öppna sparade framsteg** syns alltid, även när sessionen är tom. Appen visar
+vad filen innehåller och varnar om något skulle ersättas innan du bekräftar.
 
 Obsidianvalvet är värt att ladda ner **även med noll genomförda fall**, för
 Rättskartan följer alltid med. Grundvalvet är **26 filer, cirka 72 kB**:
@@ -278,7 +279,8 @@ när RNTS-analyser är genomförda, så valvet växer med studentens arbete.
 
 ### Begränsningar
 
-- Framstegen försvinner vid omladdning av webbläsaren (avsnitt 11).
+- Framstegen försvinner vid omladdning av webbläsaren om du inte har sparat dem
+  som en fil (avsnitt 11).
 
 ---
 
@@ -634,9 +636,19 @@ rättsfall, RNTS-analyser, kunskapsgrafen och tutorsvaren finns bara i
 webbläsarsessionen. En omladdning, en timeout eller en stängd flik tömmer
 allt.
 
-Det finns ingen disklagring för framsteg. Enda sättet att rädda arbete är att
-ladda ner en rapport eller Obsidianvalvet **innan** sessionen tar slut, och
-inget i gränssnittet uppmanar till det.
+Appen lagrar inget på servern. Studenten sparar i stället själv, med **Spara
+mina framsteg** på Hem, och öppnar filen nästa gång (`utils/sparfil.py`).
+
+- Filen är JSON och innehåller svar på rättsfall, quiz och lagrumsjakt. Även
+  påbörjade svar följer med. Facit och tutorsvar gör det inte.
+- Hela filen kontrolleras innan något i sessionen ändras: storlek, format,
+  version och varje fälts typ och längd. En skadad fil ändrar ingenting.
+- Övningar som inte längre finns, eller vars svarsalternativ har skrivits om,
+  hoppas över och räknas i meddelandet.
+- Genererade rättsfall sparas inte, eftersom de saknar kuraterat facit att
+  kontrollera filen mot.
+
+Det som återstår är att studenten måste komma ihåg att spara.
 
 ### Export
 
@@ -841,8 +853,8 @@ Koden är skriven på svenska. Dessa dyker upp oftast:
 
 ### Svagheter
 
-1. **Persistensen.** Allt framsteg försvinner vid omladdning. Störst problem
-   i appen.
+1. **Persistensen.** Framstegen försvinner vid omladdning om studenten inte har
+   sparat dem som en fil (avsnitt 11).
 2. **Begreppsfördjupningen är fortfarande den svagaste LLM-ytan.** Den har
    nu grunddata, lagtext och granskning, men inget kurskontrollerat facit
    med gränsfall och kontrastpar.
@@ -864,8 +876,8 @@ Koden är skriven på svenska. Dessa dyker upp oftast:
 
 | # | Åtgärd | Insats | Löser |
 |---|---|---|---|
-| 1 | **Framsteg till disk** (JSON per student-id, eller `st.cache_resource`) | 1 till 2 d | Svaghet 1, den enda som gör att en students arbete går förlorat |
-| 2 | **Uppmana till export innan sessionen dör** | 2 h | Dämpar 1 tills 1 är byggt |
+| ~~1~~ | ~~**Framsteg till disk**~~ |, | **Byggd** som en fil studenten själv sparar och öppnar, utan inloggning eller databas |
+| 2 | **Påminn om att spara även i modulerna** | 2 h | Det som är kvar av svaghet 1 |
 | 3 | **Sanningsunderlag för begrepp**, utöka `nyckelbegrepp.json` med gränsfall och kontrastpar som facit | 1 d | Svaghet 2, samma grepp som gav 2/9 → 9/9 |
 | 4 | **Fler rättsfall i tunna moduler** | löpande | Svaghet 3 |
 | 5 | **Bygg det blandade slumptestet** som docstringen redan lovar | 1 d | Svaghet 4 |
@@ -875,7 +887,7 @@ Koden är skriven på svenska. Dessa dyker upp oftast:
 | 9 | **Logga granskningens utfall** så andelen stoppade svar går att mäta över tid | 3 h | Gör LLM-kvaliteten mätbar i stället för anekdotisk |
 | ~~10~~ | ~~**Större modell för tutorn**~~ |, | **Prövad och avfärdad.** Qwen3-14B var långsammare och behövde fler omförsök än 8B, se avsnitt 12 |
 
-Ordningen är avsiktlig: 1 och 2 skyddar studentens arbete, och 3 höjer den
+Ordningen är avsiktlig: 2 skyddar studentens arbete, och 3 höjer den
 svagaste LLM-ytan med ett grepp som redan är mätt och bevisat.
 
 Att punkt 10 föll bort är i sig ett resultat. Antagandet att en större modell

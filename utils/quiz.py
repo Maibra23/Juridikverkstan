@@ -125,12 +125,14 @@ def ratta_lagrumsjakt(jakt: Lagrumsjakt, studentens_svar: str) -> LagrumsjaktRes
 
 # --- Session-state-hjälpare -------------------------------------------------
 
+RESULTAT_NYCKEL = "quiz_resultat"
+
 
 def _resultatbok() -> dict:
     """Hämta (eller skapa) quizresultatboken i session_state."""
     import streamlit as st
 
-    return st.session_state.setdefault("quiz_resultat", {})
+    return st.session_state.setdefault(RESULTAT_NYCKEL, {})
 
 
 def registrera_mc_svar(modul: str, fraga_id: str, korrekt: bool) -> None:
