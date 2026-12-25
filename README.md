@@ -35,11 +35,11 @@ Innehållet i siffror:
 
 | Innehåll | Antal |
 |---|---|
-| Övningsmoduler | 12 |
+| Övningsmoduler | 13 |
 | Lagar i registret | 22 |
-| Rättsfall med facit | 19 |
-| Flervalsfrågor | 86 |
-| Uppgifter i lagrumsjakten | 43 |
+| Rättsfall med facit | 23 |
+| Flervalsfrågor | 94 |
+| Uppgifter i lagrumsjakten | 47 |
 | Nyckelbegrepp | 63 |
 | Delområden i Rättskartan | 30 |
 
@@ -102,7 +102,7 @@ streamlit run streamlit_app.py
 
 Appen öppnas på `http://localhost:8501`. Ingen inloggning behövs.
 
-**Utan nyckel** fungerar tolv övningsmoduler, alla flervalsfrågor, hela
+**Utan nyckel** fungerar tretton övningsmoduler, alla flervalsfrågor, hela
 lagrumsjakten, facit, Rättskartan, Kunskapskartan och exporten. Det enda som
 kräver nyckel är de genererade förklaringarna och de nya rättsfallen i
 Kunskapsutmaningen.
@@ -162,7 +162,7 @@ Vill du bidra med kod:
 3. Kör hela kvalitetsgrinden lokalt innan du öppnar en *pull request*:
 
 ```bash
-python -m pytest -q                              # 1924 tester, 136 överhoppade
+python -m pytest -q                              # 1941 tester, 136 överhoppade
 python -m ruff check .                           # lint
 python -m mypy --ignore-missing-imports utils    # typkontroll
 node --test tests/js/                            # grafens skiktlogik

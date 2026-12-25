@@ -7,8 +7,9 @@ versionen först.
 
 ### Nytt
 
-- Förvaltningslagen finns i registret med hela lagtexten, i Rättskartan och med
-  fem nyckelbegrepp.
+- Ny modul, Förvaltningsrätt, med fyra rättsfall, åtta flervalsfrågor och fyra
+  uppgifter i lagrumsjakten. Förvaltningslagen finns i registret med hela
+  lagtexten, i Rättskartan och med fem nyckelbegrepp.
 - Du kan spara dina framsteg som en fil på startsidan och öppna den nästa gång.
 - När en paragraf har ändrats kan du läsa den tidigare lydelsen under den
   gällande.

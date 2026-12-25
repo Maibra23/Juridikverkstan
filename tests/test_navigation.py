@@ -180,7 +180,9 @@ def test_nasta_ovningsmodul_utan_framsteg_ger_forsta():
 
 
 def test_nasta_ovningsmodul_hoppar_over_paborjade():
-    nasta = nasta_ovningsmodul(frozenset({"Juridisk metod", "Personrätt"}))
+    nasta = nasta_ovningsmodul(
+        frozenset({"Juridisk metod", "Förvaltningsrätt", "Personrätt"})
+    )
     assert nasta.namn == "Allmän förmögenhetsrätt"
 
 
@@ -204,7 +206,7 @@ def test_cta_mal_ny_session_ger_appens_forsta_modul():
 def test_cta_mal_foredrar_nasta_i_kursordning_framfor_senast_besokt():
     """Kärnan i ändringen: senast besökta modul får inte låsa studenten."""
     mal = cta_mal("Associationsrätt", pabborjade=frozenset({"Juridisk metod"}))
-    assert mal.titel == "Personrätt"
+    assert mal.titel == "Förvaltningsrätt"
     assert mal.ateruppta is False
     assert mal.skal != NY_STUDENT_SKAL
 

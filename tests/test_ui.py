@@ -18,7 +18,8 @@ import re
 import pytest
 
 import utils.css
-from utils import modulvy
+from utils import modulvy, ui
+from utils.navigation import Modul
 from utils.scenarier import (
     Alternativ,
     Case,
@@ -687,23 +688,25 @@ def test_flerbarnsgrupp_behaller_sin_rubrik(monkeypatch):
         )
 
 
-def test_planerade_moduler_slas_ihop_till_en_rad(monkeypatch):
-    """Statsrätt och förvaltningsrätt delar en enda dämpad rad.
+def test_planerade_moduler_i_samma_grupp_delar_rad(monkeypatch):
+    """Två obyggda moduler behöver inte två rader (design_system.md 4.1)."""
+    rader: list[str] = []
+    monkeypatch.setattr(ui.st, "html", rader.append)
+    ui._rendera_barn((Modul("Statsrätt"), Modul("Skatterätt")), 1, frozenset())
+    assert rader == [
+        '<div class="jok-nav-kommer">Statsrätt och skatterätt (kommer)</div>'
+    ]
 
-    Appens omfattning ska synas (design_system.md 4.1), men två obyggda
-    moduler behöver inte två rader. OFFENTLIG RÄTT måste finnas kvar, utan
-    sina barn skulle hela kategorin annars falla ur systematiken.
-    """
+
+def test_planerad_modul_visas_men_ar_ingen_lank(monkeypatch):
+    """Appens omfattning ska synas, även de delar som inte är byggda."""
     html_rader, lanknamn = _sidopanel_rader(monkeypatch)
 
     kommer = [rad for rad in html_rader if "(kommer)" in rad]
     assert len(kommer) == 1, f"Förväntade en enda (kommer)-rad, fick {kommer}"
-    assert "Statsrätt" in kommer[0] and "örvaltningsrätt" in kommer[0], (
-        f"Båda de planerade modulerna ska stå på raden: {kommer[0]!r}"
-    )
-    assert _har_rubrik(html_rader, "OFFENTLIG RÄTT"), (
-        "OFFENTLIG RÄTT försvann när dess planerade moduler slogs ihop"
-    )
+    assert "Statsrätt" in kommer[0]
+    assert _har_rubrik(html_rader, "OFFENTLIG RÄTT")
+    assert "Förvaltningsrätt" in lanknamn
     assert "Statsrätt" not in lanknamn, "En planerad modul får aldrig bli en länk"
 
 
@@ -711,9 +714,8 @@ def test_kondenseringen_ritar_farre_rader_an_tradet_har_noder(monkeypatch):
     """Sammanlagt: panelen ritar färre rader än trädet har noder.
 
     Jämförelsetalet härleds ur NAV_TRAD i stället för att skrivas som en
-    magisk konstant, så att testet följer med när appen växer. De fem raderna
-    som sparas är de fyra fällda enbarnsgrupperna plus den hopslagna
-    (kommer)-raden; skulle en av dem sluta fungera faller testet.
+    magisk konstant, så att testet följer med när appen växer. Raden som
+    sparas är gruppen Personrätt, vars enda modul har samma namn.
     """
     from utils.navigation import NAV_TRAD, Grupp
 
@@ -731,10 +733,6 @@ def test_kondenseringen_ritar_farre_rader_an_tradet_har_noder(monkeypatch):
 
     assert ritade < okondenserat, (
         f"Panelen ritar {ritade} rader av {okondenserat} noder, inget kortades"
-    )
-    assert okondenserat - ritade >= 2, (
-        f"Bara {okondenserat - ritade} rader sparades; väntade minst 2 "
-        f"(namndubbletten Personrätt och den hopslagna kommer-raden)"
     )
 
 

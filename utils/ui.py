@@ -621,7 +621,7 @@ def _planerad_text(moduler: tuple["Modul", ...]) -> str:
 
     Rättsområdenas namn är vanliga substantiv på svenska, så alla utom det
     första skrivs med liten begynnelsebokstav: "Statsrätt och
-    förvaltningsrätt". Ett namn som inleds med två versaler (EU-rätt) lämnas
+    skatterätt". Ett namn som inleds med två versaler (EU-rätt) lämnas
     orört, eftersom det är en förkortning och inte ett substantiv.
     """
     namn: list[str] = []

@@ -49,9 +49,8 @@ Trädet speglar rättssystemets systematik, inte filordningen: Avtalsrätt
 ligger under Civilrätt → Förmögenhetsrätt → Kontraktsrätt. Att navigera i
 appen är därför i sig en repetition av hur svensk rätt är indelad.
 
-Två poster, Statsrätt och Förvaltningsrätt, visas som
-**planerade men obyggda**. De är medvetet kvar: kartan ska visa hela
-rättssystemet, även de delar appen inte täcker.
+En post, Statsrätt, visas som **planerad men obyggd**. Den är medvetet
+kvar: kartan ska visa hela rättssystemet, även de delar appen inte täcker.
 
 Längst ned i panelen ligger en statuspanel: en rad, som i normalläget bara
 säger att tutorn är tillgänglig och utökas med modellnamn och kvarvarande
@@ -59,7 +58,7 @@ anrop först när något faktiskt är begränsat.
 
 ### Registret i sidans kant
 
-Huvudytan är en boksida, och i dess högerkant sitter tolv färgade flikar, en
+Huvudytan är en boksida, och i dess högerkant sitter tretton färgade flikar, en
 per övningsmodul, som tumregistret i en lagbok. De är genvägar mellan
 modulerna; trädet i sidopanelen är fortfarande hela navigeringen. I fönster
 som är 1000 px eller smalare visas inget register. Det du har skrivit ligger
@@ -129,34 +128,35 @@ studierapport i Markdown, samma som Excel, och ett Obsidianvalv som zip.
 
 ## 3. Arkitektur i korthet
 
-`streamlit_app.py` registrerar 17 sidor via `st.navigation`. Sidopanelens
+`streamlit_app.py` registrerar 18 sidor via `st.navigation`. Sidopanelens
 hierarki byggs separat i `utils/navigation.py`, som också känner till
-planerade men obyggda moduler (Statsrätt, Förvaltningsrätt).
+planerade men obyggda moduler (Statsrätt).
 
-Elva av de sjutton sidorna är skal på 15 till 22 rader som bara anropar
+Tretton av de arton sidorna är skal på 15 till 22 rader som bara anropar
 `rendera_modulsida(...)`. Motorn ligger i `utils/modulvy.py`.
 
 | Sida | Motor | Datakälla |
 |---|---|---|
 | `0_Hem` | egen | `session_state` + `utils/export`, `utils/obsidian` |
-| 11 modulsidor | `utils/modulvy.py` | `data/scenarier/*.json` |
+| 13 modulsidor | `utils/modulvy.py` | `data/scenarier/*.json` |
 | `9_Kunskapstest` | egen | `utils/quiz` (`session_state`) |
 | `10_Kunskapskarta` | `utils/graf`, `utils/graf_ui` | `session_state` |
 | `11_Kunskapsutmaning` | `utils/generator` + `modulvy.rendera_case_ovning` | LLM + `data/scenarier` |
 | `16_Rattskartan` | `utils/rattssystem_graf`, `utils/taxonomi_ui` | `data/rattssystem.json`, `data/nyckelbegrepp.json` |
 
-**Innehållsvolym:** 12 scenariofiler, 19 rättsfall, 86 quizfrågor,
-43 lagrumsjakter, 63 nyckelbegrepp, 22 lagar i registret.
+**Innehållsvolym:** 13 scenariofiler, 23 rättsfall, 94 quizfrågor,
+47 lagrumsjakter, 63 nyckelbegrepp, 22 lagar i registret.
 
 ---
 
-## 4. Modulsidorna (11 av 17)
+## 4. Modulsidorna (13 av 18)
 
-Alla elva ser likadana ut och beter sig likadant. Bara innehållet skiljer.
+Alla tretton ser likadana ut och beter sig likadant. Bara innehållet skiljer.
 
 | Sida | Modul | Rättsfall | Quiz | Lagrumsjakt |
 |---|---|---|---|---|
 | `1_Juridisk_metod` | Kap. 1: Juridisk metod | 1 | 6 | 3 |
+| `17_Forvaltningsratt` | Kap. 4: Förvaltningsrätt | 4 | 8 | 4 |
 | `12_Personratt` | Kap. 5: Personrätt | 2 | 8 | 4 |
 | `13_Allman_formogenhetsratt` | Kap. 6: Allmän förmögenhetsrätt | 2 | 8 | 4 |
 | `2_Avtalsratt` | Kap. 7: Avtalsrätt | 2 | 8 | 4 |
@@ -829,7 +829,7 @@ Koden är skriven på svenska. Dessa dyker upp oftast:
 | `grundning` | Att binda modellens svar till kontrollerad data i stället för dess minne |
 | `fallback` | Kuraterat innehåll som visas när genereringen inte kan verifieras |
 | `case` / `rättsfall` | Ett övningsscenario med facit |
-| `modulvy` | Motorn som renderar alla elva modulsidor |
+| `modulvy` | Motorn som renderar alla tretton modulsidor |
 | `skarpning` | Den skärpta instruktionen vid tutorns omförsök |
 
 ---

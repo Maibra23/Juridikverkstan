@@ -25,6 +25,7 @@ from utils.navigation import övningsmoduler
 # klarar 4,5:1 på alla. tests/test_bok.py vaktar båda, och att ingen flik saknas.
 REGISTER: dict[str, tuple[str, str]] = {
     "Juridisk metod": ("Metod", "#5B4A3A"),
+    "Förvaltningsrätt": ("Förvaltning", "#8A2C6B"),
     "Personrätt": ("Person", "#4A4E6B"),
     "Allmän förmögenhetsrätt": ("Förmögenhet", "#7A5C14"),
     "Avtalsrätt": ("Avtal", "#8E1B1B"),

@@ -1,0 +1,386 @@
+{
+  "_beskrivning": "Deterministiska basscenarier för modulen Förvaltningsrätt (kap 4). Läses av utils/scenarier.py. Varje lagrum måste verifieras mot data/lagrum.json.",
+  "modul": "Förvaltningsrätt",
+  "omrade": "Grunderna för god förvaltning, jäv, partsinsyn och kommunikation, kravet på en klargörande motivering samt rättelse, ändring och överklagande av beslut enligt förvaltningslagen.",
+  "lagar": ["FL"],
+  "case": [
+    {
+      "id": "fvr-case-1",
+      "rubrik": "Avslaget på en enda mening",
+      "svarighetsgrad": "grund",
+      "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
+      "scenariotext": "Amira driver ett litet snickeri och söker ett investeringsbidrag hos en statlig myndighet. Bidraget skulle betala en ny maskin. Myndigheten avslår ansökan. I beslutet står bara: \"Ansökan avslås eftersom förutsättningarna inte är uppfyllda.\" Amira ringer och frågar vad som brister. Handläggaren svarar att alla som får avslag får samma mening, eftersom det skulle ta för lång tid att skriva mer. Ingen annan lag eller förordning har avvikande regler om hur beslutet ska utformas eller överklagas.",
+      "facit": {
+        "rattsfraga": "Uppfyller myndighetens beslut kravet på en klargörande motivering?",
+        "lagrum": [
+          "32 § FL",
+          "41 § FL",
+          "42 § FL"
+        ],
+        "tillampningspunkter": [
+          "Först ska det avgöras om beslutet måste motiveras. Avslaget gör att Amira inte får pengar till maskinen. Beslutet kan därför antas påverka hennes situation på ett inte obetydligt sätt, och då krävs som huvudregel en klargörande motivering (32 § FL).",
+          "En motivering är inte uppenbart obehövlig här. Amira har fått avslag och kan inte läsa ut varför.",
+          "Motiveringen ska ange vilka föreskrifter som har tillämpats och vilka omständigheter som har varit avgörande (32 § FL). Meningen i beslutet anger ingetdera.",
+          "Myndigheten får utelämna motiveringen i vissa uppräknade fall, till exempel när ett väsentligt intresse kräver ett omedelbart beslut (32 § FL). Att det tar tid att skriva finns inte med i uppräkningen.",
+          "Amira får överklaga, eftersom beslutet påverkar hennes situation, angår henne och har gått henne emot (41 § och 42 § FL). I överklagandet kan hon ta upp att motiveringen brister."
+        ],
+        "slutsats": "Beslutet uppfyller inte kravet i 32 § FL. Det saknar uppgift om både tillämpade föreskrifter och avgörande omständigheter, och inget av undantagen passar. Amira får överklaga beslutet enligt 41 § och 42 § FL. Bristen betyder inte att hon har rätt till bidraget. Paragrafen säger inte heller vad som händer med ett beslut som saknar motivering, så den frågan får överinstansen bedöma."
+      }
+    },
+    {
+      "id": "fvr-case-2",
+      "rubrik": "Yttrandet som ingen nämnde",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
+      "scenariotext": "Ungdomsföreningen Fyren söker ett bidrag hos en statlig myndighet. Myndigheten begär ett yttrande från en annan myndighet, som svarar att föreningens senaste redovisning har brister. Två veckor senare avslås ansökan med hänvisning till yttrandet. Fyren får veta att yttrandet finns först när beslutet kommer. Föreningen hade redan rättat redovisningen och kunde ha visat det. Handläggaren svarar att föreningen själv kunde ha bett att få läsa handlingarna i ärendet. Inget i ärendet var bråttom, inga uppgifter omfattades av sekretess och ingen annan lag har avvikande regler.",
+      "facit": {
+        "rattsfraga": "Var myndigheten skyldig att låta föreningen yttra sig över det nya materialet innan ansökan avslogs?",
+        "lagrum": [
+          "25 § FL",
+          "10 § FL",
+          "26 § FL"
+        ],
+        "tillampningspunkter": [
+          "Myndigheten fick begära ett yttrande från en annan myndighet som en del av sin utredning (26 § FL). Felet ligger alltså inte i att yttrandet hämtades in.",
+          "Fyren är part i ärendet. Innan beslutet fattas ska parten underrättas om allt material av betydelse för beslutet och få tillfälle att yttra sig inom en bestämd tid (25 § FL). Avslaget bygger på yttrandet, så materialet hade betydelse.",
+          "Det var inte uppenbart obehövligt att höra föreningen. Den hade uppgifter som kunde ändra bilden, nämligen att redovisningen redan var rättad.",
+          "Inget av undantagen passar. Ärendet gäller inte anställning, beslutet hade inte blivit svårare att genomföra och inget intresse krävde ett omedelbart beslut (25 § FL).",
+          "Handläggarens svar blandar ihop två regler. Partsinsyn är partens rätt att ta del av materialet (10 § FL). Kommunikation är myndighetens egen skyldighet att underrätta parten. Att föreningen kunde ha frågat befriar därför inte myndigheten."
+        ],
+        "slutsats": "Ja. Myndigheten skulle enligt 25 § FL ha underrättat Fyren om yttrandet och gett föreningen en tid för svar innan ansökan avslogs. Inget undantag är tillämpligt, och rätten till partsinsyn i 10 § FL ersätter inte skyldigheten. Föreningen kan ta upp felet i ett överklagande och samtidigt visa att redovisningen är rättad. Om felet leder till att beslutet ändras framgår inte av paragrafen, utan beror på prövningen i det enskilda fallet."
+      }
+    },
+    {
+      "id": "fvr-case-3",
+      "rubrik": "Överklagandet som gick till domstolen",
+      "svarighetsgrad": "avancerad",
+      "uppskattad_tid_min": 20,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
+      "scenariotext": "En statlig myndighet beslutar måndagen den 7 september 2026 att Jonas ska betala tillbaka ett bidrag. Jonas får del av beslutet genom myndigheten måndagen den 14 september. Med beslutet följer en korrekt underrättelse om hur man överklagar. Jonas skickar ändå sitt överklagande direkt till den förvaltningsrätt som ska pröva det. Dit kommer det fredagen den 2 oktober. Domstolen skickar det vidare och myndigheten får det torsdagen den 8 oktober. Myndigheten vill avvisa överklagandet. Den menar att tiden gick ut den 28 september, och att överklagandet i vart fall kom till myndigheten för sent. Ingen annan lag har avvikande regler.",
+      "facit": {
+        "rattsfraga": "Får myndigheten avvisa Jonas överklagande för att det har kommit in för sent?",
+        "lagrum": [
+          "44 § FL",
+          "43 § FL",
+          "45 § FL",
+          "46 § FL",
+          "47 § FL"
+        ],
+        "tillampningspunkter": [
+          "Tiden är tre veckor från den dag då Jonas fick del av beslutet genom myndigheten (44 § FL). Den räknas alltså från den 14 september, inte från beslutsdagen den 7 september. Sista dagen är måndagen den 5 oktober. Myndighetens datum, den 28 september, är fel.",
+          "Överklagandet riktas till överinstansen men ska ges in till beslutsmyndigheten (43 § FL). Jonas skickade det därför till fel ställe.",
+          "Det är dagen då överklagandet kom in till beslutsmyndigheten som räknas (44 § FL). Det skedde den 8 oktober, tre dagar efter sista dagen. Enligt huvudregeln är överklagandet för sent.",
+          "Ett sent överklagande ska ändå inte avvisas om det har kommit in till överinstansen inom överklagandetiden (45 § FL). Förvaltningsrätten är överinstans och fick överklagandet den 2 oktober, alltså före den 5 oktober.",
+          "Det andra undantaget, en felaktig underrättelse om hur man överklagar, passar inte eftersom underrättelsen var korrekt (45 § FL).",
+          "Domstolen gjorde rätt som skickade överklagandet vidare. Den ska samtidigt ange vilken dag det kom in dit (47 § FL), och den uppgiften visar att Jonas var i tid."
+        ],
+        "slutsats": "Nej. Överklagandetiden gick ut den 5 oktober 2026 enligt 44 § FL, och överklagandet nådde myndigheten först den 8 oktober. Det kom ändå in till överinstansen den 2 oktober, inom tiden. Då får myndigheten inte avvisa det enligt 45 § FL. Den ska i stället skyndsamt överlämna det till förvaltningsrätten enligt 46 § FL."
+      }
+    },
+    {
+      "id": "fvr-case-4",
+      "rubrik": "Vem får klaga, på vad och var?",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
+      "scenariotext": "Elif söker ett tillstånd hos en statlig myndighet för att kunna starta sitt företag och får avslag. Hennes bror David, som inte är inblandad i företaget, tycker att beslutet är orättvist och vill överklaga det i eget namn. Elif får också ett brev där myndigheten berättar att den byter telefonnummer. Hon är så arg att hon vill överklaga även brevet. En vän säger att allt ska lämnas till tingsrätten, eftersom det är en tvist. Ingen annan lag har avvikande regler om överklagande.",
+      "facit": {
+        "rattsfraga": "Vad får överklagas, vem får göra det och vilken sorts domstol ska pröva överklagandet?",
+        "lagrum": [
+          "41 § FL",
+          "42 § FL",
+          "40 § FL",
+          "43 § FL",
+          "4 § FL"
+        ],
+        "tillampningspunkter": [
+          "Börja med vad som får överklagas. Avslaget hindrar Elif från att starta företaget och kan antas påverka hennes situation på ett inte obetydligt sätt. Det får överklagas (41 § FL). Brevet om telefonnumret har ingen sådan påverkan och får inte överklagas.",
+          "Fråga sedan vem som får överklaga. Det får den som beslutet angår, om det har gått personen emot (42 § FL). Elif uppfyller båda kraven.",
+          "David är besviken men beslutet gäller inte honom och påverkar inte hans egen situation. Han får därför inte överklaga i eget namn (42 § FL).",
+          "Vännen har fel om domstolen. Beslut enligt förvaltningslagen överklagas till allmän förvaltningsdomstol (40 § FL), och tingsrätten är inte en sådan.",
+          "Överklagandet riktas till domstolen men ges in till den myndighet som har fattat beslutet (43 § FL).",
+          "Kontrollera alltid om en annan lag eller förordning har en avvikande regel, för då gäller den i stället (4 § FL). Så är det inte här."
+        ],
+        "slutsats": "Elif får överklaga avslaget enligt 41 § och 42 § FL, men inte brevet om telefonnumret. David får inte överklaga i eget namn. Överklagandet ska prövas av allmän förvaltningsdomstol enligt 40 § FL och ges in till myndigheten enligt 43 § FL. Vilken domstol på vilken ort som är rätt framgår inte av förvaltningslagen."
+      }
+    }
+  ],
+  "flervalsfragor": [
+    {
+      "id": "fvr-mc-1",
+      "fraga": "En myndighet vill ingripa mot en enskild. Vad krävs enligt grunderna för god förvaltning?",
+      "alternativ": [
+        {
+          "text": "Stöd i rättsordningen, och att åtgärden inte är mer långtgående än vad som behövs",
+          "korrekt": true,
+          "forklaring": "Myndigheten måste ha rättsligt stöd, och ingreppet ska också vara proportionerligt.",
+          "lagrum": "5 § FL"
+        },
+        {
+          "text": "Att åtgärden är lämplig enligt handläggarens erfarenhet",
+          "korrekt": false,
+          "forklaring": "Erfarenhet ersätter inte stödet i rättsordningen.",
+          "lagrum": "5 § FL"
+        },
+        {
+          "text": "Att den enskilde har lämnat sitt samtycke",
+          "korrekt": false,
+          "forklaring": "Paragrafen kräver rättsligt stöd och proportionalitet, inte samtycke.",
+          "lagrum": "5 § FL"
+        },
+        {
+          "text": "Att en domstol först har godkänt åtgärden",
+          "korrekt": false,
+          "forklaring": "Något krav på godkännande i förväg finns inte i förvaltningslagen. Beslutet kan i stället överklagas i efterhand.",
+          "lagrum": "41 § FL"
+        }
+      ]
+    },
+    {
+      "id": "fvr-mc-2",
+      "fraga": "En ansökan är så ofullständig att den inte går att pröva. Vad ska myndigheten göra i första hand?",
+      "alternativ": [
+        {
+          "text": "Hjälpa den enskilde till rätta inom ramen för sin serviceskyldighet",
+          "korrekt": true,
+          "forklaring": "Hjälpen kommer först. Ett föreläggande är nästa steg om bristen finns kvar.",
+          "lagrum": "20 § FL"
+        },
+        {
+          "text": "Avslå ansökan direkt",
+          "korrekt": false,
+          "forklaring": "Myndigheten ska först hjälpa den enskilde att rätta till bristen.",
+          "lagrum": "20 § FL"
+        },
+        {
+          "text": "Låta ansökan ligga tills den enskilde själv hör av sig",
+          "korrekt": false,
+          "forklaring": "Hjälpen ska ges utan onödigt dröjsmål.",
+          "lagrum": "6 § FL"
+        },
+        {
+          "text": "Lämna över ansökan till förvaltningsrätten",
+          "korrekt": false,
+          "forklaring": "Domstolen prövar överklagade beslut. Här finns inget beslut ännu.",
+          "lagrum": "40 § FL"
+        }
+      ]
+    },
+    {
+      "id": "fvr-mc-3",
+      "fraga": "Din ansökan har inte avgjorts i första instans på över sex månader. Vad kan du begära?",
+      "alternativ": [
+        {
+          "text": "Skriftligen att myndigheten avgör ärendet. Den ska då inom fyra veckor avgöra det eller avslå begäran i ett särskilt beslut",
+          "korrekt": true,
+          "forklaring": "Regeln ger parten ett eget medel mot långsam handläggning.",
+          "lagrum": "12 § FL"
+        },
+        {
+          "text": "Att ansökan ska anses beviljad",
+          "korrekt": false,
+          "forklaring": "Dröjsmålet ger ingen rätt till det du har ansökt om.",
+          "lagrum": "12 § FL"
+        },
+        {
+          "text": "Bara en förklaring till förseningen",
+          "korrekt": false,
+          "forklaring": "Myndigheten ska underrätta parten om en väsentlig försening, men parten kan dessutom begära ett avgörande.",
+          "lagrum": "11 § FL"
+        },
+        {
+          "text": "Ett nytt avgörande varje månad tills ärendet är klart",
+          "korrekt": false,
+          "forklaring": "Begäran får göras vid ett tillfälle under ärendets handläggning.",
+          "lagrum": "12 § FL"
+        }
+      ]
+    },
+    {
+      "id": "fvr-mc-4",
+      "fraga": "En handläggare upptäcker att en närstående är part i ärendet. Vad gäller som huvudregel?",
+      "alternativ": [
+        {
+          "text": "Handläggaren ska omedelbart anmäla det till myndigheten och får inte ta del i handläggningen",
+          "korrekt": true,
+          "forklaring": "En närstående som är part är den första situationen i jävsregeln. Anmälan ska göras omedelbart.",
+          "lagrum": "18 § FL"
+        },
+        {
+          "text": "Handläggaren får fortsätta om chefen skriver under beslutet",
+          "korrekt": false,
+          "forklaring": "Den som är jävig får som huvudregel inte ta del i handläggningen, oavsett vem som skriver under.",
+          "lagrum": "17 § FL"
+        },
+        {
+          "text": "Jäv finns bara om handläggaren själv tjänar pengar på beslutet",
+          "korrekt": false,
+          "forklaring": "Det räcker att en närstående är part.",
+          "lagrum": "16 § FL"
+        },
+        {
+          "text": "Frågan prövas först om beslutet överklagas",
+          "korrekt": false,
+          "forklaring": "Myndigheten ska pröva en jävsfråga så snart som möjligt.",
+          "lagrum": "18 § FL"
+        }
+      ]
+    },
+    {
+      "id": "fvr-mc-5",
+      "fraga": "När får en myndighet låta bli att kommunicera material av betydelse med parten före beslutet?",
+      "alternativ": [
+        {
+          "text": "När ett väsentligt allmänt eller enskilt intresse kräver att beslutet meddelas omedelbart",
+          "korrekt": true,
+          "forklaring": "Det är ett av de tre uppräknade undantagen.",
+          "lagrum": "25 § FL"
+        },
+        {
+          "text": "När myndigheten har många ärenden",
+          "korrekt": false,
+          "forklaring": "Arbetsbelastning finns inte med bland undantagen.",
+          "lagrum": "25 § FL"
+        },
+        {
+          "text": "När parten har rätt till partsinsyn",
+          "korrekt": false,
+          "forklaring": "Partsinsynen är partens egen rätt och ersätter inte myndighetens skyldighet att underrätta.",
+          "lagrum": "10 § FL"
+        },
+        {
+          "text": "När materialet kommer från en annan myndighet",
+          "korrekt": false,
+          "forklaring": "Skyldigheten gäller allt material av betydelse för beslutet, oavsett varifrån det kommer.",
+          "lagrum": "25 § FL"
+        }
+      ]
+    },
+    {
+      "id": "fvr-mc-6",
+      "fraga": "Vad ska en klargörande motivering innehålla?",
+      "alternativ": [
+        {
+          "text": "Vilka föreskrifter som har tillämpats och vilka omständigheter som har varit avgörande",
+          "korrekt": true,
+          "forklaring": "Båda delarna krävs, så att parten förstår både regeln och bedömningen.",
+          "lagrum": "32 § FL"
+        },
+        {
+          "text": "Bara vilken paragraf som har tillämpats",
+          "korrekt": false,
+          "forklaring": "De avgörande omständigheterna ska också framgå.",
+          "lagrum": "32 § FL"
+        },
+        {
+          "text": "En redogörelse för hur liknande ärenden har avgjorts",
+          "korrekt": false,
+          "forklaring": "Paragrafen kräver ingen jämförelse med andra ärenden.",
+          "lagrum": "32 § FL"
+        },
+        {
+          "text": "Bara information om hur man överklagar",
+          "korrekt": false,
+          "forklaring": "Den underrättelsen är en egen skyldighet och ersätter inte motiveringen.",
+          "lagrum": "33 § FL"
+        }
+      ]
+    },
+    {
+      "id": "fvr-mc-7",
+      "fraga": "Myndigheten vill ändra ett gynnande beslut till nackdel för den enskilde. När är det tillåtet?",
+      "alternativ": [
+        {
+          "text": "Bland annat när felaktigheten beror på att parten har lämnat oriktiga eller vilseledande uppgifter",
+          "korrekt": true,
+          "forklaring": "Det är ett av tre uppräknade fall. Utanför dem får beslutet inte ändras till den enskildes nackdel.",
+          "lagrum": "37 § FL"
+        },
+        {
+          "text": "Så snart myndigheten har kommit på bättre tankar",
+          "korrekt": false,
+          "forklaring": "Ett gynnande beslut skyddas och får bara ändras till nackdel i de uppräknade fallen.",
+          "lagrum": "37 § FL"
+        },
+        {
+          "text": "Aldrig, ett gynnande beslut kan inte ändras",
+          "korrekt": false,
+          "forklaring": "Skyddet är starkt men inte utan undantag.",
+          "lagrum": "37 § FL"
+        },
+        {
+          "text": "Alltid inom tre veckor från beslutet",
+          "korrekt": false,
+          "forklaring": "Tre veckor är tiden för att överklaga och har inget med myndighetens egen ändring att göra.",
+          "lagrum": "44 § FL"
+        }
+      ]
+    },
+    {
+      "id": "fvr-mc-8",
+      "fraga": "Vad gäller om du förlorar i förvaltningsrätten och vill gå vidare till kammarrätten i ett mål där förvaltningslagen gäller?",
+      "alternativ": [
+        {
+          "text": "Det krävs prövningstillstånd",
+          "korrekt": true,
+          "forklaring": "Kravet gäller vid överklagande till kammarrätten.",
+          "lagrum": "40 § FL"
+        },
+        {
+          "text": "Kammarrätten måste alltid pröva målet i sak",
+          "korrekt": false,
+          "forklaring": "Prövningstillstånd krävs, så en prövning i sak är inte given.",
+          "lagrum": "40 § FL"
+        },
+        {
+          "text": "Målet ska flyttas till tingsrätten",
+          "korrekt": false,
+          "forklaring": "Beslut enligt förvaltningslagen överklagas till allmän förvaltningsdomstol.",
+          "lagrum": "40 § FL"
+        },
+        {
+          "text": "Myndigheten måste först godkänna överklagandet",
+          "korrekt": false,
+          "forklaring": "Beslutsmyndigheten prövar om överklagandet av dess beslut kom in i rätt tid, inte om du får gå vidare till kammarrätten.",
+          "lagrum": "45 § FL"
+        }
+      ]
+    }
+  ],
+  "lagrumsjakt": [
+    {
+      "id": "fvr-lj-1",
+      "situation": "Samir sökte ett tillstånd för åtta månader sedan och har inte fått något beslut. Samir vill skriftligen begära att myndigheten avgör ärendet.",
+      "facit_lagrum": [
+        "12 § FL"
+      ],
+      "ledtrad": "Regeln om åtgärder när handläggningen drar ut på tiden, med gränsen sex månader."
+    },
+    {
+      "id": "fvr-lj-2",
+      "situation": "En handläggare har tidigare varit ombud för den som nu är part i ärendet. Frågan är om handläggaren är jävig.",
+      "facit_lagrum": [
+        "16 § FL"
+      ],
+      "ledtrad": "Paragrafen som räknar upp jävssituationerna."
+    },
+    {
+      "id": "fvr-lj-3",
+      "situation": "I ett beslut har myndigheten räknat ihop beloppen fel, och felet syns direkt. Myndigheten vill rätta summan.",
+      "facit_lagrum": [
+        "36 § FL"
+      ],
+      "ledtrad": "Rättelse av uppenbara skrivfel och räknefel."
+    },
+    {
+      "id": "fvr-lj-4",
+      "situation": "Ett företag har överklagat ett beslut och vill att det inte ska gälla medan överinstansen prövar saken.",
+      "facit_lagrum": [
+        "48 § FL"
+      ],
+      "ledtrad": "Överinstansen får bestämma detta tills vidare."
+    }
+  ]
+}
