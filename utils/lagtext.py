@@ -19,13 +19,25 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
 from utils.lagrum import Lagrumsref, _som_ref, lagrum_register
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "lagtext"
+
+
+@dataclass(frozen=True)
+class TidigareLydelse:
+    """Så löd paragrafen före den senaste ändringen."""
+
+    text: str
+    # SFS-numret för lagen som ersatte lydelsen.
+    andrad_genom: str
+    # Dagen ändringen trädde i kraft, ÅÅÅÅ-MM-DD. Tom om den inte är belagd.
+    gallde_fore: str
+    kalla: str
 
 
 @dataclass(frozen=True)
@@ -40,6 +52,8 @@ class Lagtext:
     licens: str
     # Nyckel: "4" för oindelade lagar, "2:1" för kapitelindelade.
     paragrafer: dict[str, str]
+    # Samma nycklar, men bara för paragrafer där äldre lydelse går att belägga.
+    tidigare: dict[str, TidigareLydelse] = field(default_factory=dict)
 
 
 def _nyckel_for(ref: Lagrumsref) -> str:
@@ -70,6 +84,10 @@ def ladda_lagtext() -> dict[str, Lagtext]:
             hamtad=str(rad["hamtad"]),
             licens=str(rad.get("licens", "")),
             paragrafer={str(k): str(v) for k, v in rad.get("paragrafer", {}).items()},
+            tidigare={
+                str(k): TidigareLydelse(**v)
+                for k, v in rad.get("tidigare", {}).items()
+            },
         )
     return ut
 
@@ -90,6 +108,17 @@ def hamta_paragraftext(ref: Lagrumsref | str) -> str | None:
     if lag is None:
         return None
     return lag.paragrafer.get(_nyckel_for(parsad))
+
+
+def hamta_tidigare_lydelse(ref: Lagrumsref | str) -> TidigareLydelse | None:
+    """Paragrafens lydelse före den senaste ändringen, eller None.
+
+    Bara för läsaren. Tutorn och fallkontrollen använder alltid gällande text.
+    """
+    parsad = _som_ref(ref)
+    if parsad is None or hamta_paragraftext(parsad) is None:
+        return None
+    return ladda_lagtext()[parsad.forkortning].tidigare.get(_nyckel_for(parsad))
 
 
 def har_lagtext(ref: Lagrumsref | str) -> bool:

@@ -130,7 +130,9 @@ Ett par skript sköter underhållet av datan:
 
 ```bash
 python scripts/hamta_lagstruktur.py    # kapitelindelning från Riksdagen
-python scripts/hamta_lagtext.py        # paragraftext för registrets lagar
+python scripts/hamta_lagtext.py        # hämtar lagtext som saknas
+python scripts/hamta_lagtext.py --uppdatera         # hämtar om alla lagar
+python scripts/hamta_lagtext.py --kalla riksdagen   # använder reservkällan
 python scripts/verifiera_lagavsnitt.py # jämför registret mot lagarnas struktur
 ```
 
@@ -149,7 +151,7 @@ Vill du bidra med kod:
 3. Kör hela kvalitetsgrinden lokalt innan du öppnar en *pull request*:
 
 ```bash
-python -m pytest -q                              # 1799 tester, 130 överhoppade
+python -m pytest -q                              # 1841 tester, 130 överhoppade
 python -m ruff check .                           # lint
 python -m mypy --ignore-missing-imports utils    # typkontroll
 node --test tests/js/                            # grafens skiktlogik
@@ -163,7 +165,7 @@ Tre regler är hårdare än de ser ut, och en granskning kommer att fråga om de
   appens enda sanningskälla för tillåtna hänvisningar. Ny text får inte
   referera till lagrum som saknas där.
 - **Ordagrann författningstext ändras aldrig.** Innehållet i `data/lagtext/`
-  och `data/lagstruktur/` är hämtat från Riksdagen och citeras, inte skrivs.
+  och `data/lagstruktur/` är hämtat från källorna och citeras, inte skrivs.
 - **Språket är svenskt och granskas automatiskt.** `tests/test_sprak.py`
   vaktar teckenkodning, förbjuder ikoner och emoji, och stoppar
   tankstrecksinterpunktion.
@@ -184,6 +186,9 @@ Se [LICENSE](LICENSE) för hela villkoret.
 Typsnitten Spectral, Fira Sans och Fira Mono i `static/fonts/` följer SIL Open
 Font License, se `static/fonts/OFL.txt`.
 
-Författningstexten i `data/lagtext/` och `data/lagstruktur/` kommer från
-Riksdagens öppna data. Svenska författningar omfattas inte av upphovsrätt
-enligt 9 § upphovsrättslagen.
+Paragraftexten i `data/lagtext/` kommer från [lagen.nu](https://lagen.nu), och
+Riksdagens öppna data är reservkälla när lagen.nu inte svarar. Varje fil anger
+sin källa, hämtningsdag och senaste ändring. Kapitelindelningen i
+`data/lagstruktur/` kommer från Riksdagens öppna data. Svenska författningar
+omfattas inte av upphovsrätt enligt 9 § upphovsrättslagen. Kommentarerna på
+lagen.nu är skyddade och hämtas aldrig.

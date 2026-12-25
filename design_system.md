@@ -116,7 +116,7 @@ Alla komponenter är Pythonfunktioner som ger HTML med klasser ur den centrala C
 
 * **render_lagrum_chip(ref)**: guldkantad pill med paragrafsymbol, lagrummet i monospace och lagens fulla namn som tooltip. Klick öppnar lagen.nu i ny flik. Verifierad chip har guldram, overifierad chip har varningsbakgrund och prefixet "Ej verifierad:".
 * **render_rnts_steg(steg, vagrat)**: stepper i fyra steg (Rättsfrågan, Norm, Tillämpning, Slutsats) med statusikoner: tom cirkel (ej påbörjad), blå (under arbete), grön bock (godkänd), gul (behöver mer). I rättsfallsvyn är den vågrät och står ovanför fälten i alla bredder.
-* **render_paragraf(ref, text)**: uppslagen lagtext mellan två tunna guldlinjer. Lång text visas med sin inledning och resten bakom "Visa hela paragrafen". Används bara för lagrum som studenten själv har skrivit och som registret har verifierat.
+* **render_paragraf(ref, text, tidigare)**: uppslagen lagtext mellan två tunna guldlinjer. Lång text visas med sin inledning och resten bakom "Visa hela paragrafen". Finns en äldre lydelse ligger den hopfälld under "Visa tidigare lydelse", i dämpad ton och märkt "Gäller inte längre". Används bara för lagrum som studenten själv har skrivit och som registret har verifierat.
 * **titelsida(namn, devis, ingress)**: startsidans titelsida, vänsterställd som resten av boken. Appens namn är sidans enda `h1`.
 * **render_case(rubrik, metadata, scenariotext)**: scenariokort med rubrik,
   faktatext, diskret metadatarad (svårighetsgrad, uppskattad tid) och en tunn

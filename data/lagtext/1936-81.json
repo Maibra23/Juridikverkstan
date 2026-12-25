@@ -4,7 +4,8 @@
  "sfs": "1936:81",
  "kalla": "https://lagen.nu/1936:81",
  "kallnamn": "lagen.nu",
- "hamtad": "2026-07-21",
+ "hamtad": "2026-12-25",
+ "andrad_tom": "2022:1569",
  "licens": "Författningstext, undantagen upphovsrätt enligt 9 § upphovsrättslagen. Hämtad från lagen.nu. Innehåller ingen av lagen.nu:s egna kommentarer.",
  "lagen_nu_url": "https://lagen.nu/1936:81",
  "paragrafer": {
@@ -35,6 +36,20 @@
   "28": "För fordran hos överlåtaren äge gäldenären njuta kvittning, utan så är att han förvärvat genfordringen efter den tid då överlåtelsen blev honom kunnig eller han fick skälig anledning till förmodan därom. Förföll genfordringen först efter sagda tid och senare än skuldebrevet, äge kvittning ej rum.",
   "29": "Har enkelt skuldebrev överlåtits, vare, där gäldenären ändock erlägger betalning till överlåtaren, sådan betalning gill, utan så är att gäldenären visste, att den andre ej längre ägde uppbära betalning, eller hade skälig anledning att det misstänka.",
   "30": "Erlägges betalning till den som beropar sig å skriftlig överlåtelse av enkelt skuldebrev, och finnes sedan överlåtelsen vara ogiltig, vare utan hinder därav betalningen gill, såframt ej gäldenären ägde kunskap om den omständighet som medförde ogiltigheten eller hade skälig anledning till misstanke därom; dock äge gäldenären ej tillgodoräkna sig betalningen, där överlåtelsen var förfalskad eller eljest tillkommen under någon av de omständigheter som enligt 17 § medföra ogiltighet av förskrivning.",
-  "31": "Om någon överlåter ett enkelt skuldebrev, gäller överlåtelsen mot överlåtarens borgenärer endast om gäldenären har underrättats om åtgärden av överlåtaren eller den till vilken överlåtelsen har skett. Om överlåtelsen innebar gåva, ska det som är särskilt föreskrivet om gåvor gälla i fråga om överlåtelsens verkan.\n\nOm ett enkelt skuldebrev har överlåtits till flera, gäller en tidigare överlåtelse framför en överlåtelse som har skett senare. En senare överlåtelse gäller dock framför en tidigare, om gäldenären först underrättas om den senare överlåtelsen och förvärvaren då var i god tro.\n\nFörsta stycket gäller inteom någon har avhänt sig en bokföringspliktig rörelse och avhändandet omfattar fordringar som har uppkommit i rörelsen, ellerom ett kreditinstitut eller ett värdepappersinstitut pantsätter ett enkelt skuldebrev till Riksbanken. Lag (2022:1569)."
+  "31": "Om någon överlåter ett enkelt skuldebrev, gäller överlåtelsen mot överlåtarens borgenärer endast om gäldenären har underrättats om åtgärden av överlåtaren eller den till vilken överlåtelsen har skett. Om överlåtelsen innebar gåva, ska det som är särskilt föreskrivet om gåvor gälla i fråga om överlåtelsens verkan.\n\nOm ett enkelt skuldebrev har överlåtits till flera, gäller en tidigare överlåtelse framför en överlåtelse som har skett senare. En senare överlåtelse gäller dock framför en tidigare, om gäldenären först underrättas om den senare överlåtelsen och förvärvaren då var i god tro.\n\nFörsta stycket gäller inte\n1. om någon har avhänt sig en bokföringspliktig rörelse och avhändandet omfattar fordringar som har uppkommit i rörelsen, eller\n2. om ett kreditinstitut eller ett värdepappersinstitut pantsätter ett enkelt skuldebrev till Riksbanken. Lag (2022:1569)."
+ },
+ "tidigare": {
+  "22": {
+   "text": "Överlåtelse av löpande skuldebrev vare ej gällande mot överlåtarens borgenärer, med mindre den till vilken överlåtelsen skett fått handlingen i besittning.\n\nSäljer bank, kreditmarknadsföretag eller värdepappersinstitut löpande skuldebrev, vare försäljningen gällande mot bankens, kreditmarknadsföretagets eller värdepappersinstitutets borgenärer, ändå att skuldebrevet för förvaring kvarlämnats hos banken, företaget eller institutet. Lag (2001:171).",
+   "andrad_genom": "2022:1569",
+   "gallde_fore": "2023-01-01",
+   "kalla": "https://lagen.nu/1936:81/konsolidering/2020:1028"
+  },
+  "31": {
+   "text": "Överlåter någon enkelt skuldebrev, vare överlåtelsen ej gällande mot hans borgenärer, med mindre gäldenären om åtgärden underrättats av överlåtaren eller den till vilken överlåtelsen skett; innebar överlåtelsen gåva, gälle om dess verkan vad därom är särskilt stadgat.\n\nVarder enkelt skuldebrev överlåtet till flere, gälle tidigare överlåtelse framför senare; dock äge den senare överlåtelsen företräde, där den tidigare än den andra meddelats gäldenären på sätt nu är sagt och förvärvaren då var i god tro.\n\nHar någon avhänt sig rörelse varmed följer skyldighet att föra handelsböcker, och omfattar avhändelsen de i rörelsen uppkomna fordringar, äge vad i första stycket är stadgat ej tillämpning.",
+   "andrad_genom": "2022:1569",
+   "gallde_fore": "2023-01-01",
+   "kalla": "https://lagen.nu/1936:81/konsolidering/2020:1028"
+  }
  }
 }

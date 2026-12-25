@@ -563,15 +563,23 @@ påhittat kapitel gick alltså rakt igenom garden.
 
 ### Lagtextkorpusen, vad modellen läser i stället för att minnas
 
-`data/lagtext/` innehåller **1 008 paragrafer ur 21 lagar**, hämtade med
+`data/lagtext/` innehåller **1 005 paragrafer ur 21 lagar**, hämtade med
 `scripts/hamta_lagtext.py`. Endast författningstext, som är undantagen
 upphovsrätt enligt 9 § upphovsrättslagen. lagen.nu:s egna kommentarer hämtas
 aldrig, de är författade verk, och appen ska lära studenten läsa lagtext.
 
 Korpusen ligger i git, så appen fungerar offline och belastar inte lagen.nu
-vid varje tutorsvar. Tjugo lagar kom från lagen.nu; UB (1981:774) hämtades
-från Riksdagens öppna data eftersom lagen.nu:s sida bara renderade
-kapitelrubriker och gav 2 av 39 paragrafer.
+vid varje tutorsvar. Alla lagar är hämtade från lagen.nu, som är huvudkälla.
+Riksdagens öppna data är reservkälla: skriptet byter dit av sig självt när
+lagen.nu inte svarar, och `--kalla riksdagen` väljer den direkt. Tappar en
+hämtning mer än en tiondel av de lagrade paragraferna skrivs filen inte över.
+
+**Tidigare lydelse.** När en paragraf har ändrats sparas även lydelsen före den
+senaste ändringen, i fältet `tidigare`, med ändringslagens nummer, datum och
+länk till den äldre versionen. Den visas hopfälld under den uppslagna
+paragrafen, märkt "Gäller inte längre". Lydelsen sparas bara när lagen.nu:s
+ändringsregister inte visar någon annan ändring emellan. Övergångsbestämmelser
+kontrolleras inte. Tutorn och fallkontrollen får bara gällande text.
 
 **Ordagrann lagtext injiceras nu i samtliga fyra promptbyggare**, rättsfall,
 quiz, begrepp och generering. Modellen behöver därför inte minnas vad en

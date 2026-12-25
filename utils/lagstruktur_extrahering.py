@@ -2,16 +2,12 @@
 
 Riksdagens öppna data bär författningens egen disposition: <h3> är
 kapitelrubriker ("3 kap. Näringsidkarens dröjsmål") och <h4> är
-momentrubriker ("Påföljder vid dröjsmål"). scripts/hamta_lagtext.py kastar
-dem eftersom den bara letar paragrafankare. Här plockas de fram, så att
+momentrubriker ("Påföljder vid dröjsmål"). utils/lagtext_extrahering.py
+utelämnar dem ur paragraftexten. Här plockas de fram, så att
 nedbrytningen i lagkortet blir lagens egen och inte något vi hittat på.
 
 Ren modul: ingen nätverkskod, inget filsystem, inget Streamlit-beroende.
 Det gör den testbar mot sparade fixturer i stället för mot lagen.nu.
-
-Modulen upprepar medvetet två små hjälpare från scripts/hamta_lagtext.py
-(taggrensning och paragrafnyckel). Att bryta ut dem ur hämtaren vore en
-ändring av fungerande kod utan nytta för det här projektet.
 """
 
 from __future__ import annotations

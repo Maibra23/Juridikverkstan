@@ -8,6 +8,7 @@ import pytest
 
 from utils import css, modulvy, ui
 from utils.bok import BOK_CSS, REGISTER, oppen_flik, register_css
+from utils.lagtext import TidigareLydelse
 from utils.navigation import övningsmoduler
 
 
@@ -146,3 +147,13 @@ def test_lang_lagtext_falls_ihop_vid_ett_ordslut():
     inledning = re.search(r"<p>(.*?) …</p>", ut)
     assert inledning and inledning.group(1).endswith("ordet")
     assert text in ut
+
+
+def test_tidigare_lydelse_ar_hopfalld_och_markt_som_inaktuell():
+    forut = TidigareLydelse("sex < månader", "2026:1", "2026-08-01", "https://x.se/a")
+    ut = ui.render_paragraf("1 § X", "ett år", forut)
+    assert '<details class="tidigare">' in ut
+    assert "Gäller inte längre" in ut
+    assert "SFS 2026:1, som trädde i kraft 2026-08-01" in ut
+    assert "sex &lt; månader" in ut
+    assert "Visa tidigare lydelse" not in ui.render_paragraf("1 § X", "ett år")

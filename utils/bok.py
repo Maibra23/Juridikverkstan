@@ -149,6 +149,15 @@ BOK_CSS = """
 .bok-paragraf p {
     font-family: var(--font-serif); font-size: var(--t-brod); line-height: 1.55;
     font-variant-numeric: lining-nums; color: var(--bl); margin: var(--s1) 0 0;
+    /* Lagtextens stycken och numrerade punkter är radbrytningar i texten. */
+    white-space: pre-line;
+}
+.bok-paragraf .not {
+    font-size: var(--t-etikett); color: var(--gra); margin-top: var(--s1);
+}
+.bok-paragraf .tidigare p {
+    color: var(--gra); border-left: 2px solid var(--ram);
+    padding-left: var(--s3);
 }
 .bok-paragraf summary {
     cursor: pointer; font-size: var(--t-ui); color: var(--bla);
@@ -161,7 +170,7 @@ BOK_CSS = """
    staplas (se @container nedan). */
 [data-testid="stLayoutWrapper"]:has(> .st-key-lagtext_smal) { display: none; }
 /* När hela paragrafen är öppen vore inledningen en upprepning. */
-.bok-paragraf:has(details[open]) > p { display: none; }
+.bok-paragraf:has(.hela[open]) > p { display: none; }
 
 /* Registret i högerkanten. Det ligger sist i dokumentet och placeras här. */
 [data-testid="stLayoutWrapper"]:has(> .st-key-register) {

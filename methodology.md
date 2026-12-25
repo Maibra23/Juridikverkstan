@@ -51,7 +51,7 @@ Scenarierna är byggda för att kräva tolkningsval: ordalydelse, systematisk to
 
 ### 2.4 lagen.nu som primärkälla
 
-Alla normhänvisningar länkas till lagen.nu så att studenten alltid läser den faktiska lagtexten i stället för en parafras. Det tränar vanan att gå till källan, vilket är själva kärnfärdigheten i rättskälleläran.
+Lagtexten i appen hämtas från lagen.nu, med Riksdagens öppna data som reservkälla. Alla normhänvisningar länkas till lagen.nu så att studenten alltid läser den faktiska lagtexten i stället för en parafras. Det tränar vanan att gå till källan, vilket är själva kärnfärdigheten i rättskälleläran.
 
 ## 3. LLM tutorns roll: förstärka, inte ersätta
 
