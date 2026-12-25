@@ -29,10 +29,6 @@ versionen först.
 - Siffrorna i lagtextens numrerade listor är tillbaka, och paragrafer som har
   upphävts visas inte längre som gällande.
 
-### Borttaget
-
-- Skriptet `provenance_audit.py` och den git-krok som körde det.
-
 ## 1.0.0, 2026-12-24
 
 Första numrerade utgåvan. Appen har fått en ny form, en lagbok uppslagen på ett
