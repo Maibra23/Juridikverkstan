@@ -59,6 +59,11 @@ _UPPHAVD_GRANNE = re.compile(
     r"\n\n\d+(?: [a-z])? (?:§|kap\.) har (?:upphävts|upphört att gälla)[^\n]*\Z"
 )
 _BLANK = re.compile(r"[^\S\n]+")
+# Radbrytningar i den tryckta lagen som båda källorna har skrivit av: "vil- ken".
+# "ränte- eller hyresfordran" är däremot en riktig förkortad sammansättning.
+_AVSTAVNING = re.compile(
+    r"(?<=[a-zåäö])- (?!(?:och|eller|samt|respektive|till)\b)(?=[a-zåäö])"
+)
 
 
 def _till_text(html: str) -> str:
@@ -67,6 +72,7 @@ def _till_text(html: str) -> str:
     Anroparen har redan bytt blocktaggar mot radbrytningar.
     """
     ren = _BLANK.sub(" ", unescape(_TAGG.sub("", html)))
+    ren = _AVSTAVNING.sub("", ren)
     ren = re.sub(r" ?\n ?", "\n", ren)
     return re.sub(r"\n{3,}", "\n\n", ren).strip()
 

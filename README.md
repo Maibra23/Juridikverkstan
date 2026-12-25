@@ -133,6 +133,7 @@ python scripts/hamta_lagstruktur.py    # kapitelindelning från Riksdagen
 python scripts/hamta_lagtext.py        # hämtar lagtext som saknas
 python scripts/hamta_lagtext.py --uppdatera         # hämtar om alla lagar
 python scripts/hamta_lagtext.py --kalla riksdagen   # använder reservkällan
+python scripts/kontrollera_lagtext.py  # rapporterar ändrad lag, skriver inget
 python scripts/verifiera_lagavsnitt.py # jämför registret mot lagarnas struktur
 ```
 

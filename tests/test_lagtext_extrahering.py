@@ -62,6 +62,12 @@ def test_lagen_nu_behaller_stycken_och_listnummer():
     }
 
 
+def test_avstavning_lagas_men_inte_forkortade_sammansattningar():
+    html = _ln("5", "<p>ränte- eller miss- förhållande, vil- ken post- och</p>")
+    version = las_lagen_nu(html, kapitelindelad=False, idag=IDAG)
+    assert version.gallande == {"5": "ränte- eller missförhållande, vilken post- och"}
+
+
 def test_lopande_numrering_far_inget_kapitel():
     """AvtL har kapitel, men 36 § heter 36 § oavsett kapitel."""
     html = _kap(3) + _ln("36", "<p>Avtalsvillkor får jämkas.</p>")

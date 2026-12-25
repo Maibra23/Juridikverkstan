@@ -574,6 +574,11 @@ Riksdagens öppna data är reservkälla: skriptet byter dit av sig självt när
 lagen.nu inte svarar, och `--kalla riksdagen` väljer den direkt. Tappar en
 hämtning mer än en tiondel av de lagrade paragraferna skrivs filen inte över.
 
+**Aktualitet.** `scripts/kontrollera_lagtext.py` jämför den lagrade texten med
+källan och listar ny lydelse, försvunna paragrafer, beslutade ändringar som inte
+har trätt i kraft och vilka moduler som berörs. Skriptet skriver aldrig till
+filerna. Det körs för hand, så en ändring syns först när någon kör det.
+
 **Tidigare lydelse.** När en paragraf har ändrats sparas även lydelsen före den
 senaste ändringen, i fältet `tidigare`, med ändringslagens nummer, datum och
 länk till den äldre versionen. Den visas hopfälld under den uppslagna
