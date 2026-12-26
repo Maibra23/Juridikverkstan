@@ -37,7 +37,7 @@ Innehållet i siffror:
 |---|---|
 | Övningsmoduler | 13 |
 | Lagar i registret | 22 |
-| Rättsfall med facit | 40 |
+| Rättsfall med facit | 41 |
 | Flervalsfrågor | 94 |
 | Uppgifter i lagrumsjakten | 47 |
 | Nyckelbegrepp | 63 |

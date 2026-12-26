@@ -144,7 +144,7 @@ Tretton av de arton sidorna är skal på 15 till 22 rader som bara anropar
 | `11_Kunskapsutmaning` | `utils/generator` + `modulvy.rendera_case_ovning` | LLM + `data/scenarier` |
 | `16_Rattskartan` | `utils/rattssystem_graf`, `utils/taxonomi_ui` | `data/rattssystem.json`, `data/nyckelbegrepp.json` |
 
-**Innehållsvolym:** 13 scenariofiler, 40 rättsfall, 94 quizfrågor,
+**Innehållsvolym:** 13 scenariofiler, 41 rättsfall, 94 quizfrågor,
 47 lagrumsjakter, 63 nyckelbegrepp, 22 lagar i registret.
 
 ---
@@ -165,7 +165,7 @@ Alla tretton ser likadana ut och beter sig likadant. Bara innehållet skiljer.
 | `4_Skadestandsratt` | Kap. 10: Skadeståndsrätt | 3 | 8 | 4 |
 | `5_Arbetsratt` | Kap. 11: Arbetsrätt | 3 | 6 | 3 |
 | `6_Associationsratt` | Kap. 12: Associationsrätt | 3 | 6 | 3 |
-| `15_Fordringsratt` | Kap. 15 till 17: Fordringsrätt | 3 | 8 | 4 |
+| `15_Fordringsratt` | Kap. 15 till 17: Fordringsrätt | 4 | 8 | 4 |
 | `7_Familje_och_arvsratt` | Kap. 18 till 21: Familj och arv | 3 | 8 | 4 |
 | `8_Straff_och_processratt` | Kap. 22: Straffrätt | 3 | 6 | 3 |
 
