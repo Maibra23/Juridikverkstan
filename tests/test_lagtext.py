@@ -21,6 +21,7 @@ import pytest
 from utils.lagtext import (
     MAX_PARAGRAFER_PER_AVSNITT,
     hamta_paragraftext,
+    hamta_tidigare_lydelse,
     har_lagtext,
     ladda_lagtext,
     lagtext_block,
@@ -217,3 +218,44 @@ def test_utbud_utan_kanda_lagar_ar_tomt():
 def test_utbud_utan_dubbletter():
     refs = lagtext_utbud(["SkL"], antal_avsnitt=7, rng=random.Random(4))
     assert len(refs) == len(set(refs))
+
+
+# --- Tidigare lydelse -------------------------------------------------------
+
+
+def test_upphavda_paragrafer_lagras_inte_som_lagtext(korpus):
+    for lag in korpus.values():
+        for nyckel, text in lag.paragrafer.items():
+            assert not re.match(r"har upp(?:hävts|hört)", text, re.I), (
+                f"{nyckel} {lag.forkortning}"
+            )
+
+
+def test_tidigare_lydelse_skiljer_sig_fran_den_gallande(korpus):
+    for lag in korpus.values():
+        for nyckel, forut in lag.tidigare.items():
+            var = f"{nyckel} {lag.forkortning}"
+            assert forut.text != lag.paragrafer[nyckel], var
+            assert forut.andrad_genom in lag.paragrafer[nyckel], var
+            assert forut.andrad_genom not in forut.text, var
+            assert forut.kalla.startswith("https://"), var
+
+
+def test_tidigare_lydelse_for_ett_andrat_straffminimum():
+    """8 kap. 4 § BrB höjdes från sex månader till ett år den 1 augusti 2026."""
+    assert "lägst ett och högst sex år" in (hamta_paragraftext("8 kap. 4 § BrB") or "")
+    forut = hamta_tidigare_lydelse("8 kap. 4 § BrB")
+    assert forut is not None
+    assert "lägst sex månader" in forut.text
+    assert (forut.andrad_genom, forut.gallde_fore) == ("2026:1318", "2026-08-01")
+
+
+def test_tidigare_lydelse_gissas_aldrig():
+    assert hamta_tidigare_lydelse("36 § AvtL") is None
+    assert hamta_tidigare_lydelse("999 § AvtL") is None
+    assert hamta_tidigare_lydelse("skräp") is None
+
+
+def test_tutorn_far_bara_gallande_lydelse():
+    block = lagtext_block(["8 kap. 4 § BrB"])
+    assert "lägst sex månader" not in block

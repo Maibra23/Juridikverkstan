@@ -759,6 +759,73 @@
       "igenkanning": "Leta efter tvisteföremålets värde och efter frågor om det är värt att gå till domstol. Signalord: tvisten gäller ett mindre belopp, funderar på att stämma. Kostnadsrisken är då ofta en del av rådet som efterfrågas.",
       "lagrum": ["18 kap. 1 § RB"],
       "se_aven": ["tvistemal-och-brottmal"]
+    },
+    {
+      "id": "kommunikation-med-part",
+      "term": "Kommunikation före beslut",
+      "omrade_id": "allman_forvaltningsratt",
+      "kapitel": "Kap. 4",
+      "modul_sida": "sidor/17_Forvaltningsratt.py",
+      "definition": "Innan en myndighet beslutar ska den underrätta parten om allt material av betydelse för beslutet och ge parten tillfälle att yttra sig inom en bestämd tid.",
+      "forklaring": "Skyldigheten faller bort om det är uppenbart obehövligt att höra parten. Myndigheten får också avstå i tre angivna fall: vissa anställningsärenden, när beslutet annars kan befaras bli avsevärt svårare att genomföra och när ett väsentligt intresse kräver ett omedelbart beslut. Skyldigheten kan dessutom begränsas av reglerna om sekretess.",
+      "exempel": "En myndighet får in ett tips om att en sökande har lämnat fel uppgifter. Tipset har betydelse för beslutet. Myndigheten ska som huvudregel underrätta sökanden om uppgifterna och ge en tid för svar innan den avgör ärendet.",
+      "igenkanning": "Leta efter uppgifter som har kommit in utan att parten fått veta det. Signalord: remissvar, anmälan, tips, fick reda på det först i beslutet. Pröva sedan om något av undantagen passar.",
+      "skillnaden": "Partsinsyn = parten har rätt att ta del av materialet i ärendet. Kommunikation = myndigheten ska själv underrätta parten.",
+      "lagrum": ["25 § FL", "10 § FL"],
+      "se_aven": ["motivering-av-beslut"]
+    },
+    {
+      "id": "motivering-av-beslut",
+      "term": "Klargörande motivering",
+      "omrade_id": "allman_forvaltningsratt",
+      "kapitel": "Kap. 4",
+      "modul_sida": "sidor/17_Forvaltningsratt.py",
+      "definition": "Ett beslut som kan antas påverka någons situation på ett inte obetydligt sätt ska innehålla en klargörande motivering, om det inte är uppenbart obehövligt.",
+      "forklaring": "Motiveringen ska ange vilka föreskrifter som har tillämpats och vilka omständigheter som har varit avgörande. Den får utelämnas helt eller delvis i fyra angivna fall, till exempel när ett väsentligt intresse kräver ett omedelbart beslut. I tre av de fallen ska myndigheten om möjligt ge en motivering i efterhand, om en enskild begär det och behöver den för att ta till vara sin rätt.",
+      "exempel": "Ett avslag består av meningen att villkoren inte är uppfyllda. Där står varken vilken regel som har tillämpats eller vad i ansökan som brister. Då saknas båda de uppgifter som en motivering ska innehålla.",
+      "igenkanning": "Leta efter ett beslut som är kort eller allmänt hållet. Signalord: uppfyller inte kraven, avslås, vet inte varför. Ställ två frågor: vilken föreskrift och vilka omständigheter?",
+      "lagrum": ["32 § FL"],
+      "se_aven": ["kommunikation-med-part", "ratt-att-overklaga-beslut"]
+    },
+    {
+      "id": "jav-hos-myndighet",
+      "term": "Jäv hos en myndighet",
+      "omrade_id": "allman_forvaltningsratt",
+      "kapitel": "Kap. 4",
+      "modul_sida": "sidor/17_Forvaltningsratt.py",
+      "definition": "Jäv innebär att den som tar del i handläggningen har en koppling till saken eller parterna som gör att opartiskheten kan ifrågasättas. Den som är jävig får som huvudregel inte delta i handläggningen.",
+      "forklaring": "Lagen räknar upp fyra situationer. Den första gäller den som själv, eller genom en närstående, är part eller annars kan antas bli påverkad av beslutet i en inte oväsentlig utsträckning. Den fjärde fångar upp andra särskilda omständigheter. Den som känner till en omständighet som kan antas göra honom eller henne jävig ska omedelbart anmäla det till myndigheten. Är det uppenbart att frågan om opartiskhet saknar betydelse ska myndigheten bortse från jäv.",
+      "exempel": "En handläggare får sin systers ansökan om tillstånd på sitt bord. Systern är part i ärendet. Handläggaren ska anmäla detta och får som huvudregel inte ta del i handläggningen.",
+      "igenkanning": "Leta efter band mellan den som handlägger och den som berörs. Signalord: syskon, tidigare ombud, äger del i. Fråga också om personen har tagit del i handläggningen på ett sätt som kan påverka beslutet.",
+      "lagrum": ["16 § FL", "17 § FL", "18 § FL"],
+      "se_aven": ["kommunikation-med-part"]
+    },
+    {
+      "id": "ratt-att-overklaga-beslut",
+      "term": "Överklagbart beslut och rätt att överklaga",
+      "omrade_id": "allman_forvaltningsratt",
+      "kapitel": "Kap. 4",
+      "modul_sida": "sidor/17_Forvaltningsratt.py",
+      "definition": "Ett beslut får överklagas om det kan antas påverka någons situation på ett inte obetydligt sätt. Rätten att överklaga har den som beslutet angår, om det har gått personen emot.",
+      "forklaring": "Det är två skilda prövningar. Den första gäller beslutet och den andra gäller personen. Enligt förvaltningslagen överklagas beslut till allmän förvaltningsdomstol, men en annan lag eller förordning kan ha en avvikande bestämmelse som då gäller i stället.",
+      "exempel": "Ett bolag får avslag på en ansökan om tillstånd som det behöver för sin verksamhet. Beslutet påverkar bolagets situation, det angår bolaget och har gått det emot. Bolaget får överklaga.",
+      "igenkanning": "Leta efter vem som klagar och på vad. Signalord: vill överklaga, är missnöjd med beslutet, fick bara ett informationsbrev. Kontrollera alltid om en speciallag har egna regler.",
+      "skillnaden": "Överklagbarhet = om beslutet kan prövas. Klagorätt = vem som får begära prövningen.",
+      "lagrum": ["41 § FL", "42 § FL", "40 § FL", "4 § FL"],
+      "se_aven": ["overklagandetid-for-beslut"]
+    },
+    {
+      "id": "overklagandetid-for-beslut",
+      "term": "Överklagandetid",
+      "omrade_id": "allman_forvaltningsratt",
+      "kapitel": "Kap. 4",
+      "modul_sida": "sidor/17_Forvaltningsratt.py",
+      "definition": "Ett överklagande ska ha kommit in till beslutsmyndigheten inom tre veckor från den dag då den som överklagar fick del av beslutet genom den myndigheten.",
+      "forklaring": "Tiden räknas från den dag då den enskilde fick del av beslutet, inte från beslutets datum. En part som företräder det allmänna räknar däremot från dagen då beslutet meddelades. Beslutsmyndigheten prövar om överklagandet är i tid. Ett sent överklagande avvisas, utom när förseningen beror på att myndigheten inte har lämnat en korrekt underrättelse om hur man överklagar eller när överklagandet har kommit in till överinstansen i tid.",
+      "exempel": "Ett beslut fattas den 1 mars och parten får del av det den 8 mars genom myndigheten. De tre veckorna räknas från den 8 mars.",
+      "igenkanning": "Leta efter flera datum i samma scenario: beslutsdag, dagen då parten fick del av beslutet och dagen då överklagandet kom in. Kontrollera också vart överklagandet skickades.",
+      "lagrum": ["44 § FL", "45 § FL", "43 § FL"],
+      "se_aven": ["ratt-att-overklaga-beslut"]
     }
   ]
 }

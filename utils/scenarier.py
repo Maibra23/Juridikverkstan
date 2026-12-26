@@ -15,7 +15,8 @@ i Dag 2; denna modul täcker den deterministiska kärnan som Dag 1 kräver.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from datetime import date
 from pathlib import Path
 from typing import cast
 
@@ -56,6 +57,17 @@ class CaseFacit:
 
 
 @dataclass(frozen=True)
+class Granskning:
+    """Vem som har granskat facit, och när (ÅÅÅÅ-MM-DD).
+
+    Finns bara när en jurist faktiskt har granskat fallet.
+    """
+
+    av: str
+    datum: str
+
+
+@dataclass(frozen=True)
 class Case:
     """Ett rättsfall (scenario i löptext) med RNTS-facit."""
 
@@ -65,6 +77,7 @@ class Case:
     uppskattad_tid_min: int
     scenariotext: str
     facit: CaseFacit
+    granskning: Granskning | None = None
 
 
 @dataclass(frozen=True)
@@ -117,6 +130,36 @@ def _krav(villkor: bool, meddelande: str) -> None:
         raise ValueError(meddelande)
 
 
+def _bygg_granskning(rad: dict) -> Granskning | None:
+    """Läs fallets granskningsstatus. Halva uppgifter stoppar inläsningen.
+
+    Ett fall utan fältet stoppas också: en okänd status får aldrig tigas ihjäl.
+    """
+    var = f"Case {rad.get('id')!r}"
+    falt = rad.get("granskning")
+    if not isinstance(falt, dict):
+        raise ValueError(f"{var} saknar granskning-objekt.")
+    granskad, av, datum = (falt.get(n) for n in ("granskad", "av", "datum"))
+    _krav(isinstance(granskad, bool), f"{var}: 'granskad' måste vara true/false.")
+    if not granskad:
+        _krav(not av and not datum, f"{var} är inte granskat men anger av eller datum.")
+        return None
+    _krav(isinstance(av, str) and bool(av.strip()), f"{var} saknar granskarens namn.")
+    try:
+        dag = date.fromisoformat(str(datum))
+    except ValueError as exc:
+        raise ValueError(f"{var} har ogiltigt granskningsdatum: {datum!r}.") from exc
+    _krav(dag <= date.today(), f"{var} har ett granskningsdatum i framtiden.")
+    return Granskning(av=str(av).strip(), datum=dag.isoformat())
+
+
+def granskningstext(case: Case) -> str:
+    """Raden under facit som säger om en jurist har granskat det."""
+    if case.granskning is None:
+        return "Facit är inte granskat av någon jurist."
+    return f"Facit är granskat av {case.granskning.av}, {case.granskning.datum}."
+
+
 def _bygg_case(rad: dict) -> Case:
     _krav(isinstance(rad, dict), f"Case måste vara ett objekt: {rad!r}")
     facit = rad.get("facit", {})
@@ -144,6 +187,9 @@ def bygg_case_fran_dict(rad: dict) -> Case:
     Används av utils.generator för att coerca ett LLM-genererat JSON-scenario
     till ett Case (och därmed återanvända befintlig validering och fail fast).
     Kastar ValueError/KeyError vid trasig struktur.
+
+    Fältet ``granskning`` läses aldrig här: en språkmodell ska inte kunna
+    intyga att en jurist har granskat dess eget facit.
     """
     return _bygg_case(rad)
 
@@ -194,7 +240,10 @@ def ladda_fil(path: Path) -> Modulscenarier:
 
     return Modulscenarier(
         modul=str(data.get("modul", path.stem)),
-        case=tuple(_bygg_case(c) for c in data.get("case", [])),
+        case=tuple(
+            replace(_bygg_case(c), granskning=_bygg_granskning(c))
+            for c in data.get("case", [])
+        ),
         flervalsfragor=tuple(_bygg_fraga(q) for q in data.get("flervalsfragor", [])),
         lagrumsjakt=tuple(_bygg_lagrumsjakt(lj) for lj in data.get("lagrumsjakt", [])),
         ingress=ingress,

@@ -310,7 +310,7 @@ def test_falltypsguiden_har_sokord_for_varje_rad():
     from utils.rattskarta import falltypsguide
 
     guide = falltypsguide()
-    assert len(guide) == 16
+    assert len(guide) == 17
     for situation, lag, sokord in guide:
         assert sokord, f"{situation!r} saknar sökord"
         assert lag and "[[" not in lag
@@ -322,6 +322,7 @@ def test_falltypsguiden_har_sokord_for_varje_rad():
         "uppsagd", "arv", "konkurs", "skilsmässa", "omyndig", "stöld",
         "reklamation", "kronofogden", "bodelning", "testamente",
         "aktiebolag", "fastighet", "skadestånd", "domstol", "skuldebrev",
+        "överklaga",
     ],
 )
 def test_naturliga_sokningar_ger_traff(fras):

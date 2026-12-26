@@ -28,7 +28,7 @@ from utils.lagrum import (
     lagrum_register,
     validera_lagrum,
 )
-from utils.scenarier import Case
+from utils.scenarier import Case, granskningstext
 
 DISCLAIMER = (
     "Detta valv är studieunderlag från ett övningsverktyg och utgör inte "
@@ -60,9 +60,7 @@ def notnamn(text: str) -> str:
 
 def _kanonisk_lagrum(ref: Lagrumsref) -> str:
     """Kanonisk visningsform för ett lagrum, delad av filnamn och wikilänk."""
-    if ref.kapitel:
-        return f"{ref.kapitel} kap. {ref.paragraf} § {ref.forkortning}"
-    return f"{ref.paragraf} § {ref.forkortning}"
+    return ref.beteckning
 
 
 def _ref_fran_match(m: "object") -> Lagrumsref:
@@ -72,6 +70,7 @@ def _ref_fran_match(m: "object") -> Lagrumsref:
         kapitel=m.group("kapitel"),  # type: ignore[attr-defined]
         paragraf_till=m.group("paragraf_till"),  # type: ignore[attr-defined]
         ra=m.group(0).strip(),  # type: ignore[attr-defined]
+        bokstav=m.group("bokstav"),  # type: ignore[attr-defined]
     )
 
 
@@ -174,6 +173,8 @@ def _rattsfall_kropp(analys: CaseAnalys) -> str:
     rader += [
         "",
         f"**Slutsats:** {facit.slutsats}",
+        "",
+        f"*{granskningstext(case)}*",
         "",
         "## Repetition",
         "",
@@ -300,7 +301,7 @@ def bygg_valv(poster: Iterable[CaseAnalys]) -> bytes:
 
 # --- Session-state-spårning -------------------------------------------------
 
-_ANALYS_NYCKEL = "obsidian_analyser"
+ANALYS_NYCKEL = "obsidian_analyser"
 
 
 def registrera_case_analys(modul: str, case: Case, svar: Mapping[str, str]) -> None:
@@ -308,7 +309,7 @@ def registrera_case_analys(modul: str, case: Case, svar: Mapping[str, str]) -> N
     import streamlit as st
 
     try:
-        bok = st.session_state.setdefault(_ANALYS_NYCKEL, {})
+        bok = st.session_state.setdefault(ANALYS_NYCKEL, {})
     except Exception:
         return
     # Immutabel kopia av svaren så senare redigeringar inte muterar posten.
@@ -320,7 +321,7 @@ def hamta_case_analyser() -> tuple[CaseAnalys, ...]:
     import streamlit as st
 
     try:
-        bok = st.session_state.get(_ANALYS_NYCKEL, {})
+        bok = st.session_state.get(ANALYS_NYCKEL, {})
     except Exception:
         return ()
     return tuple(bok.values())

@@ -7,8 +7,9 @@ Den rena funktionen ``pabborjade_ur_bocker`` tar böckerna som argument och kan
 därför enhetstestas utan Streamlit. ``pabborjade_moduler`` är det tunna skalet
 som hämtar dem ur session_state.
 
-Framstegen är sessionsbundna: stänger studenten fliken är de borta. Det sägs
-rent ut i UI:t (sidor/0_Hem.py) i stället för att antydas i en rubrik.
+Framstegen är sessionsbundna: stänger studenten fliken är de borta, om de inte
+har sparats som en fil (utils.sparfil). Det sägs rent ut i UI:t
+(sidor/0_Hem.py) i stället för att antydas i en rubrik.
 """
 
 from __future__ import annotations

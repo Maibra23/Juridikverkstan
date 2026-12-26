@@ -9,6 +9,7 @@
       "rubrik": "Efterlevande make, särkullbarn och testamentet",
       "svarighetsgrad": "avancerad",
       "uppskattad_tid_min": 18,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Gustav avlider och efterlämnar hustrun Anna samt två barn. Barnet Bo är gemensamt med Anna, medan barnet Cecilia är Gustavs särkullbarn från ett tidigare förhållande. Kvarlåtenskapen efter Gustav är 1 200 000 kr. Gustav har skrivit ett formenligt testamente där han förordnar att hela kvarlåtenskapen ska tillfalla Anna. Cecilia är missnöjd och menar att hon har rätt till en del av arvet redan nu, trots testamentet. Anna hävdar att testamentet ger henne allt.",
       "facit": {
         "rattsfraga": "Vad har särkullbarnet Cecilia rätt till trots testamentet till förmån för efterlevande maken Anna?",
@@ -27,6 +28,7 @@
       "rubrik": "Sommarstugan som var enskild egendom",
       "svarighetsgrad": "medel",
       "uppskattad_tid_min": 15,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Maria och Johan skiljer sig. Under äktenskapet fick Maria en sommarstuga i gåva av sina föräldrar, med ett gåvobrev där det uttryckligen står att stugan ska vara Marias enskilda egendom. I övrigt har makarna gemensamt sparande och en bostadsrätt som utgör giftorättsgods. Johan menar att sommarstugan ska ingå i bodelningen eftersom de varit gifta länge, medan Maria hävdar att stugan står helt utanför.",
       "facit": {
         "rattsfraga": "Ska sommarstugan ingå i bodelningen mellan Maria och Johan?",
@@ -38,6 +40,37 @@
           "I bodelningen läggs bara giftorättsgodset samman och delas (11 kap. 3 § ÄktB); enskild egendom hålls utanför."
         ],
         "slutsats": "Sommarstugan är Marias enskilda egendom på grund av villkoret i gåvobrevet (7 kap. 2 § ÄktB) och ingår därför inte i bodelningen. Endast giftorättsgodset, alltså sparandet och bostadsrätten, delas enligt 11 kap. 3 § ÄktB."
+      }
+    },
+    {
+      "id": "fam-case-3",
+      "rubrik": "Lägenheten, soffan och bilen",
+      "svarighetsgrad": "avancerad",
+      "uppskattad_tid_min": 20,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Elsa köpte en bostadsrätt 2019, när hon bodde ensam. År 2021 träffade hon Noor, som flyttade in 2022. Sedan dess har de varit ett par med gemensamt hushåll. Ingen av dem är gift. När Noor flyttade in köpte Elsa en soffa och ett matbord som båda skulle använda. Noor köpte en bil. I mars 2026 flyttar Noor ut. I juni begär Noor bodelning och vill dela på värdet av lägenheten och möblerna. Elsa svarar att allt hon har betalat är hennes. Om något ska delas ska bilen också vara med. De har inget avtal om bodelning och inga skulder.",
+      "facit": {
+        "rattsfraga": "Vilken egendom ska ingå i bodelningen mellan Elsa och Noor?",
+        "lagrum": [
+          "3 § SamboL",
+          "1 § SamboL",
+          "6 § SamboL",
+          "8 § SamboL",
+          "14 § SamboL"
+        ],
+        "tillampningspunkter": [
+          "Elsa och Noor bodde stadigvarande tillsammans i ett parförhållande med gemensamt hushåll, och ingen av dem är gift. De är sambor i lagens mening (1 § SamboL).",
+          "Förhållandet upphörde när de flyttade isär i mars 2026. Noor begärde bodelning i juni, alltså inom ett år (8 § SamboL).",
+          "Bara gemensam bostad och gemensamt bohag som har förvärvats för gemensam användning är samboegendom (3 § SamboL). Vem som har betalat avgör inte frågan.",
+          "Lägenheten var deras gemensamma bostad, men Elsa köpte den 2019 när hon bodde ensam. Den förvärvades alltså inte för gemensam användning och ingår inte (3 § SamboL).",
+          "Soffan och matbordet är möbler och därmed bohag (6 § SamboL). De köptes för att användas av båda och ingår, även om Elsa betalade.",
+          "Bilen är varken bostad eller sådant inre lösöre som räknas som bohag (6 § SamboL). Den ingår inte, och Noor behåller den."
+        ],
+        "slutsats": "Bara soffan och matbordet är samboegendom enligt 3 § SamboL. Lägenheten och bilen står utanför. Eftersom det inte finns några skulder ska möblernas värde delas lika mellan Elsa och Noor enligt 14 § SamboL. Det är värdet vid bodelningen som delas, och det kan vara lägre än vad Elsa betalade."
       }
     }
   ],

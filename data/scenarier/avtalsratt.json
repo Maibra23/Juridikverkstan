@@ -9,6 +9,7 @@
       "rubrik": "Det sena svaret",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 10,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Byggfirman Nordtak AB skickar den 3 mars ett skriftligt anbud till bostadsrättsföreningen Almen om att lägga om föreningens tak för 480 000 kr. I anbudet står att svar ska ha kommit Nordtak till handa senast den 10 mars. Föreningens styrelse sammanträder först den 12 mars och skickar då ett brev där de skriver 'Vi accepterar ert anbud och ser fram emot arbetet.' Nordtak har under tiden fått upp ögonen för ett mer lönsamt uppdrag och svarar att något avtal inte finns. Föreningen menar att den har tackat ja och att bindande avtal därför föreligger.",
       "facit": {
         "rattsfraga": "Har ett bindande avtal om takomläggning slutits mellan Nordtak AB och föreningen Almen?",
@@ -27,6 +28,7 @@
       "rubrik": "Fullmäktigen som gick för långt",
       "svarighetsgrad": "medel",
       "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Grossisten Kök & Bar AB anställer Sara som inköpare och ger henne en skriftlig fullmakt att köpa in restaurangutrustning för bolagets räkning. Muntligt säger vd:n till henne att enskilda inköp aldrig får överstiga 100 000 kr utan hans godkännande. Sara träffar leverantören Stålproffsen AB och beställer diskmaskiner för 150 000 kr. Stålproffsen känner till att Sara är inköpare med fullmakt men vet ingenting om beloppsgränsen. När fakturan kommer vägrar Kök & Bar att betala och hänvisar till att Sara överskred sin gräns.",
       "facit": {
         "rattsfraga": "Är Kök & Bar AB bundet av det avtal Sara ingått med Stålproffsen AB trots att hon överskred den muntliga beloppsgränsen?",
@@ -39,6 +41,34 @@
           "Stålproffsen kände inte till och hade ingen anledning att känna till beloppsgränsen och var därför i god tro."
         ],
         "slutsats": "Kök & Bar AB är bundet av avtalet. Sara överskred sin befogenhet men höll sig inom behörigheten, och eftersom Stålproffsen var i god tro gäller avtalet mot huvudmannen enligt 11 § AvtL. Bolaget får i stället rikta anspråk mot Sara internt."
+      }
+    },
+    {
+      "id": "avt-case-3",
+      "rubrik": "Nollan som försvann",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Kerstin säljer begagnade kontorsmöbler. I telefon berättar hon för Ravi, som driver en reklambyrå, att ett konferensbord kostar 18 500 kr. Samma eftermiddag skickar hon ett anbud med e-post. Hon råkar skriva 1 850 kr. Ravi läser anbudet och förstår direkt att priset inte stämmer med samtalet. Han svarar ändå genast: \"Jag accepterar.\" Nästa morgon ser Kerstin felet och meddelar att hon inte säljer bordet för 1 850 kr. Ravi hävdar att ett anbud är bindande och att avtalet är klart.",
+      "facit": {
+        "rattsfraga": "Är Kerstin bunden av priset 1 850 kr?",
+        "lagrum": [
+          "32 § AvtL",
+          "1 § AvtL",
+          "39 § AvtL"
+        ],
+        "tillampningspunkter": [
+          "Börja med huvudregeln. Anbud och svar på anbud är bindande för den som har lämnat dem (1 § AvtL). Kerstins e-post är ett anbud och Ravis svar är en accept.",
+          "Undersök sedan om något hindrar bundenheten. Priset blev fel genom en felskrivning. Anbudet fick alltså ett annat innehåll än Kerstin avsåg (32 § första stycket AvtL).",
+          "Ett misstag räcker inte. Mottagaren måste också ha insett eller bort inse det (32 § AvtL). Ravi hade hört priset samma dag och förstod att något var fel.",
+          "Det avgörande är vad Ravi insåg eller borde ha insett när han fick del av anbudet (39 § AvtL). Han förstod felet redan när han läste, alltså innan han svarade.",
+          "Jämför med en köpare som inte hade hört något annat pris och inte borde ha reagerat. Då hade huvudregeln gällt och Kerstin hade varit bunden."
+        ],
+        "slutsats": "Nej. Kerstins anbud innehöll en felskrivning som Ravi insåg, och därför är hon inte bunden av priset 1 850 kr enligt 32 § AvtL. Paragrafen säger däremot inte att Ravi måste köpa bordet för 18 500 kr. Den frågan får prövas för sig."
       }
     }
   ],

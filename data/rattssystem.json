@@ -48,7 +48,7 @@
           "id": "forvaltningsratt",
           "namn": "Förvaltningsrätt",
           "beskrivning": "Myndigheternas ärendehandläggning och den enskildes möjligheter att överklaga beslut.",
-          "nar": "En myndighet har fattat ett beslut som berör en enskild. Inga lagrum ur appens register. Kartan pekar bara ut området.",
+          "nar": "En myndighet handlägger ett ärende eller har fattat ett beslut som berör en enskild.",
           "grenar": [
             {
               "id": "allman_forvaltningsratt",
@@ -58,10 +58,8 @@
               "lagar": [
                 {
                   "forkortning": "FL",
-                  "namn": "Förvaltningslagen",
-                  "sfs": "2017:900",
                   "beskrivning": "Grundläggande krav på myndigheters ärendehandläggning: partsinsyn, kommunikation, motivering, rättelse och överklagande.",
-                  "referens": true
+                  "nar": "Frågan gäller hur en myndighet har handlagt ett ärende, eller om och hur ett beslut får överklagas."
                 },
                 {
                   "forkortning": "FPL",

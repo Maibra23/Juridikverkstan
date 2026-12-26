@@ -30,7 +30,7 @@ from utils.lagrum import (
     lagen_nu_url,
     validera_lagrum,
 )
-from utils.lagtext import hamta_paragraftext
+from utils.lagtext import hamta_paragraftext, hamta_tidigare_lydelse
 from utils.navigation import rubrikkedja
 from utils.obsidian import registrera_case_analys
 from utils.prompts import MAX_TECKEN_PER_FALT, build_case_prompt, build_quiz_prompt
@@ -46,6 +46,7 @@ from utils.scenarier import (
     Flervalsfraga,
     Lagrumsjakt,
     Modulscenarier,
+    granskningstext,
     ladda_modul,
 )
 from utils.svarighetsgrad import STANDARDNIVA, SVARIGHETSNIVAER, etikett_for
@@ -354,7 +355,7 @@ def _uppslagna_paragrafer(norm_text: str) -> None:
     """Lagtexten för de verifierade lagrum studenten har skrivit i Normfältet."""
     paragrafer = verifierade_paragrafer(norm_text)
     for ra, text in paragrafer[:MAX_PARAGRAFER]:
-        st.html(render_paragraf(ra, text))
+        st.html(render_paragraf(ra, text, hamta_tidigare_lydelse(ra)))
     if len(paragrafer) > MAX_PARAGRAFER:
         st.caption(
             f"Lagtexten visas för de {MAX_PARAGRAFER} första av dina "
@@ -496,6 +497,7 @@ def _rendera_facit(case: Case) -> None:
         st.markdown(f"- {punkt}")
 
     st.markdown(f"**Slutsats.** {case.facit.slutsats}")
+    st.caption(granskningstext(case))
 
 
 # --- Flik 2: Quiz -----------------------------------------------------------
@@ -640,6 +642,7 @@ def _rendera_jaktfraga(modul: str, nr: int, jakt: Lagrumsjakt) -> None:
         "Ditt lagrum",
         key=svarsnyckel,
         placeholder="T.ex. 4 § AvtL, 4 paragrafen avtalslagen eller 2 kap. 1 § SkL",
+        max_chars=MAX_TECKEN_PER_FALT,
     )
     rattad_nyckel = _jakt_ratta_nyckel(modul, jakt.id)
     if st.button("Rätta", key=f"jakt_ratta_{modul}_{jakt.id}"):

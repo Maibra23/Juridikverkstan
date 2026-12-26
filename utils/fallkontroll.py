@@ -48,7 +48,7 @@ KONSERVATIV ÅT ANDRA HÅLLET ÄN utils.granskning
 utils.granskning släpper igenom vid tvekan: ett stoppat tutorsvar kostar
 undervisning. Här gäller motsatsen. Ett underkänt fall kostar ingenting alls,
 eftersom generatorn gör om försöket och i sista hand visar ett kuraterat fall
-som redan är granskat av en människa. Vid tvekan underkänner vi därför.
+ur data/scenarier i stället. Vid tvekan underkänner vi därför.
 
 Ren modul: inga LLM-anrop, ingen Streamlit, allt testbart.
 """
@@ -229,8 +229,7 @@ def _stodkarta(ra: object) -> dict[str, str]:
 
 def _kanonisk(ref: Lagrumsref) -> str:
     """Jämförbar nyckel oavsett hur referensen skrevs."""
-    kapitel = f"{ref.kapitel}:" if ref.kapitel else ""
-    return f"{ref.forkortning.lower()}|{kapitel}{ref.paragraf}"
+    return f"{ref.forkortning.lower()}|{ref.nyckel}"
 
 
 def _nyckel(ref: str) -> str | None:

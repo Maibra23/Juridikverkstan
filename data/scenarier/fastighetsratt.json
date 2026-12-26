@@ -6,25 +6,28 @@
   "case": [
     {
       "id": "fas-case-1",
-      "rubrik": "Diskmaskinen, dieseltanken och det muntliga löftet",
+      "rubrik": "Diskmaskinen, växthuset och det muntliga löftet",
       "svarighetsgrad": "medel",
       "uppskattad_tid_min": 15,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Ingrid säljer sin villa till Hassan. Under visningen kommer de muntligen överens om att den inbyggda diskmaskinen och den fastmonterade braskaminen ska följa med, men att Ingrids fristående växthus i trädgården och hennes verktygsskåp i garaget ska hon ta med sig. Köpekontraktet skrivs under av båda parter och innehåller uppgift om fastigheten, priset och en överlåtelseförklaring. Diskmaskinen och kaminen nämns inte i kontraktet. När Hassan flyttar in har Ingrid tagit med sig både växthuset, verktygsskåpet, diskmaskinen och braskaminen. Hassan blir upprörd och menar att åtminstone diskmaskinen och kaminen skulle ha följt med.",
       "facit": {
         "rattsfraga": "Vilka av föremålen utgör tillbehör till fastigheten och skulle därmed ha följt med i köpet, och har det muntliga löftet någon betydelse?",
         "lagrum": [
           "2 kap. 1 § JB",
           "2 kap. 2 § JB",
-          "4 kap. 1 § JB"
+          "4 kap. 1 § JB",
+          "4 kap. 3 § JB"
         ],
         "tillampningspunkter": [
-          "Frågan avgörs av tillbehörsreglerna, inte av vad parterna sagt muntligt. Utgångspunkten är vad som hör till fastigheten enligt 2 kap. 1 § JB: byggnader, ledningar, stängsel och andra anläggningar som anbragts för stadigvarande bruk.",
-          "Den fastmonterade braskaminen och den inbyggda diskmaskinen är fast inredning avsedd för stadigvarande bruk i byggnaden och utgör därmed byggnadstillbehör enligt 2 kap. 2 § JB. De ingår i köpet.",
+          "Utgångspunkten är tillbehörsreglerna. Till fastigheten hör enligt 2 kap. 1 § JB byggnader, ledningar, stängsel och andra anläggningar som har anbragts för stadigvarande bruk.",
+          "En kamin nämns uttryckligen som fast inredning i 2 kap. 2 § JB. En diskmaskin nämns inte, men uppräkningen ger bara exempel. En inbyggd diskmaskin är ägnad till stadigvarande bruk för bostaden och är därför byggnadstillbehör på samma sätt. Båda ingår i köpet.",
           "Det fristående växthuset kräver en bedömning enligt 2 kap. 1 § JB av om det anbragts för stadigvarande bruk. Ett verktygsskåp som bara står i garaget är däremot lös egendom och följer inte med.",
-          "Det muntliga löftet om att diskmaskinen och kaminen skulle följa med saknar självständig betydelse, eftersom de ändå ingår som tillbehör.",
-          "Det muntliga undantaget för växthuset är mer problematiskt. Köp av fast egendom är ett formalavtal: skriftlig handling med köpeskilling, överlåtelseförklaring och båda parters underskrifter enligt 4 kap. 1 § JB. Villkor som inte tagits in i köpehandlingen kan därför inte utan vidare åberopas."
+          "Det muntliga löftet om diskmaskinen och kaminen ändrar inget för Hassan, eftersom föremålen ändå ingår som tillbehör.",
+          "Överenskommelsen är inte ogiltig bara för att den är muntlig. 4 kap. 1 § JB kräver en köpehandling som båda har skrivit under, med köpeskilling och överlåtelseförklaring, men inte att varje villkor står där. Vilka villkor som blir ogiltiga när de saknas i köpehandlingen anges i 4 kap. 3 § JB: villkor som gör köpets fullbordan eller bestånd beroende av något, som fritar säljaren från visst ansvar eller som inskränker köparens rätt att överlåta, inteckna eller upplåta rättighet i fastigheten.",
+          "En överenskommelse om vilka föremål som följer med eller undantas finns inte i den uppräkningen. Det muntliga undantaget för växthuset är alltså inte ogiltigt enligt 4 kap. 3 § JB. Det blir i stället en fråga om vad parterna kom överens om och vad som kan bevisas."
         ],
-        "slutsats": "Braskaminen och den inbyggda diskmaskinen är byggnadstillbehör enligt 2 kap. 2 § JB och skulle ha följt med fastigheten. Ingrid har därmed fört bort egendom som tillhörde Hassan. Verktygsskåpet är lös egendom och fick hon ta med sig. Växthuset avgörs av om det anbragts för stadigvarande bruk enligt 2 kap. 1 § JB. Den muntliga överenskommelsen kan Hassan inte grunda någon rätt på, eftersom formkravet i 4 kap. 1 § JB innebär att villkor om köpet ska framgå av köpehandlingen."
+        "slutsats": "Braskaminen och den inbyggda diskmaskinen är byggnadstillbehör enligt 2 kap. 2 § JB och skulle ha följt med fastigheten. Ingrid har därmed fört bort egendom som tillhörde Hassan. Verktygsskåpet är lös egendom och fick hon ta med sig. Växthuset följer med om det har anbragts för stadigvarande bruk enligt 2 kap. 1 § JB, om det inte har undantagits. Undantaget är inte ogiltigt bara för att det är muntligt, eftersom ett sådant villkor inte räknas upp i 4 kap. 3 § JB, men det måste kunna bevisas."
       }
     },
     {
@@ -32,6 +35,7 @@
       "rubrik": "Fuktskadan bakom panelen",
       "svarighetsgrad": "medel",
       "uppskattad_tid_min": 15,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Familjen Ek köper ett hus byggt 1974. Vid visningen noterar de en svag lukt i källaren och en missfärgning på en vägg. Mäklaren säger att det nog bara är gammal fukt i betongen. Familjen anlitar ingen besiktningsman och ställer inga följdfrågor. Ett halvår efter tillträdet river de panelen i källaren och finner omfattande fuktskador med mögelpåväxt bakom. Åtgärden kostar 400 000 kr. Säljaren, som ägt huset i tolv år, säger sig inte ha känt till skadan. Familjen Ek vill ha prisavdrag och menar att felet var dolt.",
       "facit": {
         "rattsfraga": "Utgör fuktskadan ett fel som köparna kan åberopa mot säljaren, eller omfattas den av köparnas undersökningsplikt?",
@@ -47,6 +51,34 @@
           "Att säljaren inte kände till skadan saknar betydelse för felansvaret. Ansvaret för dolda fel är strikt, men förutsätter just att felet var dolt, alltså inte upptäckbart vid en påkallad undersökning."
         ],
         "slutsats": "Familjen Ek kan sannolikt inte åberopa fuktskadan som fel. Lukten och missfärgningen utgjorde symtom som utvidgade undersökningsplikten enligt 4 kap. 19 § JB, och genom att varken anlita besiktningsman eller undersöka bakom panelen har de brustit i den. Utgången hade blivit en annan om inga symtom funnits, eller om säljaren lämnat en uttrycklig utfästelse om att källaren var torr, eftersom en utfästelse begränsar undersökningsplikten."
+      }
+    },
+    {
+      "id": "fas-case-3",
+      "rubrik": "Villkoret som inte följde med",
+      "svarighetsgrad": "avancerad",
+      "uppskattad_tid_min": 20,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Ida köper en villa av Lars. Det skriftliga köpekontraktet är daterat den 2 mars 2026 och uppfyller lagens formkrav. Där står att köpet går åter om Ida inte får banklån senast den 1 juni. En vecka senare lovar Lars muntligen att köpet också ska gå åter om Ida inte får sin lägenhet såld. Den 4 maj skriver båda under ett köpebrev, som även det uppfyller formkraven. Det nämner inga villkor. Den 20 maj säger banken nej till lånet, och lägenheten är fortfarande osåld. Ida vill att köpet går åter.",
+      "facit": {
+        "rattsfraga": "Kan Ida åberopa villkoret om banklån eller det muntliga villkoret om lägenheten?",
+        "lagrum": [
+          "4 kap. 6 § JB",
+          "4 kap. 3 § JB",
+          "4 kap. 4 § JB"
+        ],
+        "tillampningspunkter": [
+          "Dela upp frågan, eftersom de två villkoren har kommit till på olika sätt. Båda gör köpets bestånd beroende av något som ska hända senare.",
+          "Villkoret om banklån stod i köpekontraktet och gällde i tre månader. Det är kortare än gränsen på två år, så villkoret var giltigt från början (4 kap. 4 § JB).",
+          "Därefter upprättades ett köpebrev. Då är köpet inte längre beroende av ett villkor i den tidigare handlingen, om villkoret inte också tas in i den senare (4 kap. 6 § JB). Köpebrevet nämner inte lånet, så villkoret har fallit bort.",
+          "Villkoret om lägenheten var bara muntligt. Ett villkor som gör köpets bestånd beroende av något är ogiltigt om det inte har tagits in i köpehandlingen (4 kap. 3 § JB). Det har alltså aldrig gällt.",
+          "Bankens nej kom före den 1 juni. Hade villkoret funnits med i köpebrevet hade Ida kunnat åberopa det."
+        ],
+        "slutsats": "Nej. Villkoret om banklån föll bort enligt 4 kap. 6 § JB när köpebrevet upprättades utan det. Det muntliga villkoret om lägenheten är ogiltigt enligt 4 kap. 3 § JB. Köpet går därför inte åter på någon av de grunderna. Vad som händer om Ida inte kan betala är en annan fråga, som reglerna om villkor inte svarar på."
       }
     }
   ],

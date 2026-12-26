@@ -45,7 +45,7 @@ _DISCLAIMER = (
 class LagPost:
     """En lag i kartan: appens förkortning plus kartans pedagogiska texter.
 
-    ``ar_referens`` skiljer registerlagar (de 21 i lagrumsregistret, som rättningen
+    ``ar_referens`` skiljer registerlagar (de 22 i lagrumsregistret, som rättningen
     graderar) från referenslagar: kartnoder som ger överblick över svensk rätt
     men står utanför appens urval. En referenslag bär sitt ``namn`` och ``sfs`` inline
     (den finns inte i registret att hämta dem ur) och rättningen ser den aldrig.
@@ -422,6 +422,7 @@ _FALLTYPSGUIDE: tuple[tuple[str, str], ...] = (
     ("Vilseledande reklam eller aggressiva säljmetoder", "[[MFL]]"),
     ("En omyndig har ingått ett avtal", "[[FB]]"),
     ("Hur och var prövas tvisten?", "[[RB]]"),
+    ("En myndighet har fattat ett beslut som går dig emot", "[[FL]]"),
 )
 
 
@@ -474,6 +475,9 @@ _SOKORD: dict[str, str] = {
     "Hur och var prövas tvisten?":
         "domstol tingsrätt process rättegång tvistemål brottmål forum "
         "bevisning rättegångskostnad stämning",
+    "En myndighet har fattat ett beslut som går dig emot":
+        "förvaltning överklaga avslag tillstånd kommun handläggare motivering "
+        "jäv överklagandetid",
 }
 
 

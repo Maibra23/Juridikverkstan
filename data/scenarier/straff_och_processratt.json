@@ -9,6 +9,7 @@
       "rubrik": "Cykeln utanför biblioteket",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Sara ställer sin olåsta cykel utanför biblioteket. När hon kommer ut ser hon hur Viktor leder iväg cykeln mot busshållplatsen. Sara springer efter, tar tag i pakethållaren och rycker tillbaka cykeln, varvid Viktor tappar balansen och skrapar upp handflatorna. Viktor hävdar senare att han bara skulle 'låna' cykeln för att hinna till bussen och att han tänkte ställa tillbaka den på kvällen, och att Sara dessutom gjorde sig skyldig till misshandel när hon ryckte omkull honom. Åklagaren funderar på åtal.",
       "facit": {
         "rattsfraga": "Har Viktor gjort sig skyldig till stöld trots påståendet om lån, och kan Sara gå fri från ansvar för att hon brukade våld när hon tog tillbaka cykeln?",
@@ -25,6 +26,65 @@
           "Nödvärnsvåldet får inte vara uppenbart oförsvarligt; att rycka tillbaka cykeln med lindriga skrapsår som följd ligger klart inom det försvarliga."
         ],
         "slutsats": "Om tillägnelseuppsåt kan styrkas har Viktor begått stöld; annars ligger egenmäktigt förfarande närmast till hands. Sara handlade i nödvärn och hennes våld var inte uppenbart oförsvarligt, så hon går fri från ansvar. Alternativt: hade Sara fortsatt bruka våld efter att angreppet upphört hade nödvärnsrätten inte längre gällt."
+      }
+    },
+    {
+      "id": "str-case-2",
+      "rubrik": "Slaget utanför butiken",
+      "svarighetsgrad": "avancerad",
+      "uppskattad_tid_min": 20,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Adam stoppar ett par hörlurar för 4 000 kr i sin väska och går ut ur butiken utan att betala. Han tänker behålla dem. Väktaren Mira har sett allt och hinner ikapp honom direkt utanför dörren. Hon tar tag i väskan för att få tillbaka hörlurarna. Adam slår henne hårt i ansiktet två gånger så att hon faller, och springer iväg med väskan. Polisen griper honom tio minuter senare. Adam erkänner stöld men säger att det inte kan vara rån, eftersom han inte använde våld när han tog hörlurarna.",
+      "facit": {
+        "rattsfraga": "Kan Adam dömas för rån trots att våldet kom först efter tillgreppet?",
+        "lagrum": [
+          "8 kap. 5 § BrB",
+          "8 kap. 1 § BrB",
+          "1 kap. 2 § BrB",
+          "3 kap. 5 § BrB"
+        ],
+        "tillampningspunkter": [
+          "Börja med tillgreppet. Adam tog olovligen något som tillhörde butiken, han ville behålla det och butiken led skada. Det är stöld (8 kap. 1 § BrB). Han handlade med flit, så kravet på uppsåt är uppfyllt (1 kap. 2 § BrB).",
+          "Den vanliga formen av rån är stöld med våld eller med hot som framstår som trängande fara (8 kap. 5 § första stycket BrB). Den passar inte, eftersom Adam inte använde våld när han tog hörlurarna.",
+          "Rån omfattar också den som efter stölden anträffas på bar gärning och sätter sig till motvärn med våld mot den som vill återta det tillgripna (8 kap. 5 § andra stycket BrB).",
+          "Pröva kraven ett i taget. Stölden var begången, Mira kom ikapp honom direkt utanför dörren, hon försökte ta tillbaka hörlurarna och Adam slog henne. Alla krav är uppfyllda.",
+          "Är gärningen av mindre allvarlig art döms inte för rån utan för de andra brott som den innefattar (8 kap. 5 § sista stycket BrB). Det skulle här vara stöld och misshandel (3 kap. 5 § BrB). Två hårda slag i ansiktet talar emot att gärningen är mindre allvarlig."
+        ],
+        "slutsats": "Ja. Adam satte sig till motvärn med våld mot den som ville ta tillbaka det stulna, och han hade anträffats på bar gärning. Det räknas som rån enligt 8 kap. 5 § andra stycket BrB. Hans invändning gäller bara den vanliga formen av rån. Om domstolen skulle se gärningen som mindre allvarlig döms han i stället för stöld och misshandel, men våldet talar emot det."
+      }
+    },
+    {
+      "id": "str-case-3",
+      "rubrik": "När åklagaren säger nej",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Petra gör en polisanmälan om att grannen Göran har slagit henne i trapphuset. Göran nekar. Det finns inga vittnen, och ingen skada har dokumenterats. Åklagaren beslutar att inte väcka åtal, eftersom bevisningen inte räcker. Petra är säker på vad som hände och vill själv ta saken till domstol. Göran säger att bara en åklagare får åtala någon. Petra svarar att hon får det, och att domstolen dessutom måste tro på henne eftersom det är hon som har blivit utsatt.",
+      "facit": {
+        "rattsfraga": "Får Petra själv väcka åtal, och måste domstolen godta hennes uppgifter?",
+        "lagrum": [
+          "20 kap. 8 § RB",
+          "20 kap. 2 § RB",
+          "20 kap. 3 § RB",
+          "35 kap. 1 § RB",
+          "3 kap. 5 § BrB"
+        ],
+        "tillampningspunkter": [
+          "Bestäm vad saken gäller. Den som tillfogar någon smärta eller kroppsskada kan dömas för misshandel (3 kap. 5 § BrB).",
+          "Alla brott hör under allmänt åtal om de inte uttryckligen är undantagna (20 kap. 3 § RB). Inget i fallet pekar på ett undantag för misshandel. Det är då som huvudregel åklagaren som för talan (20 kap. 2 § RB).",
+          "Göran har ändå inte helt rätt. En målsägande får väcka åtal om hon har angett brottet och åklagaren har beslutat att inte åtala (20 kap. 8 § RB). Målsägande är den som brottet riktades mot. Petra har anmält, och åklagaren har sagt nej.",
+          "Domstolen är inte bunden av åklagarens bedömning, men den är inte heller skyldig att tro på Petra. Rätten avgör vad som är bevisat efter en samvetsgrann prövning av allt som har kommit fram (35 kap. 1 § RB).",
+          "Det finns ingen regel om att en viss persons ord alltid väger tyngst. Med ord mot ord och utan annan bevisning är risken stor att Göran frias."
+        ],
+        "slutsats": "Ja, Petra får själv väcka åtal enligt 20 kap. 8 § RB, eftersom hon har angett brottet och åklagaren har beslutat att inte åtala. Domstolen måste däremot inte godta hennes uppgifter. Den prövar bevisningen fritt enligt 35 kap. 1 § RB. Att hon får väcka åtal säger alltså inget om hur målet slutar. Innan hon gör det bör hon ta reda på vilka kostnader som kan uppstå, och de reglerna ingår inte i det här fallet."
       }
     }
   ],

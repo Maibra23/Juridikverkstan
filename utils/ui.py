@@ -25,6 +25,7 @@ import re
 import streamlit as st
 
 from utils.css import CSS_MALL
+from utils.lagtext import TidigareLydelse
 from utils.navigation import NAV_TRAD, Modul, Nod
 from utils.rnts import RNTS_STEG
 
@@ -108,7 +109,23 @@ def render_case(rubrik: str, metadata: str, scenariotext: str, kalla: str = "") 
 PARAGRAF_HEL = 600
 
 
-def render_paragraf(ref: str, text: str) -> str:
+def _tidigare_lydelse(tidigare: TidigareLydelse) -> str:
+    """Den ersatta lydelsen, hopfälld så att den inte tas för gällande rätt."""
+    andring = f"Ändrad genom SFS {html.escape(tidigare.andrad_genom)}"
+    if tidigare.gallde_fore:
+        andring += f", som trädde i kraft {html.escape(tidigare.gallde_fore)}"
+    return (
+        '<details class="tidigare"><summary>Visa tidigare lydelse</summary>'
+        f'<div class="not">Gäller inte längre. {andring}. '
+        f'<a href="{html.escape(tidigare.kalla)}" target="_blank"{_EXTERN_REL}>'
+        f"Läs den äldre versionen{_NY_FLIK}</a></div>"
+        f"<p>{html.escape(tidigare.text)}</p></details>"
+    )
+
+
+def render_paragraf(
+    ref: str, text: str, tidigare: TidigareLydelse | None = None
+) -> str:
     """Uppslagen lagtext på bokens vänstersida, för ett verifierat lagrum."""
     if len(text) <= PARAGRAF_HEL:
         kropp = f"<p>{html.escape(text)}</p>"
@@ -118,12 +135,13 @@ def render_paragraf(ref: str, text: str) -> str:
         brytpunkt = brytpunkt if brytpunkt > 0 else PARAGRAF_HEL // 2
         kropp = (
             f"<p>{html.escape(text[:brytpunkt])} …</p>"
-            "<details><summary>Visa hela paragrafen</summary>"
+            '<details class="hela"><summary>Visa hela paragrafen</summary>'
             f"<p>{html.escape(text)}</p></details>"
         )
     return (
         '<div class="bok-paragraf">'
-        f'<div class="ref">{html.escape(ref)}</div>{kropp}</div>'
+        f'<div class="ref">{html.escape(ref)}</div>{kropp}'
+        f"{_tidigare_lydelse(tidigare) if tidigare else ''}</div>"
     )
 
 
@@ -603,7 +621,7 @@ def _planerad_text(moduler: tuple["Modul", ...]) -> str:
 
     Rättsområdenas namn är vanliga substantiv på svenska, så alla utom det
     första skrivs med liten begynnelsebokstav: "Statsrätt och
-    förvaltningsrätt". Ett namn som inleds med två versaler (EU-rätt) lämnas
+    skatterätt". Ett namn som inleds med två versaler (EU-rätt) lämnas
     orört, eftersom det är en förkortning och inte ett substantiv.
     """
     namn: list[str] = []

@@ -49,9 +49,8 @@ Trädet speglar rättssystemets systematik, inte filordningen: Avtalsrätt
 ligger under Civilrätt → Förmögenhetsrätt → Kontraktsrätt. Att navigera i
 appen är därför i sig en repetition av hur svensk rätt är indelad.
 
-Två poster, Statsrätt och Förvaltningsrätt, visas som
-**planerade men obyggda**. De är medvetet kvar: kartan ska visa hela
-rättssystemet, även de delar appen inte täcker.
+En post, Statsrätt, visas som **planerad men obyggd**. Den är medvetet
+kvar: kartan ska visa hela rättssystemet, även de delar appen inte täcker.
 
 Längst ned i panelen ligger en statuspanel: en rad, som i normalläget bara
 säger att tutorn är tillgänglig och utökas med modellnamn och kvarvarande
@@ -59,7 +58,7 @@ anrop först när något faktiskt är begränsat.
 
 ### Registret i sidans kant
 
-Huvudytan är en boksida, och i dess högerkant sitter tolv färgade flikar, en
+Huvudytan är en boksida, och i dess högerkant sitter tretton färgade flikar, en
 per övningsmodul, som tumregistret i en lagbok. De är genvägar mellan
 modulerna; trädet i sidopanelen är fortfarande hela navigeringen. I fönster
 som är 1000 px eller smalare visas inget register. Det du har skrivit ligger
@@ -120,56 +119,55 @@ tillämpas i olika situationer.
 
 ### 6. Innan du stänger fliken
 
-**Ladda ner något.** Allt framsteg lever i webbläsarsessionen och försvinner
-vid omladdning (avsnitt 11). Hem erbjuder tre nedladdningar: studierapport i
-Markdown, samma som Excel, och ett Obsidianvalv som zip.
-
-Detta är appens allvarligaste svaghet, och inget i gränssnittet påminner dig
-om det.
+**Spara dina framsteg.** Allt lever i webbläsarsessionen och försvinner vid
+omladdning (avsnitt 11). *Spara mina framsteg* på Hem ger en fil som du öppnar
+på samma sida nästa gång. Hem erbjuder också tre nedladdningar att läsa i:
+studierapport i Markdown, samma som Excel, och ett Obsidianvalv som zip.
 
 ---
 
 ## 3. Arkitektur i korthet
 
-`streamlit_app.py` registrerar 17 sidor via `st.navigation`. Sidopanelens
+`streamlit_app.py` registrerar 18 sidor via `st.navigation`. Sidopanelens
 hierarki byggs separat i `utils/navigation.py`, som också känner till
-planerade men obyggda moduler (Statsrätt, Förvaltningsrätt).
+planerade men obyggda moduler (Statsrätt).
 
-Elva av de sjutton sidorna är skal på 15 till 22 rader som bara anropar
+Tretton av de arton sidorna är skal på 15 till 22 rader som bara anropar
 `rendera_modulsida(...)`. Motorn ligger i `utils/modulvy.py`.
 
 | Sida | Motor | Datakälla |
 |---|---|---|
 | `0_Hem` | egen | `session_state` + `utils/export`, `utils/obsidian` |
-| 11 modulsidor | `utils/modulvy.py` | `data/scenarier/*.json` |
+| 13 modulsidor | `utils/modulvy.py` | `data/scenarier/*.json` |
 | `9_Kunskapstest` | egen | `utils/quiz` (`session_state`) |
 | `10_Kunskapskarta` | `utils/graf`, `utils/graf_ui` | `session_state` |
 | `11_Kunskapsutmaning` | `utils/generator` + `modulvy.rendera_case_ovning` | LLM + `data/scenarier` |
 | `16_Rattskartan` | `utils/rattssystem_graf`, `utils/taxonomi_ui` | `data/rattssystem.json`, `data/nyckelbegrepp.json` |
 
-**Innehållsvolym:** 12 scenariofiler, 19 rättsfall, 86 quizfrågor,
-43 lagrumsjakter, 58 nyckelbegrepp, 21 lagar i registret.
+**Innehållsvolym:** 13 scenariofiler, 41 rättsfall, 94 quizfrågor,
+47 lagrumsjakter, 63 nyckelbegrepp, 22 lagar i registret.
 
 ---
 
-## 4. Modulsidorna (11 av 17)
+## 4. Modulsidorna (13 av 18)
 
-Alla elva ser likadana ut och beter sig likadant. Bara innehållet skiljer.
+Alla tretton ser likadana ut och beter sig likadant. Bara innehållet skiljer.
 
 | Sida | Modul | Rättsfall | Quiz | Lagrumsjakt |
 |---|---|---|---|---|
-| `1_Juridisk_metod` | Kap. 1: Juridisk metod | 1 | 6 | 3 |
-| `12_Personratt` | Kap. 5: Personrätt | 2 | 8 | 4 |
-| `13_Allman_formogenhetsratt` | Kap. 6: Allmän förmögenhetsrätt | 2 | 8 | 4 |
-| `2_Avtalsratt` | Kap. 7: Avtalsrätt | 2 | 8 | 4 |
-| `3_Kop_och_konsumentratt` | Kap. 8: Köprätt | 1 | 6 | 3 |
-| `14_Fastighetsratt` | Kap. 9: Fastighetsrätt | 2 | 8 | 4 |
-| `4_Skadestandsratt` | Kap. 10: Skadeståndsrätt | 2 | 8 | 4 |
-| `5_Arbetsratt` | Kap. 11: Arbetsrätt | 1 | 6 | 3 |
-| `6_Associationsratt` | Kap. 12: Associationsrätt | 1 | 6 | 3 |
-| `15_Fordringsratt` | Kap. 15 till 17: Fordringsrätt | 2 | 8 | 4 |
-| `7_Familje_och_arvsratt` | Kap. 18 till 21: Familj och arv | 2 | 8 | 4 |
-| `8_Straff_och_processratt` | Kap. 22: Straffrätt | 1 | 6 | 3 |
+| `1_Juridisk_metod` | Kap. 1: Juridisk metod | 3 | 6 | 3 |
+| `17_Forvaltningsratt` | Kap. 4: Förvaltningsrätt | 4 | 8 | 4 |
+| `12_Personratt` | Kap. 5: Personrätt | 3 | 8 | 4 |
+| `13_Allman_formogenhetsratt` | Kap. 6: Allmän förmögenhetsrätt | 3 | 8 | 4 |
+| `2_Avtalsratt` | Kap. 7: Avtalsrätt | 3 | 8 | 4 |
+| `3_Kop_och_konsumentratt` | Kap. 8: Köprätt | 3 | 6 | 3 |
+| `14_Fastighetsratt` | Kap. 9: Fastighetsrätt | 3 | 8 | 4 |
+| `4_Skadestandsratt` | Kap. 10: Skadeståndsrätt | 3 | 8 | 4 |
+| `5_Arbetsratt` | Kap. 11: Arbetsrätt | 3 | 6 | 3 |
+| `6_Associationsratt` | Kap. 12: Associationsrätt | 3 | 6 | 3 |
+| `15_Fordringsratt` | Kap. 15 till 17: Fordringsrätt | 4 | 8 | 4 |
+| `7_Familje_och_arvsratt` | Kap. 18 till 21: Familj och arv | 3 | 8 | 4 |
+| `8_Straff_och_processratt` | Kap. 22: Straffrätt | 3 | 6 | 3 |
 
 ### Vad du ser
 
@@ -266,19 +264,23 @@ call-to-action-knappen, se avsnitt 2), och sist **Framsteg**.
 
 Osynlig tills något finns att visa. Sedan: tre tal med etikett (påbörjade
 moduler, genomförda rättsfall, ev. "5 av 7" rätt på quiz), en rad om att framstegen
-är sessionsbundna, och **tre nedladdningar**, Obsidianvalv som zip
-(primär), rapport i Markdown, rapport i Excel.
+är sessionsbundna, knappen **Spara mina framsteg**, och **tre nedladdningar**,
+Obsidianvalv som zip (primär), rapport i Markdown, rapport i Excel.
+
+**Öppna sparade framsteg** syns alltid, även när sessionen är tom. Appen visar
+vad filen innehåller och varnar om något skulle ersättas innan du bekräftar.
 
 Obsidianvalvet är värt att ladda ner **även med noll genomförda fall**, för
-Rättskartan följer alltid med. Grundvalvet är **26 filer, cirka 72 kB**:
+Rättskartan följer alltid med. Grundvalvet är **27 filer, cirka 72 kB**:
 `Start.md`, `Rättskartan.md`, en not per toppgren under `Rättssystemet/`
 (offentlig rätt, civilrätt, internationell rätt & EU-rätt) och en not per lag i
-registret under `Lagar/` (21 st). Modulnoter och rättsfallsnoter tillkommer först
+registret under `Lagar/` (22 st). Modulnoter och rättsfallsnoter tillkommer först
 när RNTS-analyser är genomförda, så valvet växer med studentens arbete.
 
 ### Begränsningar
 
-- Framstegen försvinner vid omladdning av webbläsaren (avsnitt 11).
+- Framstegen försvinner vid omladdning av webbläsaren om du inte har sparat dem
+  som en fil (avsnitt 11).
 
 ---
 
@@ -374,8 +376,8 @@ fast egendom, leasing, licensavtal) och **Prestation och tjänst**
 pekar bara ut området; transport-, licensnoderna och försäkringsnoderna bärs av
 referenslagar utanför appens urvals graderade register.
 
-Kartan har två lager. Utan referenslagar visas **51 noder och 50 kanter**, ren
-kurskarta med bara de 21 lagar appen rättar mot, och grenar vars underträd
+Kartan har två lager. Utan referenslagar visas **54 noder och 53 kanter**, ren
+kurskarta med bara de 22 lagar appen rättar mot, och grenar vars underträd
 saknar registerlag städas bort så inga tomma översiktsboxar blir kvar. Med
 kryssrutan **Visa även referenslagar** ikryssad växer trädet till **95 noder och
 94 kanter** och ger hela svensk rätt i överblick. Båda lägena är strikta träd.
@@ -499,7 +501,7 @@ innehåll fungerar ändå.
 
 | Graf | Sida | Innehåll | Interaktion |
 |---|---|---|---|
-| **Rättssystemets taxonomi** | `16_Rattskartan` | 51 noder, 50 kanter som kurskarta; 95 noder, 94 kanter med referenslagren påslagna. Strikt träd med ojämnt djup: rot → offentlig rätt / civilrätt → … → lag | Zooma, dra, klicka. **Guldfärgade lagnoder öppnar lagen.nu i ny flik.** **Strukturnoder fokuserar sin gren** och markerar kedjan upp till roten; rotnoden återställer vyn |
+| **Rättssystemets taxonomi** | `16_Rattskartan` | 54 noder, 53 kanter som kurskarta; 95 noder, 94 kanter med referenslagren påslagna. Strikt träd med ojämnt djup: rot → offentlig rätt / civilrätt → … → lag | Zooma, dra, klicka. **Guldfärgade lagnoder öppnar lagen.nu i ny flik.** **Strukturnoder fokuserar sin gren** och markerar kedjan upp till roten; rotnoden återställer vyn |
 | **Din kunskapskarta** | `10_Kunskapskarta` | Dina genomförda fall och deras lagrum | Zooma, dra. Lagrum som återkommer i flera fall blir gemensamma noder |
 
 Nodstorleken i taxonomigrafen följer djupet (26 px i roten ned till 13 px för
@@ -563,15 +565,28 @@ påhittat kapitel gick alltså rakt igenom garden.
 
 ### Lagtextkorpusen, vad modellen läser i stället för att minnas
 
-`data/lagtext/` innehåller **1 008 paragrafer ur 21 lagar**, hämtade med
+`data/lagtext/` innehåller **1 186 paragrafer ur 22 lagar**, hämtade med
 `scripts/hamta_lagtext.py`. Endast författningstext, som är undantagen
 upphovsrätt enligt 9 § upphovsrättslagen. lagen.nu:s egna kommentarer hämtas
 aldrig, de är författade verk, och appen ska lära studenten läsa lagtext.
 
 Korpusen ligger i git, så appen fungerar offline och belastar inte lagen.nu
-vid varje tutorsvar. Tjugo lagar kom från lagen.nu; UB (1981:774) hämtades
-från Riksdagens öppna data eftersom lagen.nu:s sida bara renderade
-kapitelrubriker och gav 2 av 39 paragrafer.
+vid varje tutorsvar. Alla lagar är hämtade från lagen.nu, som är huvudkälla.
+Riksdagens öppna data är reservkälla: skriptet byter dit av sig självt när
+lagen.nu inte svarar, och `--kalla riksdagen` väljer den direkt. Tappar en
+hämtning mer än en tiondel av de lagrade paragraferna skrivs filen inte över.
+
+**Aktualitet.** `scripts/kontrollera_lagtext.py` jämför den lagrade texten med
+källan och listar ny lydelse, försvunna paragrafer, beslutade ändringar som inte
+har trätt i kraft och vilka moduler som berörs. Skriptet skriver aldrig till
+filerna. Det körs för hand, så en ändring syns först när någon kör det.
+
+**Tidigare lydelse.** När en paragraf har ändrats sparas även lydelsen före den
+senaste ändringen, i fältet `tidigare`, med ändringslagens nummer, datum och
+länk till den äldre versionen. Den visas hopfälld under den uppslagna
+paragrafen, märkt "Gäller inte längre". Lydelsen sparas bara när lagen.nu:s
+ändringsregister inte visar någon annan ändring emellan. Övergångsbestämmelser
+kontrolleras inte. Tutorn och fallkontrollen får bara gällande text.
 
 **Ordagrann lagtext injiceras nu i samtliga fyra promptbyggare**, rättsfall,
 quiz, begrepp och generering. Modellen behöver därför inte minnas vad en
@@ -621,9 +636,19 @@ rättsfall, RNTS-analyser, kunskapsgrafen och tutorsvaren finns bara i
 webbläsarsessionen. En omladdning, en timeout eller en stängd flik tömmer
 allt.
 
-Det finns ingen disklagring för framsteg. Enda sättet att rädda arbete är att
-ladda ner en rapport eller Obsidianvalvet **innan** sessionen tar slut, och
-inget i gränssnittet uppmanar till det.
+Appen lagrar inget på servern. Studenten sparar i stället själv, med **Spara
+mina framsteg** på Hem, och öppnar filen nästa gång (`utils/sparfil.py`).
+
+- Filen är JSON och innehåller svar på rättsfall, quiz och lagrumsjakt. Även
+  påbörjade svar följer med. Facit och tutorsvar gör det inte.
+- Hela filen kontrolleras innan något i sessionen ändras: storlek, format,
+  version och varje fälts typ och längd. En skadad fil ändrar ingenting.
+- Övningar som inte längre finns, eller vars svarsalternativ har skrivits om,
+  hoppas över och räknas i meddelandet.
+- Genererade rättsfall sparas inte, eftersom de saknar kuraterat facit att
+  kontrollera filen mot.
+
+Det som återstår är att studenten måste komma ihåg att spara.
 
 ### Export
 
@@ -631,7 +656,7 @@ inget i gränssnittet uppmanar till det.
 |---|---|
 | Markdown | Quizresultat och genomförda fall per modul |
 | Excel | Samma, som kalkylark |
-| Obsidian (zip) | 26 filer i grundvalvet: Start, Rättskartan, tre toppgrensnoter, 21 lagnoter. Modulnoter och en not per genomförd RNTS-analys tillkommer med studentens arbete |
+| Obsidian (zip) | 27 filer i grundvalvet: Start, Rättskartan, tre toppgrensnoter, 22 lagnoter. Modulnoter och en not per genomförd RNTS-analys tillkommer med studentens arbete |
 
 ---
 
@@ -804,7 +829,7 @@ Koden är skriven på svenska. Dessa dyker upp oftast:
 | `grundning` | Att binda modellens svar till kontrollerad data i stället för dess minne |
 | `fallback` | Kuraterat innehåll som visas när genereringen inte kan verifieras |
 | `case` / `rättsfall` | Ett övningsscenario med facit |
-| `modulvy` | Motorn som renderar alla elva modulsidor |
+| `modulvy` | Motorn som renderar alla tretton modulsidor |
 | `skarpning` | Den skärpta instruktionen vid tutorns omförsök |
 
 ---
@@ -828,8 +853,8 @@ Koden är skriven på svenska. Dessa dyker upp oftast:
 
 ### Svagheter
 
-1. **Persistensen.** Allt framsteg försvinner vid omladdning. Störst problem
-   i appen.
+1. **Persistensen.** Framstegen försvinner vid omladdning om studenten inte har
+   sparat dem som en fil (avsnitt 11).
 2. **Begreppsfördjupningen är fortfarande den svagaste LLM-ytan.** Den har
    nu grunddata, lagtext och granskning, men inget kurskontrollerat facit
    med gränsfall och kontrastpar.
@@ -851,8 +876,8 @@ Koden är skriven på svenska. Dessa dyker upp oftast:
 
 | # | Åtgärd | Insats | Löser |
 |---|---|---|---|
-| 1 | **Framsteg till disk** (JSON per student-id, eller `st.cache_resource`) | 1 till 2 d | Svaghet 1, den enda som gör att en students arbete går förlorat |
-| 2 | **Uppmana till export innan sessionen dör** | 2 h | Dämpar 1 tills 1 är byggt |
+| ~~1~~ | ~~**Framsteg till disk**~~ |, | **Byggd** som en fil studenten själv sparar och öppnar, utan inloggning eller databas |
+| 2 | **Påminn om att spara även i modulerna** | 2 h | Det som är kvar av svaghet 1 |
 | 3 | **Sanningsunderlag för begrepp**, utöka `nyckelbegrepp.json` med gränsfall och kontrastpar som facit | 1 d | Svaghet 2, samma grepp som gav 2/9 → 9/9 |
 | 4 | **Fler rättsfall i tunna moduler** | löpande | Svaghet 3 |
 | 5 | **Bygg det blandade slumptestet** som docstringen redan lovar | 1 d | Svaghet 4 |
@@ -862,7 +887,7 @@ Koden är skriven på svenska. Dessa dyker upp oftast:
 | 9 | **Logga granskningens utfall** så andelen stoppade svar går att mäta över tid | 3 h | Gör LLM-kvaliteten mätbar i stället för anekdotisk |
 | ~~10~~ | ~~**Större modell för tutorn**~~ |, | **Prövad och avfärdad.** Qwen3-14B var långsammare och behövde fler omförsök än 8B, se avsnitt 12 |
 
-Ordningen är avsiktlig: 1 och 2 skyddar studentens arbete, och 3 höjer den
+Ordningen är avsiktlig: 2 skyddar studentens arbete, och 3 höjer den
 svagaste LLM-ytan med ett grepp som redan är mätt och bevisat.
 
 Att punkt 10 föll bort är i sig ett resultat. Antagandet att en större modell

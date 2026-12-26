@@ -1,0 +1,314 @@
+{
+ "forkortning": "FL",
+ "namn": "Förvaltningslag",
+ "sfs": "2017:900",
+ "kalla": "https://data.riksdagen.se/dokument/sfs-2017-900.json",
+ "kallnamn": "Riksdagens öppna data",
+ "hamtad": "2026-12-25",
+ "licens": "Författningstext, undantagen upphovsrätt enligt 9 § upphovsrättslagen. Hämtad från Riksdagens öppna data. Källa: Sveriges riksdag.",
+ "kapitelindelad": false,
+ "kapitel": [],
+ "moment": [
+  {
+   "rubrik": "Lagen gäller i förvaltningsverksamhet",
+   "kapitel": null,
+   "paragrafer": [
+    "1"
+   ]
+  },
+  {
+   "rubrik": "Undantag för kommunala ärenden där besluten kan laglighetsprövas",
+   "kapitel": null,
+   "paragrafer": [
+    "2"
+   ]
+  },
+  {
+   "rubrik": "Undantag för brottsbekämpande verksamhet",
+   "kapitel": null,
+   "paragrafer": [
+    "3"
+   ]
+  },
+  {
+   "rubrik": "Avvikande bestämmelser i andra lagar eller i förordningar",
+   "kapitel": null,
+   "paragrafer": [
+    "4"
+   ]
+  },
+  {
+   "rubrik": "Legalitet, objektivitet och proportionalitet",
+   "kapitel": null,
+   "paragrafer": [
+    "5"
+   ]
+  },
+  {
+   "rubrik": "Service",
+   "kapitel": null,
+   "paragrafer": [
+    "6"
+   ]
+  },
+  {
+   "rubrik": "Tillgänglighet",
+   "kapitel": null,
+   "paragrafer": [
+    "7"
+   ]
+  },
+  {
+   "rubrik": "Samverkan",
+   "kapitel": null,
+   "paragrafer": [
+    "8"
+   ]
+  },
+  {
+   "rubrik": "Utgångspunkter för handläggningen",
+   "kapitel": null,
+   "paragrafer": [
+    "9"
+   ]
+  },
+  {
+   "rubrik": "Partsinsyn",
+   "kapitel": null,
+   "paragrafer": [
+    "10"
+   ]
+  },
+  {
+   "rubrik": "Åtgärder om handläggningen försenas",
+   "kapitel": null,
+   "paragrafer": [
+    "11",
+    "12"
+   ]
+  },
+  {
+   "rubrik": "Tolkning och översättning",
+   "kapitel": null,
+   "paragrafer": [
+    "13"
+   ]
+  },
+  {
+   "rubrik": "Ombud och biträde",
+   "kapitel": null,
+   "paragrafer": [
+    "14",
+    "15"
+   ]
+  },
+  {
+   "rubrik": "Jäv",
+   "kapitel": null,
+   "paragrafer": [
+    "16",
+    "17",
+    "18"
+   ]
+  },
+  {
+   "rubrik": "Framställningar från enskilda",
+   "kapitel": null,
+   "paragrafer": [
+    "19"
+   ]
+  },
+  {
+   "rubrik": "Åtgärder för att rätta till brister i en framställning",
+   "kapitel": null,
+   "paragrafer": [
+    "20"
+   ]
+  },
+  {
+   "rubrik": "Bekräftelse av handlingar",
+   "kapitel": null,
+   "paragrafer": [
+    "21"
+   ]
+  },
+  {
+   "rubrik": "Hur ankomstdagen för handlingar bestäms",
+   "kapitel": null,
+   "paragrafer": [
+    "22"
+   ]
+  },
+  {
+   "rubrik": "Utredningsansvaret",
+   "kapitel": null,
+   "paragrafer": [
+    "23"
+   ]
+  },
+  {
+   "rubrik": "När får man lämna uppgifter muntligt?",
+   "kapitel": null,
+   "paragrafer": [
+    "24"
+   ]
+  },
+  {
+   "rubrik": "Kommunikation",
+   "kapitel": null,
+   "paragrafer": [
+    "25"
+   ]
+  },
+  {
+   "rubrik": "Remiss",
+   "kapitel": null,
+   "paragrafer": [
+    "26"
+   ]
+  },
+  {
+   "rubrik": "Dokumentation av uppgifter",
+   "kapitel": null,
+   "paragrafer": [
+    "27"
+   ]
+  },
+  {
+   "rubrik": "Hur beslut fattas",
+   "kapitel": null,
+   "paragrafer": [
+    "28"
+   ]
+  },
+  {
+   "rubrik": "Omröstning",
+   "kapitel": null,
+   "paragrafer": [
+    "29"
+   ]
+  },
+  {
+   "rubrik": "Reservation och avvikande mening",
+   "kapitel": null,
+   "paragrafer": [
+    "30"
+   ]
+  },
+  {
+   "rubrik": "Dokumentation av beslut",
+   "kapitel": null,
+   "paragrafer": [
+    "31"
+   ]
+  },
+  {
+   "rubrik": "Motivering av beslut",
+   "kapitel": null,
+   "paragrafer": [
+    "32"
+   ]
+  },
+  {
+   "rubrik": "Underrättelse om innehållet i beslut och hur ett överklagande går till",
+   "kapitel": null,
+   "paragrafer": [
+    "33",
+    "34"
+   ]
+  },
+  {
+   "rubrik": "När beslut får verkställas",
+   "kapitel": null,
+   "paragrafer": [
+    "35"
+   ]
+  },
+  {
+   "rubrik": "Rättelse av skrivfel och liknande",
+   "kapitel": null,
+   "paragrafer": [
+    "36"
+   ]
+  },
+  {
+   "rubrik": "När en myndighet får ändra ett beslut",
+   "kapitel": null,
+   "paragrafer": [
+    "37"
+   ]
+  },
+  {
+   "rubrik": "När en myndighet ska ändra ett beslut",
+   "kapitel": null,
+   "paragrafer": [
+    "38"
+   ]
+  },
+  {
+   "rubrik": "När en myndighet får ändra ett beslut som har överklagats",
+   "kapitel": null,
+   "paragrafer": [
+    "39"
+   ]
+  },
+  {
+   "rubrik": "Överklagande",
+   "kapitel": null,
+   "paragrafer": [
+    "40"
+   ]
+  },
+  {
+   "rubrik": "Vilka beslut får överklagas?",
+   "kapitel": null,
+   "paragrafer": [
+    "41"
+   ]
+  },
+  {
+   "rubrik": "Vem får överklaga ett beslut?",
+   "kapitel": null,
+   "paragrafer": [
+    "42"
+   ]
+  },
+  {
+   "rubrik": "Hur överklagar man ett beslut?",
+   "kapitel": null,
+   "paragrafer": [
+    "43"
+   ]
+  },
+  {
+   "rubrik": "Överklagandetiden",
+   "kapitel": null,
+   "paragrafer": [
+    "44"
+   ]
+  },
+  {
+   "rubrik": "Beslutsmyndighetens åtgärder",
+   "kapitel": null,
+   "paragrafer": [
+    "45",
+    "46"
+   ]
+  },
+  {
+   "rubrik": "Överinstansens åtgärder",
+   "kapitel": null,
+   "paragrafer": [
+    "47",
+    "48"
+   ]
+  },
+  {
+   "rubrik": "Föreläggande när handläggningen har försenats",
+   "kapitel": null,
+   "paragrafer": [
+    "49"
+   ]
+  }
+ ]
+}

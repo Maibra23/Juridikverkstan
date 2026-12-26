@@ -156,4 +156,4 @@ def test_moment_mot_okant_kapitel_kastar():
 
 def test_datakatalogen_ar_committad():
     assert DATA_DIR.exists()
-    assert len(list(DATA_DIR.glob("*.json"))) == 21
+    assert len(list(DATA_DIR.glob("*.json"))) == 22

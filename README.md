@@ -20,7 +20,7 @@ därefter öppnas facit. En handledare driven av språkmodell kommenterar det du
 faktiskt skrev, i stället för att lösa uppgiften åt dig.
 
 Det som skiljer appen från en vanlig chattbot är grundningen. Varje lagrum som
-nämns, ditt eget såväl som handledarens, valideras mot ett register med 21
+nämns, ditt eget såväl som handledarens, valideras mot ett register med 22
 lagar innan det visas. Ett lagrum som inte kan verifieras blir en synlig
 varning, inte en tystad felaktighet. Registret är i sin tur kontrollerat mot
 lagarnas egen kapitelindelning hämtad från Riksdagens öppna data, så att ett
@@ -35,12 +35,12 @@ Innehållet i siffror:
 
 | Innehåll | Antal |
 |---|---|
-| Övningsmoduler | 12 |
-| Lagar i registret | 21 |
-| Rättsfall med facit | 19 |
-| Flervalsfrågor | 86 |
-| Uppgifter i lagrumsjakten | 43 |
-| Nyckelbegrepp | 58 |
+| Övningsmoduler | 13 |
+| Lagar i registret | 22 |
+| Rättsfall med facit | 41 |
+| Flervalsfrågor | 94 |
+| Uppgifter i lagrumsjakten | 47 |
+| Nyckelbegrepp | 63 |
 | Delområden i Rättskartan | 30 |
 
 **Teknik.** Python och [Streamlit](https://streamlit.io) för hela gränssnittet.
@@ -102,7 +102,7 @@ streamlit run streamlit_app.py
 
 Appen öppnas på `http://localhost:8501`. Ingen inloggning behövs.
 
-**Utan nyckel** fungerar tolv övningsmoduler, alla flervalsfrågor, hela
+**Utan nyckel** fungerar tretton övningsmoduler, alla flervalsfrågor, hela
 lagrumsjakten, facit, Rättskartan, Kunskapskartan och exporten. Det enda som
 kräver nyckel är de genererade förklaringarna och de nya rättsfallen i
 Kunskapsutmaningen.
@@ -123,16 +123,29 @@ En rundtur på fem minuter:
 5. **Kunskapstest** och **Kunskapskarta** sammanfattar det du gjort.
 
 Framstegen är bundna till sessionen. De lever så länge fliken är öppen och
-försvinner när du stänger den. Vill du spara något laddar du ner en rapport
-eller ett Obsidianvalv från framstegssektionen på startsidan innan du går.
+försvinner när du stänger den. Välj *Spara mina framsteg* på startsidan innan du
+går, så får du en fil som du öppnar på samma sida nästa gång. Filen innehåller
+dina egna svar och inget facit, och den lagras bara hos dig. Rättsfall som du
+låtit appen generera följer inte med. Där finns också en rapport och ett
+Obsidianvalv för den som vill läsa om det gjorda.
 
 Ett par skript sköter underhållet av datan:
 
 ```bash
 python scripts/hamta_lagstruktur.py    # kapitelindelning från Riksdagen
-python scripts/hamta_lagtext.py        # paragraftext för registrets lagar
+python scripts/hamta_lagtext.py        # hämtar lagtext som saknas
+python scripts/hamta_lagtext.py --uppdatera         # hämtar om alla lagar
+python scripts/hamta_lagtext.py --kalla riksdagen   # använder reservkällan
+python scripts/kontrollera_lagtext.py  # rapporterar ändrad lag, skriver inget
 python scripts/verifiera_lagavsnitt.py # jämför registret mot lagarnas struktur
 ```
+
+## Granskning av innehållet
+
+Inget facit är granskat av en jurist. Varje rättsfall i `data/scenarier/` har
+ett fält, `granskning`, som säger om en jurist har läst det, vem och när.
+Statusen visas under facit i appen. Lagrummen kontrolleras automatiskt mot
+registret, men det säger bara att paragrafen finns, inte att slutsatsen är rätt.
 
 ## Utveckling och bidrag
 
@@ -149,7 +162,7 @@ Vill du bidra med kod:
 3. Kör hela kvalitetsgrinden lokalt innan du öppnar en *pull request*:
 
 ```bash
-python -m pytest -q                              # 1799 tester, 130 överhoppade
+python -m pytest -q                              # 1959 godkända, 136 överhoppade
 python -m ruff check .                           # lint
 python -m mypy --ignore-missing-imports utils    # typkontroll
 node --test tests/js/                            # grafens skiktlogik
@@ -163,7 +176,7 @@ Tre regler är hårdare än de ser ut, och en granskning kommer att fråga om de
   appens enda sanningskälla för tillåtna hänvisningar. Ny text får inte
   referera till lagrum som saknas där.
 - **Ordagrann författningstext ändras aldrig.** Innehållet i `data/lagtext/`
-  och `data/lagstruktur/` är hämtat från Riksdagen och citeras, inte skrivs.
+  och `data/lagstruktur/` är hämtat från källorna och citeras, inte skrivs.
 - **Språket är svenskt och granskas automatiskt.** `tests/test_sprak.py`
   vaktar teckenkodning, förbjuder ikoner och emoji, och stoppar
   tankstrecksinterpunktion.
@@ -184,6 +197,9 @@ Se [LICENSE](LICENSE) för hela villkoret.
 Typsnitten Spectral, Fira Sans och Fira Mono i `static/fonts/` följer SIL Open
 Font License, se `static/fonts/OFL.txt`.
 
-Författningstexten i `data/lagtext/` och `data/lagstruktur/` kommer från
-Riksdagens öppna data. Svenska författningar omfattas inte av upphovsrätt
-enligt 9 § upphovsrättslagen.
+Paragraftexten i `data/lagtext/` kommer från [lagen.nu](https://lagen.nu), och
+Riksdagens öppna data är reservkälla när lagen.nu inte svarar. Varje fil anger
+sin källa, hämtningsdag och senaste ändring. Kapitelindelningen i
+`data/lagstruktur/` kommer från Riksdagens öppna data. Svenska författningar
+omfattas inte av upphovsrätt enligt 9 § upphovsrättslagen. Kommentarerna på
+lagen.nu är skyddade och hämtas aldrig.

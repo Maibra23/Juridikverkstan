@@ -9,6 +9,7 @@
       "rubrik": "Skuldebrevet som såldes vidare",
       "svarighetsgrad": "medel",
       "uppskattad_tid_min": 15,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Nadia lånar 150 000 kr av Petter och skriver under ett skuldebrev som är ställt till Petter eller order. Kort därefter upptäcker Nadia att Petter lurat henne om villkoren för det bakomliggande köpet, och hon anser sig ha rätt att hålla inne betalningen. Innan hon hinner göra något överlåter Petter skuldebrevet till Oskar, som betalar 140 000 kr för det och får handlingen i sin hand. Oskar känner inte till något om tvisten mellan Nadia och Petter och har ingen anledning att misstänka något. När Oskar kräver betalning invänder Nadia att hon blivit lurad av Petter och att hon därför inte ska behöva betala.",
       "facit": {
         "rattsfraga": "Kan Nadia rikta sina invändningar mot Petter även mot den nye borgenären Oskar?",
@@ -32,6 +33,7 @@
       "rubrik": "Fakturan som glömdes bort",
       "svarighetsgrad": "grund",
       "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
       "scenariotext": "Byggfirman Stomme AB utförde en tillbyggnad åt privatpersonen Rolf och skickade en slutfaktura på 85 000 kr i mars 2021. Rolf betalade aldrig. Stomme AB skickade en skriftlig påminnelse i september 2023, men gjorde sedan ingenting mer. I november 2026 kommer en ny ekonomichef till Stomme AB, hittar den obetalda fordran och skickar ett kravbrev. Rolf svarar att fordran är preskriberad eftersom det gått mer än fem år sedan fakturan.",
       "facit": {
         "rattsfraga": "Är Stomme AB:s fordran mot Rolf preskriberad, och vilken preskriptionstid gäller?",
@@ -48,6 +50,66 @@
           "Kravbrevet i november 2026 kom därmed efter det att den nya fristen löpt ut. Rolfs invändning om att det gått mer än fem år träffar visserligen fel tidsgräns, men slutsatsen han landar i är riktig."
         ],
         "slutsats": "Fordran är preskriberad. Eftersom Rolf är konsument gäller treårig preskription enligt 2 § PreskL. Påminnelsen i september 2023 avbröt preskriptionen enligt 5 § PreskL och startade en ny treårsfrist enligt 6 § PreskL, men den löpte ut i september 2026, alltså innan kravbrevet skickades. Stomme AB kan inte längre göra fordran gällande. Hade Rolf varit näringsidkare hade tioårsregeln gällt och fordran varit fullt möjlig att driva in."
+      }
+    },
+    {
+      "id": "for-case-3",
+      "rubrik": "Gåvan före konkursen",
+      "svarighetsgrad": "avancerad",
+      "uppskattad_tid_min": 20,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Tobias driver en målerifirma och kan sedan länge inte betala sina skulder. Den 10 november 2025 ger han sin vän Erik en värdefull myntsamling och lämnar över den. Den 20 februari 2026 betalar Tobias hela sin skuld till en färghandlare, 90 000 kr, trots att den förfaller först i maj. Det är nästan alla pengar han har kvar. Den 2 mars 2026 kommer en annan borgenärs konkursansökan in till tingsrätten, och Tobias försätts i konkurs. Konkursförvaltaren vill att både gåvan och betalningen ska gå åter. Erik säger att han inte visste något om skulderna.",
+      "facit": {
+        "rattsfraga": "Ska gåvan till Erik och betalningen till färghandlaren gå åter till konkursboet?",
+        "lagrum": [
+          "4 kap. 6 § KonkL",
+          "4 kap. 10 § KonkL",
+          "4 kap. 2 § KonkL"
+        ],
+        "tillampningspunkter": [
+          "Börja med fristdagen, för alla tider räknas bakåt från den. Den är dagen då konkursansökan kom in till tingsrätten, alltså den 2 mars 2026 (4 kap. 2 § KonkL).",
+          "Gåvan fullbordades den 10 november 2025. Det är mindre än sex månader före fristdagen. En sådan gåva går åter utan att något mer behöver visas (4 kap. 6 § KonkL).",
+          "Att Erik inte kände till skulderna spelar ingen roll, eftersom bestämmelsen inte frågar efter mottagarens goda tro. En värdefull samling är inte heller en sedvanlig gåva som står i rimligt förhållande till Tobias ekonomi (4 kap. 6 § KonkL).",
+          "Betalningen gjordes den 20 februari 2026, alltså senare än tre månader före fristdagen. Den gjordes i förtid och tog nästan alla pengar Tobias hade kvar. Vart och ett av de skälen räcker (4 kap. 10 § KonkL).",
+          "Betalningen kan ändå stå sig om den med hänsyn till omständigheterna är ordinär (4 kap. 10 § KonkL). Inget i texten förklarar varför skulden betalades flera månader för tidigt, så det är svårt att se den som ordinär."
+        ],
+        "slutsats": "Ja, båda ska som utgångspunkt gå åter. Gåvan går åter enligt 4 kap. 6 § KonkL eftersom den fullbordades mindre än sex månader före fristdagen. Betalningen går åter enligt 4 kap. 10 § KonkL eftersom den gjordes i förtid och försämrade ekonomin avsevärt inom tre månader. Säkrast är svaret om gåvan. För betalningen finns ett utrymme för bedömning, om färghandlaren kan peka på något som gör den ordinär."
+      }
+    },
+    {
+      "id": "for-case-4",
+      "rubrik": "Tavlan som systern sade var hennes",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Nadia bor ensam och arbetar som fotograf i egen firma. Enligt en dom som får verkställas ska hon betala 70 000 kr till en leverantör. Hon betalar inte, och leverantören ansöker om utmätning. Hemma hos Nadia finner Kronofogden fyra saker: en enkel tvättmaskin, en kamera värd 15 000 kr som hon behöver i alla sina uppdrag, en gammal cykel som väntas ge 300 kr men kosta 800 kr att sälja, och en tavla värd 80 000 kr. Nadias syster Rana säger att tavlan är hennes och bara är utlånad. Hon har inget kvitto och inget låneavtal, och ingen annan kan bekräfta det hon säger. Nadia vill inte svara på vem som äger tavlan. Den har inget särskilt personligt värde för henne.",
+      "facit": {
+        "rattsfraga": "Vilka av de fyra sakerna får Kronofogden utmäta, och vad kan Rana göra om hon står fast vid att tavlan är hennes?",
+        "lagrum": [
+          "4 kap. 18 § UB",
+          "5 kap. 1 § UB",
+          "4 kap. 3 § UB",
+          "4 kap. 20 § UB",
+          "5 kap. 4 § UB"
+        ],
+        "tillampningspunkter": [
+          "Pröva sakerna en i taget. Ställ tre frågor om varje: tillhör den Nadia, är den undantagen och ger den ett överskott?",
+          "Tvättmaskinen är utrustning till hemmet. Sådan egendom är undantagen i den utsträckning den är nödvändig för ett hem och dess skötsel (5 kap. 1 § UB). En enkel tvättmaskin hör normalt dit.",
+          "Kameran är ett arbetsredskap som behövs för Nadias förvärvsverksamhet. Den är undantagen, men bara till ett skäligt värde (5 kap. 1 § UB). Paragrafen anger inget belopp. Skulle 15 000 kr anses för mycket får kameran utmätas med förbehåll om att Nadia får ut ett skäligt belopp till en ersättare (5 kap. 4 § UB).",
+          "Cykeln får inte utmätas. Kostnaden är högre än det som väntas flyta in, så det blir inget överskott som gör åtgärden försvarlig (4 kap. 3 § UB).",
+          "Tavlan finns hemma hos Nadia, som bor ensam. Hon har den alltså i sin besittning och anses vara ägare, om det inte framgår att den tillhör någon annan (4 kap. 18 § UB). Ranas ord står ensamt, utan kvitto, avtal eller någon som bekräftar det. Då talar det mesta för att det inte framgår att tavlan är hennes.",
+          "Tavlan är inte nödvändig för hemmet eller arbetet och saknar särskilt personligt värde. Den är därför inte undantagen (5 kap. 1 § UB), och värdet talar för ett klart överskott (4 kap. 3 § UB).",
+          "Rana har påstått bättre rätt till tavlan. Om det finns skäl för det ska Kronofogden förelägga henne att väcka talan mot både leverantören och Nadia inom en månad från det att hon delgavs föreläggandet. Gör hon inte det förlorar hon sin rätt mot leverantören, om inte leverantören själv har väckt talan mot henne inom tiden (4 kap. 20 § UB)."
+        ],
+        "slutsats": "Kronofogden får utmäta tavlan, eftersom Nadia anses vara ägare enligt 4 kap. 18 § UB och tavlan inte är undantagen. Tvättmaskinen och cykeln får inte utmätas, enligt 5 kap. 1 § respektive 4 kap. 3 § UB. Kameran är som utgångspunkt undantagen, men det beror på om 15 000 kr är ett skäligt värde, och det får bedömas i det enskilda fallet. Rana kan få frågan om äganderätten prövad i domstol. Får hon ett föreläggande enligt 4 kap. 20 § UB måste hon hålla tiden på en månad."
       }
     }
   ],
