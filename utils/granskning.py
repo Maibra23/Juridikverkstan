@@ -110,8 +110,7 @@ def _foljer_strukturen(text: str, rubriker: tuple[str, ...]) -> bool:
 
 def _kanonisk(ref: Lagrumsref) -> str:
     """Jämförbar form oavsett hur referensen skrevs i texten."""
-    kapitel = f"{ref.kapitel}:" if ref.kapitel else ""
-    return f"{ref.forkortning.lower()}|{kapitel}{ref.paragraf}"
+    return f"{ref.forkortning.lower()}|{ref.nyckel}"
 
 
 def _underlagsnycklar(underlag: Iterable[str]) -> set[str]:

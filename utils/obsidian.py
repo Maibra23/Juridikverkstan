@@ -60,9 +60,7 @@ def notnamn(text: str) -> str:
 
 def _kanonisk_lagrum(ref: Lagrumsref) -> str:
     """Kanonisk visningsform för ett lagrum, delad av filnamn och wikilänk."""
-    if ref.kapitel:
-        return f"{ref.kapitel} kap. {ref.paragraf} § {ref.forkortning}"
-    return f"{ref.paragraf} § {ref.forkortning}"
+    return ref.beteckning
 
 
 def _ref_fran_match(m: "object") -> Lagrumsref:
@@ -72,6 +70,7 @@ def _ref_fran_match(m: "object") -> Lagrumsref:
         kapitel=m.group("kapitel"),  # type: ignore[attr-defined]
         paragraf_till=m.group("paragraf_till"),  # type: ignore[attr-defined]
         ra=m.group(0).strip(),  # type: ignore[attr-defined]
+        bokstav=m.group("bokstav"),  # type: ignore[attr-defined]
     )
 
 

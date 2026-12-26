@@ -4,7 +4,7 @@
  "sfs": "1981:774",
  "kalla": "https://lagen.nu/1981:774",
  "kallnamn": "lagen.nu",
- "hamtad": "2026-12-25",
+ "hamtad": "2026-12-26",
  "andrad_tom": "2026:1206",
  "licens": "Författningstext, undantagen upphovsrätt enligt 9 § upphovsrättslagen. Hämtad från lagen.nu. Innehåller ingen av lagen.nu:s egna kommentarer.",
  "lagen_nu_url": "https://lagen.nu/1981:774",
@@ -12,7 +12,10 @@
   "1:1": "Denna balk gäller verkställighet av en dom eller annan exekutionstitel som avser betalningsskyldighet eller någon annan förpliktelse och verkställighet av ett beslut om kvarstad eller någon annan liknande säkerhetsåtgärd.\n\nVerkställighet som avser betalningsskyldighet sker genom utmätning. Verkställighet som avser en annan förpliktelse eller säkerhetsåtgärd sker på det sätt som anges i 16 kap.\n\nOm en annan lag innehåller en bestämmelse som avviker från denna balk, tillämpas den bestämmelsen. Lag (2026:854).",
   "1:2": "Balken är indelad i följande kapitel:\n\n1 kap. - Inledande bestämmelser\n\n2 kap. - Förfarandet vid Kronofogdemyndigheten\n\n3 kap. - Exekutionstitlar\n\n4 kap. - Utmätning\n\n5 kap. - Undantag från utmätning\n\n6 kap. - Säkerställande av utmätning\n\n7 kap. - Utmätning av lön och andra förmåner\n\n8 kap. - Allmänna bestämmelser om exekutiv försäljning\n\n9 kap. - Försäljning av lös egendom i allmänhet och indrivning av utmätt fordran\n\n10 kap. - Försäljning av registrerat skepp\n\n11 kap. - Försäljning av registrerat luftfartyg och reservdelar\n\n12 kap. - Försäljning av fast egendom\n\n13 kap. - Redovisning av inbetalda pengar\n\n14 kap. - Verkan av exekutiv försäljning\n\n16 kap. - Annan verkställighet\n\n17 kap. - Kostnader\n\n18 kap. - Överklagande Lag (2026:854).",
   "1:3": "Kronofogdemyndigheten ansvarar för verkställighet enligt balken.\n\nEtt mål om verkställighet (utsökningsmål) handläggs av en kronofogde eller en annan tjänsteman hos Kronofogdemyndigheten (förrättningsperson). Lag (2026:854).",
+  "1:3a": "En åtgärd enligt denna balk får vidtas enbart om skälen för åtgärden uppväger det intrång eller men i övrigt som åtgärden innebär för den som åtgärden riktas mot eller för något annat motstående intresse. Lag (2026:854).",
+  "1:3b": "Vid alla åtgärder enligt denna balk som rör barn ska barnets bästa särskilt beaktas. Lag (2026:854).",
   "4:1": "Utmätning får äga rum när verkställighet som avser betalningsskyldighet är medgiven enligt 3 kap. Utmätning får också ske när kronofogdemyndigheten enligt särskild bestämmelse i denna balk får utsöka fordran eller kostnad.",
+  "4:1a": "Utmätning på grund av att gäldenären enligt lag på särskilda tider skall betala underhållsbidrag till make, förutvarande make, eget barn eller annans barn skall avse samtliga bidrag som är förfallna vid verkställighetstillfället. Sökanden kan dock begära att verkställigheten skall begränsas till vissa bidragsbelopp.\n\nUtmätning får inte ske för preskriberade underhållsbidrag enligt äktenskapsbalken och föräldrabalken. Lag (1995:298).",
   "4:2": "Genom utmätning får tagas i anspråk egendom som ej är undantagen på grund av bestämmelse i denna balk eller på grund av särskild föreskrift.\n\nI den mån pantbrev i skepp eller fastighet ej utgör säkerhet för fordran får det utmätas hos den intecknade egendomens ägare. Motsvarande gäller skuldebrev som är intecknat i luftfartyg eller reservdelar till luftfartyg.\n\nFör utmätning av lön och vissa andra förmåner gäller enligt 7 kap. särskilda villkor.",
   "4:3": "Utmätning skall ske endast om det belopp som kan beräknas flyta in, efter avdrag för kostnader som uppkommer efter utmätningen, ger ett överskott som gör åtgärden försvarlig.\n\nAv utmätningsbar egendom bör i första hand tagas i anspråk sådan tillgång som kan användas till fordringens betalning med minsta kostnad, förlust eller annan olägenhet för gäldenären, om ej annat följer av 4--6 §§. Lag (1993:1650).",
   "4:4": "Sökande, vars fordran är förenad med särskild förmånsrätt, har rätt att i första hand få utmätning av egendom vari förmånsrätten gäller. Annan tillgång får ej utmätas för fordringen, om det är till skada för annan sökande, såvida ej utmätning sker på villkor att betalning i första hand skall utgå ur den egendom vari förmånsrätten gäller.",
@@ -20,6 +23,8 @@
   "4:6": "Tillgångar som hör samman får ej skiljas utan särskilda skäl.\n\nTillbehör till fartyg, luftfartyg eller fastighet får ej utmätas särskilt för sig.\n\nOmfattar inteckning i luftfartyg även reservdelar, får ej någon av de på viss plats förvarade reservdelarna utmätas särskilt för sig utan inteckningshavarens samtycke.",
   "4:7": "Lös egendom får utmätas endast om egendomen är tillgänglig vid förrättningen eller om egendomen ändå på grund av registrering, upplysningar vid förhör eller annan utredning kan identifieras och hinder ej kan antagas möta mot säkerställande av utmätningen enligt vad som sägs i 6 kap.\n\nHär i riket registrerat skepp eller luftfartyg får dock utmätas även om hinder mot säkerställande av utmätningen kan antagas föreligga.",
   "4:9": "Kronofogdemyndigheten ska i den utsträckning som det behövs med hänsyn till ansökans innehåll, tillkommande uppgifter, gäldenärens förhållanden och omständigheterna i övrigt utreda gäldenärens anställnings- och inkomstförhållanden och undersöka om gäldenären har utmätningsbar egendom. Kronofogdemyndigheten får vidta de utredningsåtgärder som är befogade. Lag (2022:799).",
+  "4:9a": "Om gäldenären enligt utredningen saknar tillgångar till full betalning av utmätningsfordringen, skall Kronofogdemyndigheten snarast underrätta sökanden och gäldenären om detta. Sökanden skall också underrättas om vilka utredningsåtgärder som myndigheten avser att vidta senare under målets handläggning. Lag (2007:277).",
+  "4:9b": "Om gäldenären under handläggningstiden försätts i konkurs, skall målets handläggning avbrytas. Gäller målet en fordran med panträtt i viss egendom, följer det av 3 kap. 7 § konkurslagen (1987:672) att det skall handläggas vidare i den del som avser utmätning i egendomen. Pågår löneutmätning gäller 7 kap. 19 §.\n\nEgendom som har utmätts före konkursen får säljas och influtna medel redovisas i den utsträckning som följer av 3 kap. 8 § konkurslagen. Detsamma gäller för åtgärder mot arbetsgivare enligt 7 kap. 21 §. Lag (2007:277).",
   "4:10": "Utmätning skall ske så snart som möjligt efter det att de handlingar som behövs har kommit in till Kronofogdemyndigheten.\n\nOm sökanden medger uppskov med utmätningen och uppskovet varar över två månader, förfaller ansökan. Detsamma gäller om sökanden medger uppskov fler än två gånger under ett år. Lag (2007:277).",
   "4:11": "Har två eller flera sökt utmätning mot samma gäldenär, ska utmätning för fordringarna ske samtidigt, om inte utmätning för någon av fordringarna därigenom fördröjs oskäligt.\n\nOm utmätningen avser ersättning som får utmätas endast för fordringar som avser skadestånd på grund av brott, gäller första stycket endast för sådana fordringar.\n\nBestämmelserna i 7 kap. 17 § första stycket om jämkning av underhållsbidrag vid utmätning av lön tillämpas även vid annan utmätning. Lag (2026:1206).",
   "4:12": "Innan utmätning sker skall underrättelse om målet sändas till gäldenären med posten eller lämnas på annat lämpligt sätt. Underrättelsen skall ske så tidigt att gäldenären kan beräknas få tillräcklig tid att bevaka sin rätt.\n\nFöreligger risk att gäldenären skaffar undan eller förstör egendom eller är saken eljest brådskande, behöver gäldenären ej underrättas. Underrättelse behövs ej heller, om gäldenären saknar känt hemvist och det ej har kunnat klarläggas var han uppehåller sig.",
@@ -72,6 +77,18 @@
    "andrad_genom": "2022:799",
    "gallde_fore": "2022-08-01",
    "kalla": "https://lagen.nu/1981:774/konsolidering/2021:790"
+  },
+  "4:9a": {
+   "text": "Handläggningen skall fortsätta under ytterligare en ettårsperiod om sökanden begär det (förnyelseansökan). En sådan ansökan får göras tidigast sex månader före handläggningstidens utgång. Handläggningstiden får förlängas ett obegränsat antal gånger. Lag (1995:298).",
+   "andrad_genom": "2007:277",
+   "gallde_fore": "2008-01-01",
+   "kalla": "https://lagen.nu/1981:774/konsolidering/2006:672"
+  },
+  "4:9b": {
+   "text": "Utmätt gods får säljas och influtna medel redovisas trots att handläggningstiden löpt ut eller handläggningen avbrutits enligt 9 §. Detsamma gäller i fråga om åtgärd mot arbetsgivare enligt 7 kap. 21 §. Lag (1995:298).",
+   "andrad_genom": "2007:277",
+   "gallde_fore": "2008-01-01",
+   "kalla": "https://lagen.nu/1981:774/konsolidering/2006:672"
   },
   "4:10": {
    "text": "Utmätning skall ske så snart som möjligt efter det att behövliga handlingar har kommit in till kronofogdemyndigheten.\n\nOm sökanden medger uppskov med utmätningen och om uppskovet varar över två månader, är ansökan förfallen. Om sökanden medger uppskov fler än två gånger under en ettårig handläggningsperiod, är ansökan också förfallen. Under uppskovstiden tillämpas 9 f andra stycket och 11 §§. Lag (1995:298).",

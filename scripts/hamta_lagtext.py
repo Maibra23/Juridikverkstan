@@ -67,6 +67,7 @@ sys.path.insert(0, str(ROT))
 
 from utils.lagtext_extrahering import (  # noqa: E402
     Lagversion,
+    dela_nyckel,
     las_andringar,
     las_lagen_nu,
     las_riksdagen,
@@ -182,6 +183,12 @@ def avsnittsnycklar(lag: dict) -> set[str]:
     return nycklar
 
 
+def i_avsnitten(nyckel: str, onskade: set[str]) -> bool:
+    """Sant om paragrafen, med eller utan bokstav, hör till lagavsnitten."""
+    kapitel, nummer, _bokstav = dela_nyckel(nyckel)
+    return (f"{kapitel}:{nummer}" if kapitel else str(nummer)) in onskade
+
+
 def hamta_gallande(
     lag: dict, kalla: str | None, idag: date
 ) -> tuple[dict[str, str], Lagversion, str, str]:
@@ -199,10 +206,13 @@ def hamta_gallande(
             fel.append(f"{namn}: {exc}")
             print(f"{lag['forkortning']:8s} {namn} svarade inte: {exc}")
             continue
-        valda = {n: t for n, t in version.gallande.items() if n in onskade}
+        valda = {
+            n: t for n, t in version.gallande.items() if i_avsnitten(n, onskade)
+        }
         if basta is None or len(valda) > len(basta[0]):
             basta = (valda, version, namn, html)
-        if len(valda) >= MINSTA_TACKNING * len(onskade):
+        # Bokstavsparagraferna räknas inte: de skulle dölja ett bortfall.
+        if len(onskade & set(valda)) >= MINSTA_TACKNING * len(onskade):
             break
         print(
             f"{lag['forkortning']:8s} {namn} gav {len(valda)}/{len(onskade)} paragrafer"
@@ -329,9 +339,9 @@ def filnamn_for(sfs: str) -> Path:
     return LAGTEXT_DIR / f"{sfs.replace(':', '-')}.json"
 
 
-def _sorteringsnyckel(nyckel: str) -> tuple[int, int]:
-    kapitel, _, paragraf = nyckel.rpartition(":")
-    return (int(kapitel or 0), int(paragraf))
+def _sorteringsnyckel(nyckel: str) -> tuple[int, int, str]:
+    kapitel, nummer, bokstav = dela_nyckel(nyckel)
+    return (int(kapitel or 0), nummer, bokstav)
 
 
 def _sorterad(poster: dict) -> dict:
@@ -416,6 +426,14 @@ def hamta_lag(lag: dict, kalla: str | None = None) -> tuple[int, int]:
         print(f"{'':8s} ny lydelse: {', '.join(andrade)}")
     if borta:
         print(f"{'':8s} finns inte längre: {', '.join(borta)}")
+
+    # Registret ändras för hand. Utan raden där godkänns inte paragrafen.
+    med_bokstav = {n for n in valda if dela_nyckel(n)[2]}
+    if skiljer := med_bokstav ^ set(lag.get("bokstavsparagrafer", ())):
+        print(
+            f"{'':8s} bokstavsparagrafer skiljer mot lagrum.json: "
+            + ", ".join(sorted(skiljer, key=_sorteringsnyckel))
+        )
     return len(valda), len(onskade)
 
 

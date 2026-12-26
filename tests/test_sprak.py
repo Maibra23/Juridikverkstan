@@ -35,13 +35,19 @@ _KYRILLISKA = re.compile("[\u0400-\u04ff]")
 _ERSATTNINGSTECKEN = "\ufffd"
 
 
+# Lokala hemligheter ska varken läsas av testerna eller påverka deras antal.
+_HOPPAS_OVER = {"secrets.toml"}
+
+
 def _granskade_filer() -> list[Path]:
     filer = [p for p in ROT.glob("*") if p.is_file() and p.suffix in _GRANSKADE_SUFFIX]
     for katalog in _GRANSKADE_KATALOGER:
         filer += [
             p
             for p in (ROT / katalog).rglob("*")
-            if p.is_file() and p.suffix in _GRANSKADE_SUFFIX
+            if p.is_file()
+            and p.suffix in _GRANSKADE_SUFFIX
+            and p.name not in _HOPPAS_OVER
         ]
     return filer
 

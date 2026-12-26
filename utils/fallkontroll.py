@@ -229,8 +229,7 @@ def _stodkarta(ra: object) -> dict[str, str]:
 
 def _kanonisk(ref: Lagrumsref) -> str:
     """Jämförbar nyckel oavsett hur referensen skrevs."""
-    kapitel = f"{ref.kapitel}:" if ref.kapitel else ""
-    return f"{ref.forkortning.lower()}|{kapitel}{ref.paragraf}"
+    return f"{ref.forkortning.lower()}|{ref.nyckel}"
 
 
 def _nyckel(ref: str) -> str | None:

@@ -69,7 +69,11 @@ def jamfor(
         },
         tillkomna=tuple(n for n in gallande if n not in lagrade),
         borta=tuple(n for n in lagrade if n not in gallande),
-        kommande={n: dag for n, (dag, _t) in kommande.items() if n in onskade},
+        kommande={
+            n: dag
+            for n, (dag, _t) in kommande.items()
+            if hamtare.i_avsnitten(n, onskade)
+        },
     )
 
 
@@ -88,21 +92,22 @@ def skillnad(forut: str, nu: str) -> str:
 
 
 def beteckning(nyckel: str, forkortning: str) -> str:
-    kapitel, _, paragraf = nyckel.rpartition(":")
+    kapitel, nummer, bokstav = hamtare.dela_nyckel(nyckel)
+    paragraf = f"{nummer} {bokstav}".strip()
     return f"{f'{kapitel} kap. ' if kapitel else ''}{paragraf} § {forkortning}"
 
 
 def moduler_som_anvander(nyckel: str, forkortning: str) -> list[str]:
     """Övningsmoduler vars facit, frågor eller lagrumsjakt pekar på paragrafen."""
     sokt = {
-        (r.forkortning, r.kapitel, r.paragraf)
+        (r.forkortning, r.nyckel)
         for r in extrahera_lagrum(beteckning(nyckel, forkortning))
     }
     return [
         namn
         for namn in lista_moduler()
         if any(
-            (r.forkortning, r.kapitel, r.paragraf) in sokt
+            (r.forkortning, r.nyckel) in sokt
             for ref in alla_lagrum(ladda_modul(namn))
             for r in extrahera_lagrum(ref)
         )

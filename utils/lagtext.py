@@ -50,15 +50,11 @@ class Lagtext:
     kalla: str
     hamtad: str
     licens: str
-    # Nyckel: "4" för oindelade lagar, "2:1" för kapitelindelade.
+    # Nyckel: "4" för oindelade lagar, "2:1" för kapitelindelade. En paragraf
+    # med bokstav har den sist, "6:2a".
     paragrafer: dict[str, str]
     # Samma nycklar, men bara för paragrafer där äldre lydelse går att belägga.
     tidigare: dict[str, TidigareLydelse] = field(default_factory=dict)
-
-
-def _nyckel_for(ref: Lagrumsref) -> str:
-    """Paragrafnyckeln för en parsad referens."""
-    return f"{ref.kapitel}:{ref.paragraf}" if ref.kapitel else str(ref.paragraf)
 
 
 @lru_cache(maxsize=1)
@@ -107,7 +103,7 @@ def hamta_paragraftext(ref: Lagrumsref | str) -> str | None:
     lag = ladda_lagtext().get(parsad.forkortning)
     if lag is None:
         return None
-    return lag.paragrafer.get(_nyckel_for(parsad))
+    return lag.paragrafer.get(parsad.nyckel)
 
 
 def hamta_tidigare_lydelse(ref: Lagrumsref | str) -> TidigareLydelse | None:
@@ -118,7 +114,7 @@ def hamta_tidigare_lydelse(ref: Lagrumsref | str) -> TidigareLydelse | None:
     parsad = _som_ref(ref)
     if parsad is None or hamta_paragraftext(parsad) is None:
         return None
-    return ladda_lagtext()[parsad.forkortning].tidigare.get(_nyckel_for(parsad))
+    return ladda_lagtext()[parsad.forkortning].tidigare.get(parsad.nyckel)
 
 
 def har_lagtext(ref: Lagrumsref | str) -> bool:
@@ -141,7 +137,7 @@ def lagtext_block(refs: Iterable[Lagrumsref | str]) -> str:
         parsad = _som_ref(ref)
         if parsad is None:
             continue
-        etikett = parsad.ra.strip() or _kanonisk_etikett(parsad)
+        etikett = parsad.ra.strip() or parsad.beteckning
         if etikett in sedda:
             continue
         text = hamta_paragraftext(parsad)
@@ -160,13 +156,6 @@ def lagtext_block(refs: Iterable[Lagrumsref | str]) -> str:
         "en paragraf innehåller som inte står i texten. Skriv lagrummen exakt "
         "som rubrikerna ovan, med paragrafnumret först."
     )
-
-
-def _kanonisk_etikett(ref: Lagrumsref) -> str:
-    """Skriv referensen på standardform: "2 kap. 1 § SkL"."""
-    if ref.kapitel:
-        return f"{ref.kapitel} kap. {ref.paragraf} § {ref.forkortning}"
-    return f"{ref.paragraf} § {ref.forkortning}"
 
 
 # Hur många paragrafer ett enskilt lagavsnitt får bidra med. Avsnitten är

@@ -78,7 +78,7 @@ def ratta_flervalsfraga(fraga: Flervalsfraga, valt_index: int) -> MCResultat:
 
 def _nyckel(ref: Lagrumsref) -> tuple[str, str | None, str]:
     """Kanonisk jämförelsenyckel (förkortning, kapitel, paragraf)."""
-    return (ref.forkortning, ref.kapitel, ref.paragraf)
+    return (ref.forkortning, ref.kapitel, ref.nummer)
 
 
 def _nycklar_ur(text: str) -> set[tuple[str, str | None, str]]:

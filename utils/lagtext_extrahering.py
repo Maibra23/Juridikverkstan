@@ -282,9 +282,16 @@ _OMFATTNINGSDEL = re.compile(
 )
 
 
+def dela_nyckel(nyckel: str) -> tuple[str, int, str]:
+    """Dela "6:2a" i ("6", 2, "a") och "36" i ("", 36, "")."""
+    kapitel, _, nummer = nyckel.rpartition(":")
+    siffror = nummer.rstrip("abcdefghijklmnopqrstuvwxyz")
+    return kapitel, int(siffror), nummer[len(siffror) :]
+
+
 def omfattar(omfattning: str, nyckel: str) -> bool:
     """Sant om en registerpost, "ändr. 4 kap 1 a, 10 §§", rör paragrafen."""
-    kapitel, _, nummer = nyckel.rpartition(":")
+    kapitel, grund, bokstav = dela_nyckel(nyckel)
     aktuellt = ""
     for del_ in _OMFATTNINGSDEL.finditer(omfattning):
         if del_.group("kap"):
@@ -294,7 +301,15 @@ def omfattar(omfattning: str, nyckel: str) -> bool:
             continue
         fran = int(del_.group("fran"))
         till = int(del_.group("till") or fran)
-        bara_bokstav = del_.group("bokstav") and fran == till
-        if fran <= int(nummer) <= till and not bara_bokstav:
+        inom = fran <= grund <= till
+        if bokstav:
+            # Ett intervall, "1 a-1 d" eller "5-8", kan rymma bokstaven.
+            traff = inom and (
+                bool(del_.group("till"))
+                or (del_.group("bokstav") or "").strip() == bokstav
+            )
+        else:
+            traff = inom and not (del_.group("bokstav") and fran == till)
+        if traff:
             return True
     return False

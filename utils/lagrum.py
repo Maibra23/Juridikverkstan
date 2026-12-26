@@ -59,6 +59,8 @@ class Lag:
     lagen_nu_bas_url: str
     lagavsnitt: tuple[Lagavsnitt, ...]
     aliaser: tuple[str, ...] = ()
+    # Paragrafer med bokstav som finns i lagen, "6:2a" eller "5a".
+    bokstavsparagrafer: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -70,6 +72,24 @@ class Lagrumsref:
     kapitel: str | None = None
     paragraf_till: str | None = None
     ra: str = ""  # råtext som matchades i källan
+    bokstav: str | None = None  # "a" i "2 a §", som är en egen paragraf
+
+    @property
+    def nummer(self) -> str:
+        """Paragrafen utan mellanrum, "2a". Används i nycklar och ankare."""
+        return f"{self.paragraf}{self.bokstav or ''}"
+
+    @property
+    def nyckel(self) -> str:
+        """Samma form som i data/lagtext: "6:2a" eller "36"."""
+        return f"{self.kapitel}:{self.nummer}" if self.kapitel else self.nummer
+
+    @property
+    def beteckning(self) -> str:
+        """Standardformen för läsaren: "6 kap. 2 a § FB"."""
+        kapitel = f"{self.kapitel} kap. " if self.kapitel else ""
+        bokstav = f" {self.bokstav}" if self.bokstav else ""
+        return f"{kapitel}{self.paragraf}{bokstav} § {self.forkortning}"
 
 
 @dataclass(frozen=True)
@@ -101,6 +121,10 @@ class Lagrumstraff:
 _PARAGRAF_MARKOR = r"(?i:§{1,2}|par\.|paragraf(?:erna|en)?(?![a-zåäö]))"
 _KAPITEL_MARKOR = r"(?i:kap\.|kapitlet|kapitel|kap(?![a-zåäö]))"
 
+# "2 a §" är en annan paragraf än "2 §", så bokstaven måste följa med i träffen.
+# Spärren efter bokstaven hindrar att "t" i "28 till 30 §§" läses som en bokstav.
+_PARAGRAFNUMMER = r"(?P<paragraf>\d+)\s*(?:(?P<bokstav>[a-z])(?![a-zåäö])\s*)?"
+
 # Fångar svenska lagrumshänvisningar:
 #   "36 § AvtL", "3 kap. 1 § SkL", "7 kap 1 § ÄktB", "28 till 30 §§ AvtL"
 #   "3 paragrafen SkbrL", "3 kapitlet 1 paragrafen skadeståndslagen"
@@ -110,8 +134,8 @@ _KAPITEL_MARKOR = r"(?i:kap\.|kapitlet|kapitel|kap(?![a-zåäö]))"
 # validera_lagrum.
 LAGRUM_PATTERN = re.compile(
     r"(?:(?P<kapitel>\d+)\s*" + _KAPITEL_MARKOR + r"\s*)?"
-    r"(?P<paragraf>\d+)\s*[a-z]?\s*"
-    r"(?:(?:till|\u2013|-)\s*(?P<paragraf_till>\d+)\s*)?"
+    + _PARAGRAFNUMMER
+    + r"(?:(?:till|\u2013|-)\s*(?P<paragraf_till>\d+)\s*)?"
     + _PARAGRAF_MARKOR + r"\s*"
     r"(?P<forkortning>[A-Za-zÅÄÖåäö]+)"
 )
@@ -124,8 +148,8 @@ LAGRUM_PATTERN = re.compile(
 LAGRUM_PATTERN_OMVAND = re.compile(
     r"(?P<forkortning>[A-Za-zÅÄÖåäö]+)\s+"
     r"(?:(?P<kapitel>\d+)\s*" + _KAPITEL_MARKOR + r"\s*)?"
-    r"(?P<paragraf>\d+)\s*[a-z]?\s*"
-    r"(?:(?:till|\u2013|-)\s*(?P<paragraf_till>\d+)\s*)?"
+    + _PARAGRAFNUMMER
+    + r"(?:(?:till|\u2013|-)\s*(?P<paragraf_till>\d+)\s*)?"
     + _PARAGRAF_MARKOR
 )
 
@@ -167,6 +191,13 @@ def _validera_ra_lag(rad: dict) -> Lag:
             )
         )
 
+    bokstavsparagrafer = rad.get("bokstavsparagrafer", [])
+    for nyckel in bokstavsparagrafer:
+        if not re.fullmatch(r"(?:\d+:)?\d+[a-z]", nyckel):
+            raise ValueError(
+                f"Ogiltig bokstavsparagraf i {rad['forkortning']}: {nyckel!r}"
+            )
+
     ra_aliaser = rad.get("aliaser", [])
     if not isinstance(ra_aliaser, list):
         raise ValueError(
@@ -186,6 +217,7 @@ def _validera_ra_lag(rad: dict) -> Lag:
         lagen_nu_bas_url=rad["lagen_nu_bas_url"],
         lagavsnitt=tuple(avsnitt),
         aliaser=tuple(ra_aliaser),
+        bokstavsparagrafer=frozenset(bokstavsparagrafer),
     )
 
 
@@ -262,6 +294,7 @@ def _ref_fran_match(m: re.Match[str]) -> Lagrumsref:
         kapitel=m.group("kapitel"),
         paragraf_till=m.group("paragraf_till"),
         ra=m.group(0).strip(),
+        bokstav=m.group("bokstav"),
     )
 
 
@@ -330,6 +363,11 @@ def _matchande_avsnitt(lag: Lag, ref: Lagrumsref) -> Lagavsnitt | None:
     if not lag.kapitelindelad and ref.kapitel is not None:
         return None
 
+    # Avsnitten anger bara nummer. En bokstavsparagraf måste därför stå i
+    # registrets lista, annars skulle "32 a § AvtL" godkännas som "32 § AvtL".
+    if ref.bokstav and ref.nyckel not in lag.bokstavsparagrafer:
+        return None
+
     for avsnitt in lag.lagavsnitt:
         if lag.kapitelindelad:
             if ref.kapitel is None or avsnitt.kapitel != ref.kapitel:
@@ -365,8 +403,8 @@ def lagen_nu_url(ref: Lagrumsref | str) -> str | None:
     if lag.kapitelindelad:
         if parsad.kapitel is None:
             return lag.lagen_nu_bas_url
-        return f"{lag.lagen_nu_bas_url}#K{parsad.kapitel}P{parsad.paragraf}"
-    return f"{lag.lagen_nu_bas_url}#P{parsad.paragraf}"
+        return f"{lag.lagen_nu_bas_url}#K{parsad.kapitel}P{parsad.nummer}"
+    return f"{lag.lagen_nu_bas_url}#P{parsad.nummer}"
 
 
 # --- Helhetsrapport ---------------------------------------------------------
