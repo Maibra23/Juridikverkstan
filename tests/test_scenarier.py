@@ -37,7 +37,7 @@ def test_avtalsratt_laddas(avtalsratt):
 
 
 def test_avtalsratt_har_forvantat_antal_ovningar(avtalsratt):
-    assert len(avtalsratt.case) == 2
+    assert len(avtalsratt.case) == 3
     assert len(avtalsratt.flervalsfragor) == 8
     assert len(avtalsratt.lagrumsjakt) == 4
 

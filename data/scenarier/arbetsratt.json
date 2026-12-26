@@ -28,6 +28,66 @@
         ],
         "slutsats": "Avskedandet saknar laga grund: fyra sena ankomster utan tidigare tillsägelse är inte ett grovt åsidosättande, och inte heller sakliga skäl för uppsägning har visats. Jonas kan angripa avskedandet och kräva skadestånd. Alternativt: hade arbetsgivaren först varnat Jonas, prövat omplacering och misskötsamheten ändå fortsatt, hade en uppsägning av personliga skäl kunnat vara sakligt grundad."
       }
+    },
+    {
+      "id": "arb-case-2",
+      "rubrik": "Snickaren med högst lön",
+      "svarighetsgrad": "avancerad",
+      "uppskattad_tid_min": 20,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Eks Möbelverkstad AB får färre beställningar och måste säga upp en av sina fyra snickare. Alla har samma arbetsuppgifter på samma arbetsplats. Ali har varit anställd i tolv år, Bea i sju, Carl i tre och Disa i ett år. Det finns inget annat ledigt arbete och inget kollektivavtal. Ägaren undantar Disa från turordningen, eftersom bara hon kan sköta den nya maskinen. Sedan säger ägaren upp Ali, eftersom han har högst lön. Ali kräver att uppsägningen ogiltigförklaras.",
+      "facit": {
+        "rattsfraga": "Fick bolaget säga upp Ali, och vad kan han i så fall kräva?",
+        "lagrum": [
+          "22 § LAS",
+          "7 § LAS",
+          "34 § LAS",
+          "38 § LAS",
+          "25 § LAS"
+        ],
+        "tillampningspunkter": [
+          "En uppsägning kräver sakliga skäl. Arbetsbrist är ett sådant skäl, och det finns inget annat arbete att erbjuda (7 § LAS). Bolaget fick alltså säga upp någon.",
+          "Vem det blir styrs av turordningsreglerna. Arbetsgivaren får först undanta högst tre arbetstagare som den bedömer är av särskild betydelse (22 § LAS). Att undanta Disa är tillåtet.",
+          "Bland dem som är kvar har den med längre anställningstid företräde. Ordningen är Ali, Bea och sedan Carl (22 § LAS). Carl har kortast tid och skulle ha sagts upp. Lönen har ingen betydelse för turordningen.",
+          "En uppsägning utan sakliga skäl ska ogiltigförklaras på arbetstagarens begäran, men inte om den angrips endast därför att den strider mot turordningen (34 § LAS). Det är just det som är felet här.",
+          "Ali kan i stället kräva skadestånd. Det kan omfatta både ekonomisk förlust och ersättning för den kränkning som lagbrottet innebär (38 § LAS).",
+          "Ali har arbetat mer än tolv månader under de senaste tre åren och har därför också företrädesrätt till återanställning. Den gäller från uppsägningen och till dess nio månader har gått från att anställningen upphörde, om han har tillräckliga kvalifikationer (25 § LAS)."
+        ],
+        "slutsats": "Nej. Bolaget fick säga upp en snickare på grund av arbetsbrist, men enligt 22 § LAS borde det ha varit Carl och inte Ali. Uppsägningen blir ändå inte ogiltig, eftersom felet bara gäller turordningen (34 § LAS). Ali kan däremot få skadestånd enligt 38 § LAS och har företrädesrätt till återanställning enligt 25 § LAS."
+      }
+    },
+    {
+      "id": "arb-case-3",
+      "rubrik": "Provanställd i åtta månader",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Maja börjar som receptionist på Hotell Viken AB den 1 februari 2026. I avtalet står att hon är provanställd i åtta månader, till och med den 30 september. Båda har skrivit under. Maja sköter sitt arbete utan anmärkningar. Den 25 september säger chefen att hon inte får fortsätta efter månadens slut. Maja menar att en provanställning inte får vara så lång. Chefen svarar att hon har godkänt tiden genom att skriva under. Hotellet har inget kollektivavtal.",
+      "facit": {
+        "rattsfraga": "Var tidsbegränsningen tillåten, och vad kan Maja kräva?",
+        "lagrum": [
+          "6 § LAS",
+          "4 § LAS",
+          "36 § LAS",
+          "40 § LAS"
+        ],
+        "tillampningspunkter": [
+          "Huvudregeln är att en anställning gäller tills vidare. Tidsbegränsning är bara tillåten i de fall som lagen anger (4 § LAS).",
+          "Provanställning är ett sådant fall, men prövotiden får vara högst sex månader (6 § LAS). Åtta månader är för långt. Den längsta tillåtna tiden tog slut den 31 juli.",
+          "Att Maja skrev under ändrar inte gränsen. Lagen låter den arbetstagare som har fått en otillåten tidsbegränsning vända sig till domstol trots avtalet (4 § och 36 § LAS).",
+          "Beskedet kom den 25 september. Vill arbetsgivaren inte att anställningen ska fortsätta ska besked lämnas senast när prövotiden går ut, annars övergår den i en tillsvidareanställning (6 § LAS). När sex månader hade gått fanns inget besked. Det talar också för Majas sak.",
+          "Maja måste hålla tiderna. Hon ska underrätta arbetsgivaren senast en månad efter anställningstidens utgång, alltså senast den 30 oktober 2026 (40 § LAS). Därefter finns en kort tid för att väcka talan."
+        ],
+        "slutsats": "Tidsbegränsningen var inte tillåten, eftersom en provanställning får vara högst sex månader enligt 6 § LAS. På Majas begäran ska domstolen förklara att anställningen gäller tills vidare enligt 36 § LAS. Hon måste underrätta hotellet i tid enligt 40 § LAS, annars riskerar hon att förlora möjligheten."
+      }
     }
   ],
   "flervalsfragor": [

@@ -26,6 +26,64 @@
         ],
         "slutsats": "Grossisten kan kräva Lina personligen på hela skulden; hon får därefter regressvis kräva Omar på hans andel. Alternativt: hade verksamheten drivits i aktiebolagsform hade Lina som aktieägare inte svarat personligen, om inte särskilda ansvarsgenombrotts- eller företrädaransvarsregler aktualiserats."
       }
+    },
+    {
+      "id": "ass-case-2",
+      "rubrik": "Vd:n som köpte för mycket",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Altanbolaget AB bygger altaner och har tio anställda. Bolagets vd Mikael sköter den dagliga driften. En dag undertecknar han för bolagets räkning ett avtal med Såg AB om att köpa en hel maskinpark för 14 miljoner kr. Det är mer än Altanbolaget säljer för på ett år. Köpet är inte bråttom. Vid mötet säger Mikael till säljaren: \"Styrelsen vet inget om det här än, men det löser sig.\" När styrelsen får veta vad som har hänt vägrar den att betala. Såg AB svarar att en vd alltid får binda sitt bolag.",
+      "facit": {
+        "rattsfraga": "Är Altanbolaget AB bundet av avtalet som Mikael undertecknade?",
+        "lagrum": [
+          "8 kap. 42 § ABL",
+          "8 kap. 29 § ABL",
+          "8 kap. 36 § ABL",
+          "8 kap. 35 § ABL"
+        ],
+        "tillampningspunkter": [
+          "Det är styrelsen som företräder bolaget (8 kap. 35 § ABL). En vd får göra det när det gäller uppgifter som han eller hon får sköta (8 kap. 36 § ABL). Såg AB har alltså fel när bolaget säger alltid.",
+          "En vd ska sköta den löpande förvaltningen (8 kap. 29 § ABL). Ett köp som är större än bolagets försäljning på ett år är av stor betydelse och hör inte dit.",
+          "En vd får vidta en sådan åtgärd utan styrelsens bemyndigande om det skulle vara till väsentlig olägenhet att vänta på styrelsen (8 kap. 29 § ABL). Köpet var inte bråttom, så undantaget passar inte. Mikael överskred sin behörighet.",
+          "Det räcker inte för att bolaget ska slippa avtalet. Bolaget måste också visa att motparten insåg eller borde ha insett överskridandet (8 kap. 42 § ABL).",
+          "Mikael sade rakt ut att styrelsen inte kände till köpet, och beloppet var mycket stort för ett litet bolag. Båda uppgifterna talar för att Såg AB åtminstone borde ha insett problemet."
+        ],
+        "slutsats": "Troligen nej. Mikael överskred sin behörighet enligt 8 kap. 29 § ABL. Avtalet gäller inte mot bolaget om bolaget visar att Såg AB insåg eller borde ha insett det, enligt 8 kap. 42 § ABL. Mikaels uttalande och köpets storlek är starka skäl för det. Kan bolaget inte bevisa vad som sades på mötet blir utgången mer osäker."
+      }
+    },
+    {
+      "id": "ass-case-3",
+      "rubrik": "Kajakerna före registreringen",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Sanna och Jakob ska starta Kajakpunkten AB. De är bolagets enda stiftare och undertecknar stiftelseurkunden den 3 mars 2026. Den 10 mars beställer de tillsammans kajaker för 200 000 kr i bolagets namn. Säljaren levererar samma vecka. Beställningen nämns inte i stiftelseurkunden. Den 2 april registreras bolaget. Fakturan är fortfarande obetald, och den 15 april kräver säljaren att Sanna och Jakob betalar personligen. Säljaren menar att de ansvarar för allt som de beställde innan bolaget fanns i registret.",
+      "facit": {
+        "rattsfraga": "Vem ansvarar för betalningen av kajakerna, före och efter registreringen?",
+        "lagrum": [
+          "2 kap. 26 § ABL",
+          "2 kap. 25 § ABL",
+          "2 kap. 4 § ABL",
+          "1 kap. 3 § ABL"
+        ],
+        "tillampningspunkter": [
+          "Den 10 mars var bolaget inte registrerat. Det kunde då inte åta sig några skyldigheter (2 kap. 25 § ABL).",
+          "Någon måste ändå ansvara för beställningen. De som har deltagit i en åtgärd i bolagets namn före registreringen svarar solidariskt för den (2 kap. 26 § ABL). Fram till den 2 april kunde säljaren alltså kräva Sanna och Jakob personligen.",
+          "Vid registreringen övergår ansvaret på bolaget om förpliktelsen följer av stiftelseurkunden eller har kommit till efter att bolaget bildades (2 kap. 26 § ABL). Beställningen står inte i urkunden, så det är den andra möjligheten som ska prövas.",
+          "Skilj på att bilda och att registrera. Bolaget anses bildat när alla stiftare har undertecknat stiftelseurkunden (2 kap. 4 § ABL). Det skedde den 3 mars, och beställningen gjordes en vecka senare.",
+          "Ansvaret gick alltså över på bolaget den 2 april. Därefter gäller huvudregeln att aktieägare inte ansvarar personligen för bolagets förpliktelser (1 kap. 3 § ABL)."
+        ],
+        "slutsats": "Före registreringen svarade Sanna och Jakob solidariskt enligt 2 kap. 26 § ABL. När bolaget registrerades den 2 april övergick ansvaret på Kajakpunkten AB, eftersom beställningen gjordes efter att bolaget hade bildats. Säljaren ska därför rikta sitt krav den 15 april mot bolaget. Hade de beställt kajakerna före den 3 mars, utan att det framgick av stiftelseurkunden, hade ansvaret stannat hos dem."
+      }
     }
   ],
   "flervalsfragor": [

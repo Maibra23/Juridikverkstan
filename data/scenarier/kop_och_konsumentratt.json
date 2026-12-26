@@ -28,6 +28,67 @@
         ],
         "slutsats": "Butikens villkor är utan verkan mot Amina eftersom konsumentköplagen är tvingande till hennes förmån. Hon har reklamerat i tid och kan i första hand kräva avhjälpande eller omleverans, och vid utebliven rättelse prisavdrag eller hävning. Alternativt: hade köpet skett mellan två näringsidkare hade den dispositiva köplagen gällt och villkoren i utgångspunkten stått sig."
       }
+    },
+    {
+      "id": "kop-case-2",
+      "rubrik": "Elcykeln i befintligt skick",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Farid säljer sin begagnade elcykel till Malin för 9 000 kr. Båda är privatpersoner. I annonsen skriver Farid att batteriet byttes 2025, och det är därför Malin väljer just den cykeln. I avtalet står att cykeln säljs i befintligt skick. Malin provcyklar och ser en stor buckla på framskärmen. Tre veckor senare tar batteriet slut efter två kilometer. En verkstad konstaterar att det är originalbatteriet från 2018. Malin hör av sig till Farid samma dag och vill ha avdrag på priset för både batteriet och bucklan. Farid vägrar att byta batteriet.",
+      "facit": {
+        "rattsfraga": "Kan Malin kräva prisavdrag trots att cykeln såldes i befintligt skick?",
+        "lagrum": [
+          "19 § KöpL",
+          "20 § KöpL",
+          "32 § KöpL",
+          "37 § KöpL",
+          "1 kap. 1 § KKöpL"
+        ],
+        "tillampningspunkter": [
+          "Välj rätt lag först. Konsumentköplagen kräver att säljaren är näringsidkare (1 kap. 1 § KKöpL). Farid är privatperson, så köplagen gäller.",
+          "Ett förbehåll om befintligt skick skyddar inte säljaren om varan avviker från uppgifter som han har lämnat före köpet och som kan antas ha inverkat på köpet (19 § KöpL). Farid skrev att batteriet var bytt, uppgiften var fel och den avgjorde Malins val. Batteriet är alltså ett fel.",
+          "Bucklan såg Malin före köpet. Köparen får inte åberopa det som hon måste antas ha känt till (20 § KöpL). Bucklan ger därför inget avdrag.",
+          "Köparen ska meddela säljaren inom skälig tid efter att hon märkt eller borde ha märkt felet (32 § KöpL). Malin hörde av sig samma dag som verkstaden förklarade problemet.",
+          "Farid vägrar att avhjälpa felet. Då får köparen kräva prisavdrag, eller häva köpet om förutsättningarna för hävning är uppfyllda (37 § KöpL)."
+        ],
+        "slutsats": "Ja, för batteriet men inte för bucklan. Batteriet är ett fel enligt 19 § KöpL trots förbehållet, och Malin reklamerade i tid. Hon får kräva prisavdrag enligt 37 § KöpL. Bucklan kände hon till, och den kan hon inte åberopa enligt 20 § KöpL. Avdragets storlek beror på hur mycket mindre cykeln var värd med det gamla batteriet, och det går inte att räkna ut från texten."
+      }
+    },
+    {
+      "id": "kop-case-3",
+      "rubrik": "Klockan som inte tålde vatten",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Sportbutiken Fjäll AB säljer en träningsklocka på sin webbplats. I annonsen står: \"Vattentät till 50 meter. Perfekt för simning.\" Enligt tillverkaren tål klockan bara regn, och det vet Fjäll AB. Ellen simmar varje vecka. Hon läser annonsen och köper klockan för 2 500 kr för eget bruk. Klockan slutar fungera första gången hon simmar, och hon hör av sig till butiken nästa dag. Butiken svarar att annonsen bara är reklam och att Ellen borde ha läst tillverkarens manual. Annonsen ligger kvar.",
+      "facit": {
+        "rattsfraga": "Är klockan felaktig, och är annonsen tillåten?",
+        "lagrum": [
+          "4 kap. 2 § KKöpL",
+          "5 kap. 1 § KKöpL",
+          "10 § MFL",
+          "8 § MFL",
+          "23 § MFL"
+        ],
+        "tillampningspunkter": [
+          "Dela upp fallet. Den ena frågan gäller vad Ellen kan kräva av butiken. Den andra gäller om butiken får marknadsföra klockan på det här sättet.",
+          "Ellen är konsument och Fjäll AB är näringsidkare. Varan ska stämma överens med de uppgifter om dess egenskaper som säljaren har lämnat vid marknadsföringen (4 kap. 2 § KKöpL). Klockan tålde inte simning och är därför felaktig. Att det bara är reklam är ingen ursäkt.",
+          "Vid fel får konsumenten bland annat kräva avhjälpande, omleverans eller prisavdrag, eller häva köpet, enligt de närmare villkoren i kapitlet (5 kap. 1 § KKöpL).",
+          "En näringsidkare får inte använda felaktiga påståenden om till exempel produktens kvalitet och andra utmärkande egenskaper (10 § MFL). Påståendet om 50 meter är fel, och butiken vet om det.",
+          "Vilseledande marknadsföring är otillbörlig om den sannolikt påverkar mottagarens förmåga att fatta ett välgrundat affärsbeslut (8 § MFL). För den som vill simma med klockan är uppgiften avgörande.",
+          "Otillbörlig marknadsföring får förbjudas (23 § MFL). Förbudet riktar sig framåt och ger inte Ellen pengarna tillbaka."
+        ],
+        "slutsats": "Klockan är felaktig enligt 4 kap. 2 § KKöpL, och Ellen får använda påföljderna i 5 kap. 1 § KKöpL. Annonsen är vilseledande enligt 10 § MFL och otillbörlig enligt 8 § MFL. Butiken får därför förbjudas att fortsätta med den enligt 23 § MFL. De två lagarna löser olika problem. Konsumentköplagen hjälper Ellen, och marknadsföringslagen skyddar alla som läser annonsen."
+      }
     }
   ],
   "flervalsfragor": [

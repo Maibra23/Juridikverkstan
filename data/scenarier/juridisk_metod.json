@@ -25,6 +25,62 @@
         ],
         "slutsats": "Friskrivningen gäller i utgångspunkten, eftersom köplagen är dispositiv och parterna har avtalat om annat (3 § KöpL). Alternativt: en långtgående friskrivning kan angripas med avtalsrättsliga ogiltighetsregler och jämkningsregler, men det är en annan rättsfråga än den rena metodfrågan om normernas inbördes ordning."
       }
+    },
+    {
+      "id": "jm-case-2",
+      "rubrik": "Föreningens egen straffregel",
+      "svarighetsgrad": "grund",
+      "uppskattad_tid_min": 12,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Bostadsrättsföreningen Linden har egna ordningsregler. Där står att den som grillar på sin balkong \"begår ett brott och döms till böter på 1 000 kr\". Leila känner till regeln men grillar ändå på balkongen en sommarkväll. Ingen skadas och inget går sönder. Det finns ingen lag eller annan författning som förbjuder grillningen. Föreningens ordförande anmäler Leila till polisen och hänvisar till ordningsreglerna. Leila undrar om en förening verkligen kan bestämma vad som är ett brott.",
+      "facit": {
+        "rattsfraga": "Kan Leila dömas för brott med stöd av föreningens ordningsregler?",
+        "lagrum": [
+          "1 kap. 1 § BrB",
+          "1 kap. 2 § BrB"
+        ],
+        "tillampningspunkter": [
+          "Fråga först vilken sorts källa regeln finns i. Ordningsreglerna är skrivna av en förening. De är varken lag eller annan författning.",
+          "Ett brott är en gärning som är beskriven i brottsbalken eller i någon annan lag eller författning, och som det finns ett föreskrivet straff för (1 kap. 1 § BrB). Föreningens regler hör inte dit, även om de använder orden brott och böter.",
+          "Enligt texten finns ingen lag eller annan författning som förbjuder grillningen. Då saknas den beskrivning som krävs.",
+          "Leila grillade med flit, men det räcker inte. Kravet på uppsåt (1 kap. 2 § BrB) blir aktuellt först när gärningen är beskriven som ett brott.",
+          "Metoden är densamma i alla brottmål. Leta först upp lagregeln, och pröva sedan om gärningen passar in i den."
+        ],
+        "slutsats": "Nej. Enligt 1 kap. 1 § BrB krävs att gärningen är beskriven i lag eller annan författning och att straff är föreskrivet där. En förenings ordningsregler räcker inte. Det betyder inte att reglerna saknar all betydelse. Vad de kan få för följder mellan Leila och föreningen är en annan fråga än om hon har begått ett brott."
+      }
+    },
+    {
+      "id": "jm-case-3",
+      "rubrik": "Vem ska visa vad?",
+      "svarighetsgrad": "avancerad",
+      "uppskattad_tid_min": 20,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Café Kanel AB köper en espressomaskin av Kaffeteknik AB. Avtalet säger inget om ansvar för fel. Maskinen går sönder efter en vecka, och båda är överens om att den var felaktig redan vid leveransen. Kaffeteknik lagar den gratis. Caféet hade först betalat en tekniker 3 000 kr för att hitta felet och kräver ersättning för den kostnaden. Kvittot finns kvar. Kaffeteknik säger att felet beror på ett oförutsebart hinder hos tillverkaren, men lämnar inget underlag. Bolaget menar att caféet måste bevisa att det inte fanns något hinder.",
+      "facit": {
+        "rattsfraga": "Vem ska bevisa att det fanns ett hinder, och ska caféet få ersättning för teknikern?",
+        "lagrum": [
+          "40 § KöpL",
+          "27 § KöpL",
+          "3 § KöpL",
+          "35 kap. 1 § RB"
+        ],
+        "tillampningspunkter": [
+          "Avtalet säger inget om ansvar för fel. Då gäller köplagens regler (3 § KöpL).",
+          "Läs ordalydelsen noga. Köparen har rätt till ersättning för skada genom att varan är felaktig, \"om inte säljaren visar\" att det fanns ett hinder (40 § KöpL). Orden lägger bevisbördan på säljaren, inte på köparen.",
+          "Följ sedan hänvisningen. Hindret ska ligga utanför säljarens kontroll, och säljaren ska inte skäligen ha kunnat räkna med det eller undvika följderna. Beror det på en leverantör måste även leverantören vara fri enligt samma krav (27 § KöpL).",
+          "Rätten avgör vad som är bevisat efter en samvetsgrann prövning av allt som har kommit fram (35 kap. 1 § RB). Kaffeteknik har bara påstått ett hinder. Ett påstående utan underlag räcker knappast när motparten inte håller med.",
+          "Caféet ska i sin tur visa sin skada. Kvittot visar kostnaden, och den uppstod för att maskinen var felaktig. Paragrafen undantar viss indirekt förlust (40 § andra stycket KöpL). Caféet kräver inte ersättning för utebliven försäljning, så undantaget bör inte bli aktuellt."
+        ],
+        "slutsats": "Det är Kaffeteknik som ska visa att det fanns ett hinder. Det framgår av orden \"om inte säljaren visar\" i 40 § KöpL. Bolaget har inte lagt fram någon bevisning, och därför talar det mesta för att caféet får ersättning för teknikern, 3 000 kr. Fallet visar att en lagtext ofta säger vem som har bevisbördan, om man läser den ord för ord."
+      }
     }
   ],
   "flervalsfragor": [

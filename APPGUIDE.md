@@ -144,7 +144,7 @@ Tretton av de arton sidorna är skal på 15 till 22 rader som bara anropar
 | `11_Kunskapsutmaning` | `utils/generator` + `modulvy.rendera_case_ovning` | LLM + `data/scenarier` |
 | `16_Rattskartan` | `utils/rattssystem_graf`, `utils/taxonomi_ui` | `data/rattssystem.json`, `data/nyckelbegrepp.json` |
 
-**Innehållsvolym:** 13 scenariofiler, 23 rättsfall, 94 quizfrågor,
+**Innehållsvolym:** 13 scenariofiler, 40 rättsfall, 94 quizfrågor,
 47 lagrumsjakter, 63 nyckelbegrepp, 22 lagar i registret.
 
 ---
@@ -155,19 +155,19 @@ Alla tretton ser likadana ut och beter sig likadant. Bara innehållet skiljer.
 
 | Sida | Modul | Rättsfall | Quiz | Lagrumsjakt |
 |---|---|---|---|---|
-| `1_Juridisk_metod` | Kap. 1: Juridisk metod | 1 | 6 | 3 |
+| `1_Juridisk_metod` | Kap. 1: Juridisk metod | 3 | 6 | 3 |
 | `17_Forvaltningsratt` | Kap. 4: Förvaltningsrätt | 4 | 8 | 4 |
-| `12_Personratt` | Kap. 5: Personrätt | 2 | 8 | 4 |
-| `13_Allman_formogenhetsratt` | Kap. 6: Allmän förmögenhetsrätt | 2 | 8 | 4 |
-| `2_Avtalsratt` | Kap. 7: Avtalsrätt | 2 | 8 | 4 |
-| `3_Kop_och_konsumentratt` | Kap. 8: Köprätt | 1 | 6 | 3 |
-| `14_Fastighetsratt` | Kap. 9: Fastighetsrätt | 2 | 8 | 4 |
-| `4_Skadestandsratt` | Kap. 10: Skadeståndsrätt | 2 | 8 | 4 |
-| `5_Arbetsratt` | Kap. 11: Arbetsrätt | 1 | 6 | 3 |
-| `6_Associationsratt` | Kap. 12: Associationsrätt | 1 | 6 | 3 |
-| `15_Fordringsratt` | Kap. 15 till 17: Fordringsrätt | 2 | 8 | 4 |
-| `7_Familje_och_arvsratt` | Kap. 18 till 21: Familj och arv | 2 | 8 | 4 |
-| `8_Straff_och_processratt` | Kap. 22: Straffrätt | 1 | 6 | 3 |
+| `12_Personratt` | Kap. 5: Personrätt | 3 | 8 | 4 |
+| `13_Allman_formogenhetsratt` | Kap. 6: Allmän förmögenhetsrätt | 3 | 8 | 4 |
+| `2_Avtalsratt` | Kap. 7: Avtalsrätt | 3 | 8 | 4 |
+| `3_Kop_och_konsumentratt` | Kap. 8: Köprätt | 3 | 6 | 3 |
+| `14_Fastighetsratt` | Kap. 9: Fastighetsrätt | 3 | 8 | 4 |
+| `4_Skadestandsratt` | Kap. 10: Skadeståndsrätt | 3 | 8 | 4 |
+| `5_Arbetsratt` | Kap. 11: Arbetsrätt | 3 | 6 | 3 |
+| `6_Associationsratt` | Kap. 12: Associationsrätt | 3 | 6 | 3 |
+| `15_Fordringsratt` | Kap. 15 till 17: Fordringsrätt | 3 | 8 | 4 |
+| `7_Familje_och_arvsratt` | Kap. 18 till 21: Familj och arv | 3 | 8 | 4 |
+| `8_Straff_och_processratt` | Kap. 22: Straffrätt | 3 | 6 | 3 |
 
 ### Vad du ser
 
@@ -565,7 +565,7 @@ påhittat kapitel gick alltså rakt igenom garden.
 
 ### Lagtextkorpusen, vad modellen läser i stället för att minnas
 
-`data/lagtext/` innehåller **1 054 paragrafer ur 22 lagar**, hämtade med
+`data/lagtext/` innehåller **1 186 paragrafer ur 22 lagar**, hämtade med
 `scripts/hamta_lagtext.py`. Endast författningstext, som är undantagen
 upphovsrätt enligt 9 § upphovsrättslagen. lagen.nu:s egna kommentarer hämtas
 aldrig, de är författade verk, och appen ska lära studenten läsa lagtext.

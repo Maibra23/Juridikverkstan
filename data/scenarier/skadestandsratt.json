@@ -41,6 +41,37 @@
         ],
         "slutsats": "Eftersom skadan är en ren förmögenhetsskada som inte vållats genom brott är utgångspunkten att Karl inte är skadeståndsskyldig enligt 2 kap. 2 § SkL. Skulle ansvar ändå anses föreligga på annan grund kan beloppet jämkas för Lisas medvållande enligt 6 kap. 1 § SkL."
       }
+    },
+    {
+      "id": "ska-case-3",
+      "rubrik": "Stenarna mot växthuset",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Leo är 14 år och bor med sin mamma Sofia, som har ensam vårdnad om honom. En kväll kastar Leo med flit stenar mot grannen Birgittas växthus. Sex rutor går sönder, och Birgitta betalar 9 000 kr för nya. Polisen bedömer det Leo gjorde som skadegörelse, alltså ett brott. Sofia säger att ett barn aldrig kan bli skyldigt att betala skadestånd. Birgitta säger att föräldrar alltid ansvarar för allt som deras barn förstör. Det är oklart om familjens försäkring täcker skadan.",
+      "facit": {
+        "rattsfraga": "Kan Leo och Sofia bli skyldiga att ersätta Birgittas skada?",
+        "lagrum": [
+          "2 kap. 4 § SkL",
+          "2 kap. 1 § SkL",
+          "3 kap. 5 § SkL",
+          "5 kap. 7 § SkL",
+          "6 kap. 4 § SkL"
+        ],
+        "tillampningspunkter": [
+          "Leo har med flit orsakat en sakskada. Grundregeln är att den som gör det ska ersätta skadan (2 kap. 1 § SkL).",
+          "Leo är under arton år. Då ska han ersätta skadan i den utsträckning det är skäligt med hänsyn till bland annat ålder och utveckling, handlingens beskaffenhet, ansvarsförsäkring och ekonomi (2 kap. 4 § SkL). Sofia har alltså fel. Ett barn kan bli ansvarigt, men beloppet kan bli lägre.",
+          "Att Leo är 14 år och kastade med flit talar för ansvar. En oklar försäkring och ett barns svaga ekonomi kan tala för ett lägre belopp.",
+          "En förälder med vårdnad ska ersätta sakskada som barnet vållar genom brott (3 kap. 5 § SkL). Sofia har vårdnaden och skadegörelse är ett brott. Birgitta har ändå fel när hon säger att föräldrar alltid ansvarar för allt.",
+          "Förälderns ansvar har ett tak på en tredjedel av prisbasbeloppet för varje skadehändelse (3 kap. 5 § SkL). Kontrollera beloppet för det år då skadan skedde.",
+          "Ersättningen för sakskada omfattar bland annat reparationskostnaden (5 kap. 7 § SkL), här 9 000 kr. Är flera ansvariga för samma skada svarar de solidariskt (6 kap. 4 § SkL)."
+        ],
+        "slutsats": "Ja, båda kan bli ersättningsskyldiga. Leo ansvarar enligt 2 kap. 4 § SkL i den utsträckning det är skäligt. Sofia ansvarar enligt 3 kap. 5 § SkL eftersom skadan vållades genom brott, men bara upp till taket. I den del båda är ansvariga får Birgitta kräva vem hon vill av dem enligt 6 kap. 4 § SkL. Exakt hur mycket Leo ska betala går inte att säga säkert, eftersom det är en skälighetsbedömning."
+      }
     }
   ],
   "flervalsfragor": [

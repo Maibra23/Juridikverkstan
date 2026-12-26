@@ -37,7 +37,7 @@ Innehållet i siffror:
 |---|---|
 | Övningsmoduler | 13 |
 | Lagar i registret | 22 |
-| Rättsfall med facit | 23 |
+| Rättsfall med facit | 40 |
 | Flervalsfrågor | 94 |
 | Uppgifter i lagrumsjakten | 47 |
 | Nyckelbegrepp | 63 |
@@ -162,7 +162,7 @@ Vill du bidra med kod:
 3. Kör hela kvalitetsgrinden lokalt innan du öppnar en *pull request*:
 
 ```bash
-python -m pytest -q                              # 1941 tester, 136 överhoppade
+python -m pytest -q                              # 1959 godkända, 136 överhoppade
 python -m ruff check .                           # lint
 python -m mypy --ignore-missing-imports utils    # typkontroll
 node --test tests/js/                            # grafens skiktlogik

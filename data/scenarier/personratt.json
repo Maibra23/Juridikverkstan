@@ -53,6 +53,35 @@
         ],
         "slutsats": "Dokumentet är ingen giltig framtidsfullmakt, eftersom kravet i 4 § LFF på undertecknande i två vittnens samtidiga närvaro inte är uppfyllt. Lena kan därför inte grunda någon behörighet mot banken på handlingen. Vägen framåt är i stället att ansöka om god man för Astrid enligt 11 kap. 4 § FB. Att formfelet var oavsiktligt och att Astrids vilja är känd förändrar inte bedömningen, eftersom formkravet är just avsett att säkra bevisning om viljan."
       }
+    },
+    {
+      "id": "per-case-3",
+      "rubrik": "Förvaltaren och tv:n",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Sven är 58 år och lever på sjukersättning. Tingsrätten har beslutat att han ska ha förvaltare i alla ekonomiska angelägenheter, och Karin är hans förvaltare. Sven går ensam till en butik och köper en tv för 14 000 kr på avbetalning. Han berättar inte om förvaltarskapet, och butiken frågar inte. Några dagar senare får Karin veta vad som har hänt och säger att hon inte godkänner köpet. Tv:n står oöppnad hemma hos Sven. Butiken kräver betalt och säger att Sven är myndig och har skrivit under.",
+      "facit": {
+        "rattsfraga": "Är Sven bunden av köpet, och vad ska hända med tv:n?",
+        "lagrum": [
+          "11 kap. 10 § FB",
+          "11 kap. 9 § FB",
+          "11 kap. 8 § FB",
+          "9 kap. 7 § FB"
+        ],
+        "tillampningspunkter": [
+          "Förvaltaren råder ensam över den enskildes egendom inom ramen för uppdraget (11 kap. 9 § FB). Uppdraget omfattar Svens ekonomi, och ett köp på avbetalning hör dit.",
+          "Sven får ändå vissa saker göra själv, till exempel förfoga över det han har tjänat genom eget arbete efter beslutet (11 kap. 8 § FB). Han lever på sjukersättning, så undantaget passar inte.",
+          "Med Karins samtycke hade Sven kunnat köpa tv:n själv. Hon har inte samtyckt. Då gäller samma regler som när en underårig har ingått ett avtal utan samtycke (11 kap. 10 § FB).",
+          "Avtalet blir därför inte gällande, och var och en ska lämna tillbaka det som den har fått (9 kap. 7 § FB). Tv:n finns kvar och kan lämnas tillbaka.",
+          "Butikens invändning att Sven är myndig hjälper inte. Det avgörande är att angelägenheten omfattas av förvaltaruppdraget."
+        ],
+        "slutsats": "Nej. Köpet omfattas av förvaltaruppdraget och Karin har inte samtyckt. Sven är därför inte bunden enligt 11 kap. 10 § FB. Enligt 9 kap. 7 § FB ska Sven lämna tillbaka tv:n, och butiken ska betala tillbaka det den eventuellt har fått. Svaret hade blivit ett annat om Karin hade godkänt köpet."
+      }
     }
   ],
   "flervalsfragor": [

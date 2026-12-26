@@ -51,6 +51,34 @@
         ],
         "slutsats": "Fordran är preskriberad. Eftersom Rolf är konsument gäller treårig preskription enligt 2 § PreskL. Påminnelsen i september 2023 avbröt preskriptionen enligt 5 § PreskL och startade en ny treårsfrist enligt 6 § PreskL, men den löpte ut i september 2026, alltså innan kravbrevet skickades. Stomme AB kan inte längre göra fordran gällande. Hade Rolf varit näringsidkare hade tioårsregeln gällt och fordran varit fullt möjlig att driva in."
       }
+    },
+    {
+      "id": "for-case-3",
+      "rubrik": "Gåvan före konkursen",
+      "svarighetsgrad": "avancerad",
+      "uppskattad_tid_min": 20,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Tobias driver en målerifirma och kan sedan länge inte betala sina skulder. Den 10 november 2025 ger han sin vän Erik en värdefull myntsamling och lämnar över den. Den 20 februari 2026 betalar Tobias hela sin skuld till en färghandlare, 90 000 kr, trots att den förfaller först i maj. Det är nästan alla pengar han har kvar. Den 2 mars 2026 kommer en annan borgenärs konkursansökan in till tingsrätten, och Tobias försätts i konkurs. Konkursförvaltaren vill att både gåvan och betalningen ska gå åter. Erik säger att han inte visste något om skulderna.",
+      "facit": {
+        "rattsfraga": "Ska gåvan till Erik och betalningen till färghandlaren gå åter till konkursboet?",
+        "lagrum": [
+          "4 kap. 6 § KonkL",
+          "4 kap. 10 § KonkL",
+          "4 kap. 2 § KonkL"
+        ],
+        "tillampningspunkter": [
+          "Börja med fristdagen, för alla tider räknas bakåt från den. Den är dagen då konkursansökan kom in till tingsrätten, alltså den 2 mars 2026 (4 kap. 2 § KonkL).",
+          "Gåvan fullbordades den 10 november 2025. Det är mindre än sex månader före fristdagen. En sådan gåva går åter utan att något mer behöver visas (4 kap. 6 § KonkL).",
+          "Att Erik inte kände till skulderna spelar ingen roll, eftersom bestämmelsen inte frågar efter mottagarens goda tro. En värdefull samling är inte heller en sedvanlig gåva som står i rimligt förhållande till Tobias ekonomi (4 kap. 6 § KonkL).",
+          "Betalningen gjordes den 20 februari 2026, alltså senare än tre månader före fristdagen. Den gjordes i förtid och tog nästan alla pengar Tobias hade kvar. Vart och ett av de skälen räcker (4 kap. 10 § KonkL).",
+          "Betalningen kan ändå stå sig om den med hänsyn till omständigheterna är ordinär (4 kap. 10 § KonkL). Inget i texten förklarar varför skulden betalades flera månader för tidigt, så det är svårt att se den som ordinär."
+        ],
+        "slutsats": "Ja, båda ska som utgångspunkt gå åter. Gåvan går åter enligt 4 kap. 6 § KonkL eftersom den fullbordades mindre än sex månader före fristdagen. Betalningen går åter enligt 4 kap. 10 § KonkL eftersom den gjordes i förtid och försämrade ekonomin avsevärt inom tre månader. Säkrast är svaret om gåvan. För betalningen finns ett utrymme för bedömning, om färghandlaren kan peka på något som gör den ordinär."
+      }
     }
   ],
   "flervalsfragor": [

@@ -52,6 +52,34 @@
         ],
         "slutsats": "Familjen Ek kan sannolikt inte åberopa fuktskadan som fel. Lukten och missfärgningen utgjorde symtom som utvidgade undersökningsplikten enligt 4 kap. 19 § JB, och genom att varken anlita besiktningsman eller undersöka bakom panelen har de brustit i den. Utgången hade blivit en annan om inga symtom funnits, eller om säljaren lämnat en uttrycklig utfästelse om att källaren var torr, eftersom en utfästelse begränsar undersökningsplikten."
       }
+    },
+    {
+      "id": "fas-case-3",
+      "rubrik": "Villkoret som inte följde med",
+      "svarighetsgrad": "avancerad",
+      "uppskattad_tid_min": 20,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "Ida köper en villa av Lars. Det skriftliga köpekontraktet är daterat den 2 mars 2026 och uppfyller lagens formkrav. Där står att köpet går åter om Ida inte får banklån senast den 1 juni. En vecka senare lovar Lars muntligen att köpet också ska gå åter om Ida inte får sin lägenhet såld. Den 4 maj skriver båda under ett köpebrev, som även det uppfyller formkraven. Det nämner inga villkor. Den 20 maj säger banken nej till lånet, och lägenheten är fortfarande osåld. Ida vill att köpet går åter.",
+      "facit": {
+        "rattsfraga": "Kan Ida åberopa villkoret om banklån eller det muntliga villkoret om lägenheten?",
+        "lagrum": [
+          "4 kap. 6 § JB",
+          "4 kap. 3 § JB",
+          "4 kap. 4 § JB"
+        ],
+        "tillampningspunkter": [
+          "Dela upp frågan, eftersom de två villkoren har kommit till på olika sätt. Båda gör köpets bestånd beroende av något som ska hända senare.",
+          "Villkoret om banklån stod i köpekontraktet och gällde i tre månader. Det är kortare än gränsen på två år, så villkoret var giltigt från början (4 kap. 4 § JB).",
+          "Därefter upprättades ett köpebrev. Då är köpet inte längre beroende av ett villkor i den tidigare handlingen, om villkoret inte också tas in i den senare (4 kap. 6 § JB). Köpebrevet nämner inte lånet, så villkoret har fallit bort.",
+          "Villkoret om lägenheten var bara muntligt. Ett villkor som gör köpets bestånd beroende av något är ogiltigt om det inte har tagits in i köpehandlingen (4 kap. 3 § JB). Det har alltså aldrig gällt.",
+          "Bankens nej kom före den 1 juni. Hade villkoret funnits med i köpebrevet hade Ida kunnat åberopa det."
+        ],
+        "slutsats": "Nej. Villkoret om banklån föll bort enligt 4 kap. 6 § JB när köpebrevet upprättades utan det. Det muntliga villkoret om lägenheten är ogiltigt enligt 4 kap. 3 § JB. Köpet går därför inte åter på någon av de grunderna. Vad som händer om Ida inte kan betala är en annan fråga, som reglerna om villkor inte svarar på."
+      }
     }
   ],
   "flervalsfragor": [

@@ -10,6 +10,8 @@ versionen först.
 - Ny modul, Förvaltningsrätt, med fyra rättsfall, åtta flervalsfrågor och fyra
   uppgifter i lagrumsjakten. Förvaltningslagen finns i registret med hela
   lagtexten, i Rättskartan och med fem nyckelbegrepp.
+- Sjutton nya rättsfall. Varje modul har nu minst tre, och appen har fyrtio.
+- Lagtexten rymmer även paragrafer med bokstav, till exempel 6 kap. 2 a § FB.
 - Du kan spara dina framsteg som en fil på startsidan och öppna den nästa gång.
 - När en paragraf har ändrats kan du läsa den tidigare lydelsen under den
   gällande.
@@ -27,6 +29,9 @@ versionen först.
 - Facit i fastighetsrättens första rättsfall sade att en muntlig
   överenskommelse aldrig kan ge köparen någon rätt. Det skiljer nu mellan
   villkoren som måste stå i köpehandlingen och övriga villkor.
+- En paragraf med bokstav lästes som paragrafen utan bokstav. Då godkändes till
+  exempel den påhittade 32 a § AvtL, och 6 kap. 2 a § FB visade fel lagtext.
+- Språktesterna läser inte längre den lokala filen med hemligheter.
 - Siffrorna i lagtextens numrerade listor är tillbaka, och paragrafer som har
   upphävts visas inte längre som gällande.
 

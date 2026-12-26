@@ -53,6 +53,35 @@
         ],
         "slutsats": "Sanna har gjort ett godtrosförvärv enligt 2 § GFL och är ägare till trumsetet, eftersom undantaget för olovligen tagen egendom i 3 § GFL inte träffar egendom som ägaren frivilligt anförtrott åt någon annan. Lars kan dock utnyttja sin lösningsrätt enligt 5 § GFL och få tillbaka trumsetet mot lösen enligt 6 § GFL, om han agerar inom sexmånadersfristen. Jämförelsen med det stulna godset visar principen: det är hur egendomen lämnade ägarens besittning som avgör, inte förvärvarens goda tro."
       }
+    },
+    {
+      "id": "afr-case-3",
+      "rubrik": "Klockan från loppmarknaden",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {
+        "granskad": false,
+        "av": "",
+        "datum": ""
+      },
+      "scenariotext": "I maj 2013 köper Greta en gammal väggklocka på en loppmarknad. Säljaren visar ett kvitto från ett dödsbo och priset är normalt för en sådan klocka. Greta hänger upp klockan hemma och har den kvar i alla år. Hon har aldrig haft anledning att misstänka något. Kvittot var dock falskt, och klockan hade stulits från Bertil 2012. I augusti 2026 känner Bertil igen klockan på ett foto i lokaltidningen och får veta att Greta har den. I oktober 2026 kräver han tillbaka den. Han vill inte betala något.",
+      "facit": {
+        "rattsfraga": "Har Greta blivit ägare till klockan trots att den var stulen, och kan Bertil få tillbaka den?",
+        "lagrum": [
+          "4 § GFL",
+          "2 § GFL",
+          "3 § GFL",
+          "5 § GFL"
+        ],
+        "tillampningspunkter": [
+          "Säljaren ägde inte klockan, men Greta fick den i sin besittning. Kvittot och det normala priset talar för att hon inte borde ha misstänkt något. Förutsättningarna för godtrosförvärv är alltså uppfyllda i sig (2 § GFL).",
+          "Klockan var stulen. Då behåller ägaren sin rätt trots köparens goda tro. Bertil krävde tillbaka klockan inom sex månader från att han fick veta var den fanns, så Greta kan inte vinna på den regeln (3 § GFL).",
+          "Pröva därför hävd. Greta har haft klockan som sin egen i mer än tio år, från maj 2013 till augusti 2026. Hon var i god tro både vid köpet och under hela innehavet. Då får hon äganderätt genom hävd (4 § GFL).",
+          "Undantaget för stulen egendom gäller godtrosförvärv (3 § GFL). Bestämmelsen om hävd innehåller inget sådant undantag (4 § GFL).",
+          "Den som har förlorat äganderätten genom hävd får lösa tillbaka egendomen. Kravet måste komma inom sex månader från att han fick veta vem som har den (5 § GFL)."
+        ],
+        "slutsats": "Greta har blivit ägare till klockan genom hävd enligt 4 § GFL, trots att den var stulen. Bertil kan därför inte kräva tillbaka den gratis. Han får däremot lösa in den mot betalning enligt 5 § GFL, om han framställer det kravet inom sex månader från augusti 2026."
+      }
     }
   ],
   "flervalsfragor": [
