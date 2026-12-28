@@ -3,9 +3,9 @@
   "url_format": {
     "paragraflag": "https://lagen.nu/SFS#P<paragraf>",
     "kapitelindelad": "https://lagen.nu/SFS#K<kapitel>P<paragraf>",
-    "not": "lagen_nu_url per avsnitt pekar på avsnittets första paragraf. En paragraf med bokstav har ett eget ankare, till exempel K6P2a."
+    "not": "lagen_nu_url per avsnitt pekar på avsnittets första paragraf. En paragraf med bokstav har ett eget ankare, till exempel K6P2a. Grundlagarnas första kapitel saknar kapitlet i ankaret hos lagen.nu, till exempel 1974:152#P9 för 1 kap. 9 § RF. Fältet \"kapitel_utan_ankare\" listar de kapitlen."
   },
-  "antal_lagar": 22,
+  "antal_lagar": 24,
   "lagar": [
     {
       "forkortning": "AvtL",
@@ -1296,6 +1296,380 @@
           "paragraf_fran": "47",
           "paragraf_till": "49",
           "lagen_nu_url": "https://lagen.nu/2017:900#P47",
+          "verifiera": false
+        }
+      ]
+    },
+    {
+      "forkortning": "RF",
+      "namn": "Regeringsformen",
+      "sfs": "1974:152",
+      "kapitelindelad": true,
+      "lagen_nu_bas_url": "https://lagen.nu/1974:152",
+      "aliaser": [
+        "regeringsformen"
+      ],
+      "kapitel_utan_ankare": [
+        "1"
+      ],
+      "lagavsnitt": [
+        {
+          "beskrivning": "Statsskickets grunder: folkstyre, legalitet, saklighet och maktens fördelning",
+          "kapitel": "1",
+          "paragraf_fran": "1",
+          "paragraf_till": "10",
+          "lagen_nu_url": "https://lagen.nu/1974:152#P1",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Opinionsfriheter",
+          "kapitel": "2",
+          "paragraf_fran": "1",
+          "paragraf_till": "3",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K2P1",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Kroppslig integritet och rörelsefrihet",
+          "kapitel": "2",
+          "paragraf_fran": "4",
+          "paragraf_till": "8",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K2P4",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Rättssäkerhet: frihetsberövande, förbud mot retroaktiv lag och rätten till rättegång",
+          "kapitel": "2",
+          "paragraf_fran": "9",
+          "paragraf_till": "11",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K2P9",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Skydd mot diskriminering",
+          "kapitel": "2",
+          "paragraf_fran": "12",
+          "paragraf_till": "13",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K2P12",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Stridsåtgärder på arbetsmarknaden",
+          "kapitel": "2",
+          "paragraf_fran": "14",
+          "paragraf_till": "14",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K2P14",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Egendomsskydd och allemansrätt",
+          "kapitel": "2",
+          "paragraf_fran": "15",
+          "paragraf_till": "15",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K2P15",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Upphovsrätt",
+          "kapitel": "2",
+          "paragraf_fran": "16",
+          "paragraf_till": "16",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K2P16",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Näringsfrihet",
+          "kapitel": "2",
+          "paragraf_fran": "17",
+          "paragraf_till": "17",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K2P17",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Utbildning och forskning",
+          "kapitel": "2",
+          "paragraf_fran": "18",
+          "paragraf_till": "18",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K2P18",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Europakonventionen",
+          "kapitel": "2",
+          "paragraf_fran": "19",
+          "paragraf_till": "19",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K2P19",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Förutsättningar för begränsningar av fri- och rättigheter",
+          "kapitel": "2",
+          "paragraf_fran": "20",
+          "paragraf_till": "25",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K2P20",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Hur föreskrifter meddelas: lag, förordning och bemyndigande",
+          "kapitel": "8",
+          "paragraf_fran": "1",
+          "paragraf_till": "1",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K8P1",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Föreskrifter som meddelas genom lag",
+          "kapitel": "8",
+          "paragraf_fran": "2",
+          "paragraf_till": "2",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K8P2",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Föreskrifter som meddelas av regeringen",
+          "kapitel": "8",
+          "paragraf_fran": "3",
+          "paragraf_till": "8",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K8P3",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Föreskrifter som meddelas av andra än riksdagen och regeringen",
+          "kapitel": "8",
+          "paragraf_fran": "9",
+          "paragraf_till": "13",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K8P9",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Stiftande av grundlag och riksdagsordningen",
+          "kapitel": "8",
+          "paragraf_fran": "14",
+          "paragraf_till": "17",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K8P14",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Ändring och upphävande av lag",
+          "kapitel": "8",
+          "paragraf_fran": "18",
+          "paragraf_till": "18",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K8P18",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Utfärdande och kungörande av föreskrifter",
+          "kapitel": "8",
+          "paragraf_fran": "19",
+          "paragraf_till": "19",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K8P19",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Lagrådet",
+          "kapitel": "8",
+          "paragraf_fran": "20",
+          "paragraf_till": "22",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K8P20",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Rättskipningens självständighet",
+          "kapitel": "11",
+          "paragraf_fran": "3",
+          "paragraf_till": "5",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K11P3",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Lagprövning i domstol",
+          "kapitel": "11",
+          "paragraf_fran": "14",
+          "paragraf_till": "14",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K11P14",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Den statliga förvaltningsorganisationen",
+          "kapitel": "12",
+          "paragraf_fran": "1",
+          "paragraf_till": "1",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K12P1",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Förvaltningens självständighet",
+          "kapitel": "12",
+          "paragraf_fran": "2",
+          "paragraf_till": "3",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K12P2",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Överlämnande av förvaltningsuppgifter",
+          "kapitel": "12",
+          "paragraf_fran": "4",
+          "paragraf_till": "4",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K12P4",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Lagprövning hos andra offentliga organ",
+          "kapitel": "12",
+          "paragraf_fran": "10",
+          "paragraf_till": "10",
+          "lagen_nu_url": "https://lagen.nu/1974:152#K12P10",
+          "verifiera": false
+        }
+      ]
+    },
+    {
+      "forkortning": "TF",
+      "namn": "Tryckfrihetsförordningen",
+      "sfs": "1949:105",
+      "kapitelindelad": true,
+      "lagen_nu_bas_url": "https://lagen.nu/1949:105",
+      "aliaser": [
+        "tryckfrihetsförordningen"
+      ],
+      "kapitel_utan_ankare": [
+        "1"
+      ],
+      "lagavsnitt": [
+        {
+          "beskrivning": "Tryckfrihetens syfte och innebörd",
+          "kapitel": "1",
+          "paragraf_fran": "1",
+          "paragraf_till": "1",
+          "lagen_nu_url": "https://lagen.nu/1949:105#P1",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Meddelarfrihet och anskaffarfrihet",
+          "kapitel": "1",
+          "paragraf_fran": "7",
+          "paragraf_till": "7",
+          "lagen_nu_url": "https://lagen.nu/1949:105#P7",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Censurförbud och förbud mot andra hindrande åtgärder",
+          "kapitel": "1",
+          "paragraf_fran": "8",
+          "paragraf_till": "8",
+          "lagen_nu_url": "https://lagen.nu/1949:105#P8",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Exklusivitetsprincipen",
+          "kapitel": "1",
+          "paragraf_fran": "9",
+          "paragraf_till": "9",
+          "lagen_nu_url": "https://lagen.nu/1949:105#P9",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Handlingsoffentlighet",
+          "kapitel": "2",
+          "paragraf_fran": "1",
+          "paragraf_till": "1",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K2P1",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Begränsning av handlingsoffentligheten",
+          "kapitel": "2",
+          "paragraf_fran": "2",
+          "paragraf_till": "2",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K2P2",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Handling och allmän handling",
+          "kapitel": "2",
+          "paragraf_fran": "3",
+          "paragraf_till": "4",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K2P3",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Organ som jämställs med myndighet",
+          "kapitel": "2",
+          "paragraf_fran": "5",
+          "paragraf_till": "5",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K2P5",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Handling som förvaras hos myndighet",
+          "kapitel": "2",
+          "paragraf_fran": "6",
+          "paragraf_till": "8",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K2P6",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Inkommen och upprättad handling",
+          "kapitel": "2",
+          "paragraf_fran": "9",
+          "paragraf_till": "10",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K2P9",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Överlämnad handling inom en myndighet, minnesanteckning, utkast och koncept",
+          "kapitel": "2",
+          "paragraf_fran": "11",
+          "paragraf_till": "12",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K2P11",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Handlingar som inte anses som allmänna",
+          "kapitel": "2",
+          "paragraf_fran": "13",
+          "paragraf_till": "14",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K2P13",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Rätten att ta del av allmänna handlingar och få kopior",
+          "kapitel": "2",
+          "paragraf_fran": "15",
+          "paragraf_till": "16",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K2P15",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Prövning av begäran",
+          "kapitel": "2",
+          "paragraf_fran": "17",
+          "paragraf_till": "20",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K2P17",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Tystnadsplikt om meddelare och författare",
+          "kapitel": "3",
+          "paragraf_fran": "3",
+          "paragraf_till": "4",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K3P3",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Efterforskningsförbud",
+          "kapitel": "3",
+          "paragraf_fran": "5",
+          "paragraf_till": "5",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K3P5",
+          "verifiera": false
+        },
+        {
+          "beskrivning": "Repressalieförbud",
+          "kapitel": "3",
+          "paragraf_fran": "6",
+          "paragraf_till": "6",
+          "lagen_nu_url": "https://lagen.nu/1949:105#K3P6",
           "verifiera": false
         }
       ]

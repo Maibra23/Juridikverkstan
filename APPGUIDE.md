@@ -49,8 +49,8 @@ Trädet speglar rättssystemets systematik, inte filordningen: Avtalsrätt
 ligger under Civilrätt → Förmögenhetsrätt → Kontraktsrätt. Att navigera i
 appen är därför i sig en repetition av hur svensk rätt är indelad.
 
-En post, Statsrätt, visas som **planerad men obyggd**. Den är medvetet
-kvar: kartan ska visa hela rättssystemet, även de delar appen inte täcker.
+Alla moduler i trädet är byggda. En modul som läggs till utan egen sida visas
+som **planerad men obyggd**, gråtonad och med "(kommer)" efter namnet.
 
 Längst ned i panelen ligger en statuspanel: en rad, som i normalläget bara
 säger att tutorn är tillgänglig och utökas med modellnamn och kvarvarande
@@ -58,7 +58,7 @@ anrop först när något faktiskt är begränsat.
 
 ### Registret i sidans kant
 
-Huvudytan är en boksida, och i dess högerkant sitter tretton färgade flikar, en
+Huvudytan är en boksida, och i dess högerkant sitter fjorton färgade flikar, en
 per övningsmodul, som tumregistret i en lagbok. De är genvägar mellan
 modulerna; trädet i sidopanelen är fortfarande hela navigeringen. I fönster
 som är 1000 px eller smalare visas inget register. Det du har skrivit ligger
@@ -128,34 +128,35 @@ studierapport i Markdown, samma som Excel, och ett Obsidianvalv som zip.
 
 ## 3. Arkitektur i korthet
 
-`streamlit_app.py` registrerar 18 sidor via `st.navigation`. Sidopanelens
-hierarki byggs separat i `utils/navigation.py`, som också känner till
-planerade men obyggda moduler (Statsrätt).
+`streamlit_app.py` registrerar 19 sidor via `st.navigation`. Sidopanelens
+hierarki byggs separat i `utils/navigation.py`, som också kan bära
+planerade men obyggda moduler.
 
-Tretton av de arton sidorna är skal på 15 till 22 rader som bara anropar
+Fjorton av de nitton sidorna är skal på 15 till 22 rader som bara anropar
 `rendera_modulsida(...)`. Motorn ligger i `utils/modulvy.py`.
 
 | Sida | Motor | Datakälla |
 |---|---|---|
 | `0_Hem` | egen | `session_state` + `utils/export`, `utils/obsidian` |
-| 13 modulsidor | `utils/modulvy.py` | `data/scenarier/*.json` |
+| 14 modulsidor | `utils/modulvy.py` | `data/scenarier/*.json` |
 | `9_Kunskapstest` | egen | `utils/quiz` (`session_state`) |
 | `10_Kunskapskarta` | `utils/graf`, `utils/graf_ui` | `session_state` |
 | `11_Kunskapsutmaning` | `utils/generator` + `modulvy.rendera_case_ovning` | LLM + `data/scenarier` |
 | `16_Rattskartan` | `utils/rattssystem_graf`, `utils/taxonomi_ui` | `data/rattssystem.json`, `data/nyckelbegrepp.json` |
 
-**Innehållsvolym:** 13 scenariofiler, 41 rättsfall, 94 quizfrågor,
-47 lagrumsjakter, 63 nyckelbegrepp, 22 lagar i registret.
+**Innehållsvolym:** 14 scenariofiler, 47 rättsfall, 102 quizfrågor,
+51 lagrumsjakter, 69 nyckelbegrepp, 24 lagar i registret.
 
 ---
 
-## 4. Modulsidorna (13 av 18)
+## 4. Modulsidorna (14 av 19)
 
-Alla tretton ser likadana ut och beter sig likadant. Bara innehållet skiljer.
+Alla fjorton ser likadana ut och beter sig likadant. Bara innehållet skiljer.
 
 | Sida | Modul | Rättsfall | Quiz | Lagrumsjakt |
 |---|---|---|---|---|
 | `1_Juridisk_metod` | Kap. 1: Juridisk metod | 3 | 6 | 3 |
+| `18_Statsratt` | Kap. 2 och 3: Statsrätt | 6 | 8 | 4 |
 | `17_Forvaltningsratt` | Kap. 4: Förvaltningsrätt | 4 | 8 | 4 |
 | `12_Personratt` | Kap. 5: Personrätt | 3 | 8 | 4 |
 | `13_Allman_formogenhetsratt` | Kap. 6: Allmän förmögenhetsrätt | 3 | 8 | 4 |
@@ -271,10 +272,10 @@ Obsidianvalv som zip (primär), rapport i Markdown, rapport i Excel.
 vad filen innehåller och varnar om något skulle ersättas innan du bekräftar.
 
 Obsidianvalvet är värt att ladda ner **även med noll genomförda fall**, för
-Rättskartan följer alltid med. Grundvalvet är **27 filer, cirka 72 kB**:
+Rättskartan följer alltid med. Grundvalvet är **29 filer, cirka 77 kB**:
 `Start.md`, `Rättskartan.md`, en not per toppgren under `Rättssystemet/`
 (offentlig rätt, civilrätt, internationell rätt & EU-rätt) och en not per lag i
-registret under `Lagar/` (22 st). Modulnoter och rättsfallsnoter tillkommer först
+registret under `Lagar/` (24 st). Modulnoter och rättsfallsnoter tillkommer först
 när RNTS-analyser är genomförda, så valvet växer med studentens arbete.
 
 ### Begränsningar
@@ -376,8 +377,8 @@ fast egendom, leasing, licensavtal) och **Prestation och tjänst**
 pekar bara ut området; transport-, licensnoderna och försäkringsnoderna bärs av
 referenslagar utanför appens urvals graderade register.
 
-Kartan har två lager. Utan referenslagar visas **54 noder och 53 kanter**, ren
-kurskarta med bara de 22 lagar appen rättar mot, och grenar vars underträd
+Kartan har två lager. Utan referenslagar visas **57 noder och 56 kanter**, ren
+kurskarta med bara de 24 lagar appen rättar mot, och grenar vars underträd
 saknar registerlag städas bort så inga tomma översiktsboxar blir kvar. Med
 kryssrutan **Visa även referenslagar** ikryssad växer trädet till **95 noder och
 94 kanter** och ger hela svensk rätt i överblick. Båda lägena är strikta träd.
@@ -501,7 +502,7 @@ innehåll fungerar ändå.
 
 | Graf | Sida | Innehåll | Interaktion |
 |---|---|---|---|
-| **Rättssystemets taxonomi** | `16_Rattskartan` | 54 noder, 53 kanter som kurskarta; 95 noder, 94 kanter med referenslagren påslagna. Strikt träd med ojämnt djup: rot → offentlig rätt / civilrätt → … → lag | Zooma, dra, klicka. **Guldfärgade lagnoder öppnar lagen.nu i ny flik.** **Strukturnoder fokuserar sin gren** och markerar kedjan upp till roten; rotnoden återställer vyn |
+| **Rättssystemets taxonomi** | `16_Rattskartan` | 57 noder, 56 kanter som kurskarta; 95 noder, 94 kanter med referenslagren påslagna. Strikt träd med ojämnt djup: rot → offentlig rätt / civilrätt → … → lag | Zooma, dra, klicka. **Guldfärgade lagnoder öppnar lagen.nu i ny flik.** **Strukturnoder fokuserar sin gren** och markerar kedjan upp till roten; rotnoden återställer vyn |
 | **Din kunskapskarta** | `10_Kunskapskarta` | Dina genomförda fall och deras lagrum | Zooma, dra. Lagrum som återkommer i flera fall blir gemensamma noder |
 
 Nodstorleken i taxonomigrafen följer djupet (26 px i roten ned till 13 px för
@@ -565,7 +566,7 @@ påhittat kapitel gick alltså rakt igenom garden.
 
 ### Lagtextkorpusen, vad modellen läser i stället för att minnas
 
-`data/lagtext/` innehåller **1 186 paragrafer ur 22 lagar**, hämtade med
+`data/lagtext/` innehåller **1 280 paragrafer ur 24 lagar**, hämtade med
 `scripts/hamta_lagtext.py`. Endast författningstext, som är undantagen
 upphovsrätt enligt 9 § upphovsrättslagen. lagen.nu:s egna kommentarer hämtas
 aldrig, de är författade verk, och appen ska lära studenten läsa lagtext.
@@ -656,7 +657,7 @@ Det som återstår är att studenten måste komma ihåg att spara.
 |---|---|
 | Markdown | Quizresultat och genomförda fall per modul |
 | Excel | Samma, som kalkylark |
-| Obsidian (zip) | 27 filer i grundvalvet: Start, Rättskartan, tre toppgrensnoter, 22 lagnoter. Modulnoter och en not per genomförd RNTS-analys tillkommer med studentens arbete |
+| Obsidian (zip) | 29 filer i grundvalvet: Start, Rättskartan, tre toppgrensnoter, 24 lagnoter. Modulnoter och en not per genomförd RNTS-analys tillkommer med studentens arbete |
 
 ---
 
@@ -829,7 +830,7 @@ Koden är skriven på svenska. Dessa dyker upp oftast:
 | `grundning` | Att binda modellens svar till kontrollerad data i stället för dess minne |
 | `fallback` | Kuraterat innehåll som visas när genereringen inte kan verifieras |
 | `case` / `rättsfall` | Ett övningsscenario med facit |
-| `modulvy` | Motorn som renderar alla tretton modulsidor |
+| `modulvy` | Motorn som renderar alla fjorton modulsidor |
 | `skarpning` | Den skärpta instruktionen vid tutorns omförsök |
 
 ---

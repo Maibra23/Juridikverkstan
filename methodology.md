@@ -4,7 +4,7 @@
 
 ### 1.1 Paretoprincipen 80/20
 
-Ett brett juridiskt grundmaterial spänner över tjugotalet ämnesområden, men de förmågor som faktiskt prövas är nästan alltid desamma: juridisk metod tillämpad på avtal, köp, skadestånd, arbetsliv, bolag, familj/arv och brott. Appen väljer därför medvetet bort bredd till förmån för djup i tretton moduler: juridisk metod, förvaltningsrätt, civilrättens områden samt straffrätt och processrätt. Urvalskriterier:
+Ett brett juridiskt grundmaterial spänner över tjugotalet ämnesområden, men de förmågor som faktiskt prövas är nästan alltid desamma: juridisk metod tillämpad på avtal, köp, skadestånd, arbetsliv, bolag, familj/arv och brott. Appen väljer därför medvetet bort bredd till förmån för djup i fjorton moduler: juridisk metod, statsrätt, förvaltningsrätt, civilrättens områden samt straffrätt och processrätt. Urvalskriterier:
 
 * Områden som examineras med fallfrågor (högst poängvikt).
 * Områden med tydliga, tränbara regelstrukturer (rekvisit som kan bockas av).
@@ -12,7 +12,7 @@ Ett brett juridiskt grundmaterial spänner över tjugotalet ämnesområden, men 
 
 Ett fjärde kriterium tillkom efter granskningen av innehållet: områden som senare moduler *förutsätter*, även när de sällan examineras för egen del. Personrätt (kap 5) och allmän förmögenhetsrätt (kap 6) valdes in på den grunden. Utan rättshandlingsförmåga går fullmaktsläran i avtalsrätten inte att motivera, och utan äganderättens övergång saknar köprättens felregler sitt föremål. Ett förkunskapsområde som bär flera senare moduler ger hög avkastning även med låg egen tentavikt.
 
-Förvaltningsrätt (kap 4) kom till sist, för att även den offentliga rätten utanför straffrätt och processrätt ska gå att öva. Den bygger bara på förvaltningslagen och har samma typ av rekvisit: motivering, kommunikation, frister och klagorätt.
+Förvaltningsrätt (kap 4) och statsrätt (kap 2 och 3) kom till sist, för att även den offentliga rätten utanför straffrätt och processrätt ska gå att öva. Förvaltningsrätten bygger bara på förvaltningslagen och har samma typ av rekvisit: motivering, kommunikation, frister och klagorätt. Statsrätten bygger på regeringsformen och tryckfrihetsförordningen. Den håller sig till de regler som går att tillämpa på ett fall, till exempel lagprövning, förbudet mot retroaktiva straff och rätten att ta del av allmänna handlingar. Riksdagens arbetsformer och regeringsbildningen ingår inte.
 
 Inom varje modul gäller samma princip: hellre fem rekvisit som studenten verkligen kan tillämpa än tjugo som bara känns igen.
 

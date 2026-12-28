@@ -76,7 +76,9 @@ NAV_TRAD: tuple[Grupp, ...] = (
         (
             # Heter Statsrätt även i Rättskartan (data/rattssystem.json).
             # Samma rättsområde får inte bära två namn på samma skärm.
-            Modul("Statsrätt"),  # kap 2-3, ej byggd
+            Modul(
+                "Statsrätt", "sidor/18_Statsratt.py", ovningsmodul=True
+            ),  # kap 2-3
             Modul(
                 "Förvaltningsrätt",
                 "sidor/17_Forvaltningsratt.py",

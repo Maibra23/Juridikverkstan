@@ -1,0 +1,1083 @@
+{
+ "forkortning": "RF",
+ "namn": "Regeringsformen",
+ "sfs": "1974:152",
+ "kalla": "https://data.riksdagen.se/dokument/sfs-1974-152.json",
+ "kallnamn": "Riksdagens öppna data",
+ "hamtad": "2026-12-27",
+ "licens": "Författningstext, undantagen upphovsrätt enligt 9 § upphovsrättslagen. Hämtad från Riksdagens öppna data. Källa: Sveriges riksdag.",
+ "kapitelindelad": true,
+ "kapitel": [
+  {
+   "nummer": "1",
+   "rubrik": "Statsskickets grunder",
+   "paragrafer": [
+    "1:1",
+    "1:2",
+    "1:3",
+    "1:4",
+    "1:5",
+    "1:6",
+    "1:7",
+    "1:8",
+    "1:9",
+    "1:10"
+   ]
+  },
+  {
+   "nummer": "2",
+   "rubrik": "Grundläggande fri- och rättigheter",
+   "paragrafer": [
+    "2:1",
+    "2:2",
+    "2:3",
+    "2:4",
+    "2:5",
+    "2:6",
+    "2:7",
+    "2:8",
+    "2:9",
+    "2:10",
+    "2:11",
+    "2:12",
+    "2:13",
+    "2:14",
+    "2:15",
+    "2:16",
+    "2:17",
+    "2:18",
+    "2:19",
+    "2:20",
+    "2:21",
+    "2:22",
+    "2:23",
+    "2:24",
+    "2:25"
+   ]
+  },
+  {
+   "nummer": "3",
+   "rubrik": "Riksdagen",
+   "paragrafer": [
+    "3:1",
+    "3:2",
+    "3:3",
+    "3:4",
+    "3:5",
+    "3:6",
+    "3:7",
+    "3:8",
+    "3:9",
+    "3:10",
+    "3:11",
+    "3:12",
+    "3:13"
+   ]
+  },
+  {
+   "nummer": "4",
+   "rubrik": "Riksdagsarbetet",
+   "paragrafer": [
+    "4:1",
+    "4:2",
+    "4:3",
+    "4:4",
+    "4:5",
+    "4:6",
+    "4:7",
+    "4:8",
+    "4:9",
+    "4:10",
+    "4:11",
+    "4:12",
+    "4:13",
+    "4:14"
+   ]
+  },
+  {
+   "nummer": "5",
+   "rubrik": "Statschefen",
+   "paragrafer": [
+    "5:1",
+    "5:2",
+    "5:3",
+    "5:4",
+    "5:5",
+    "5:6",
+    "5:7",
+    "5:8"
+   ]
+  },
+  {
+   "nummer": "6",
+   "rubrik": "Regeringen",
+   "paragrafer": [
+    "6:1",
+    "6:2",
+    "6:3",
+    "6:4",
+    "6:5",
+    "6:6",
+    "6:7",
+    "6:8",
+    "6:9",
+    "6:10",
+    "6:11",
+    "6:12"
+   ]
+  },
+  {
+   "nummer": "7",
+   "rubrik": "Regeringsarbetet",
+   "paragrafer": [
+    "7:1",
+    "7:2",
+    "7:3",
+    "7:4",
+    "7:5",
+    "7:6",
+    "7:7"
+   ]
+  },
+  {
+   "nummer": "8",
+   "rubrik": "Lagar och andra föreskrifter",
+   "paragrafer": [
+    "8:1",
+    "8:2",
+    "8:3",
+    "8:4",
+    "8:5",
+    "8:6",
+    "8:7",
+    "8:8",
+    "8:9",
+    "8:10",
+    "8:11",
+    "8:12",
+    "8:13",
+    "8:14",
+    "8:15",
+    "8:16",
+    "8:17",
+    "8:18",
+    "8:19",
+    "8:20",
+    "8:21",
+    "8:22"
+   ]
+  },
+  {
+   "nummer": "9",
+   "rubrik": "Finansmakten",
+   "paragrafer": [
+    "9:1",
+    "9:2",
+    "9:3",
+    "9:4",
+    "9:5",
+    "9:6",
+    "9:7",
+    "9:8",
+    "9:9",
+    "9:10",
+    "9:11",
+    "9:12",
+    "9:13",
+    "9:14",
+    "9:15",
+    "9:16"
+   ]
+  },
+  {
+   "nummer": "10",
+   "rubrik": "Internationella förhållanden",
+   "paragrafer": [
+    "10:1",
+    "10:2",
+    "10:3",
+    "10:4",
+    "10:5",
+    "10:6",
+    "10:7",
+    "10:8",
+    "10:9",
+    "10:10",
+    "10:11",
+    "10:12",
+    "10:13",
+    "10:14"
+   ]
+  },
+  {
+   "nummer": "11",
+   "rubrik": "Rättskipningen",
+   "paragrafer": [
+    "11:1",
+    "11:2",
+    "11:3",
+    "11:4",
+    "11:5",
+    "11:6",
+    "11:7",
+    "11:8",
+    "11:9",
+    "11:10",
+    "11:11",
+    "11:12",
+    "11:13",
+    "11:14"
+   ]
+  },
+  {
+   "nummer": "12",
+   "rubrik": "Förvaltningen",
+   "paragrafer": [
+    "12:1",
+    "12:2",
+    "12:3",
+    "12:4",
+    "12:5",
+    "12:6",
+    "12:7",
+    "12:8",
+    "12:9",
+    "12:10"
+   ]
+  },
+  {
+   "nummer": "13",
+   "rubrik": "Kontrollmakten",
+   "paragrafer": [
+    "13:1",
+    "13:2",
+    "13:3",
+    "13:4",
+    "13:5",
+    "13:6",
+    "13:7",
+    "13:8",
+    "13:9"
+   ]
+  },
+  {
+   "nummer": "14",
+   "rubrik": "Kommunerna",
+   "paragrafer": [
+    "14:1",
+    "14:2",
+    "14:3",
+    "14:4",
+    "14:5",
+    "14:6"
+   ]
+  },
+  {
+   "nummer": "15",
+   "rubrik": "Krig och krigsfara",
+   "paragrafer": [
+    "15:1",
+    "15:2",
+    "15:3",
+    "15:4",
+    "15:5",
+    "15:6",
+    "15:7",
+    "15:8",
+    "15:9",
+    "15:10",
+    "15:11",
+    "15:12",
+    "15:13",
+    "15:14",
+    "15:15",
+    "15:16"
+   ]
+  }
+ ],
+ "moment": [
+  {
+   "rubrik": "Opinionsfriheter",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:1",
+    "2:2",
+    "2:3"
+   ]
+  },
+  {
+   "rubrik": "Kroppslig integritet och rörelsefrihet",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:4",
+    "2:5",
+    "2:6",
+    "2:7",
+    "2:8"
+   ]
+  },
+  {
+   "rubrik": "Rättssäkerhet",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:9",
+    "2:10",
+    "2:11"
+   ]
+  },
+  {
+   "rubrik": "Skydd mot diskriminering",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:12",
+    "2:13"
+   ]
+  },
+  {
+   "rubrik": "Stridsåtgärder på arbetsmarknaden",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:14"
+   ]
+  },
+  {
+   "rubrik": "Egendomsskydd och allemansrätt",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:15"
+   ]
+  },
+  {
+   "rubrik": "Upphovsrätt",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:16"
+   ]
+  },
+  {
+   "rubrik": "Näringsfrihet",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:17"
+   ]
+  },
+  {
+   "rubrik": "Utbildning och forskning",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:18"
+   ]
+  },
+  {
+   "rubrik": "Europakonventionen",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:19"
+   ]
+  },
+  {
+   "rubrik": "Förutsättningar för begränsningar av fri- och rättigheter",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:20",
+    "2:21",
+    "2:22",
+    "2:23",
+    "2:24",
+    "2:25"
+   ]
+  },
+  {
+   "rubrik": "Riksdagens bildande och sammansättning",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:1",
+    "3:2"
+   ]
+  },
+  {
+   "rubrik": "Ordinarie val",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:3"
+   ]
+  },
+  {
+   "rubrik": "Rösträtt och valbarhet",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:4"
+   ]
+  },
+  {
+   "rubrik": "Valkretsar",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:5"
+   ]
+  },
+  {
+   "rubrik": "Mandatfördelningen mellan valkretsarna",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:6"
+   ]
+  },
+  {
+   "rubrik": "Mandatfördelningen mellan partierna",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:7",
+    "3:8",
+    "3:9"
+   ]
+  },
+  {
+   "rubrik": "Valperiod",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:10"
+   ]
+  },
+  {
+   "rubrik": "Extra val",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:11"
+   ]
+  },
+  {
+   "rubrik": "Överklagande av val",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:12"
+   ]
+  },
+  {
+   "rubrik": "Ytterligare bestämmelser",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:13"
+   ]
+  },
+  {
+   "rubrik": "Riksmöte",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:1"
+   ]
+  },
+  {
+   "rubrik": "Talmannen",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:2"
+   ]
+  },
+  {
+   "rubrik": "Utskotten",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:3"
+   ]
+  },
+  {
+   "rubrik": "Rätten att väcka förslag",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:4"
+   ]
+  },
+  {
+   "rubrik": "Ärendenas beredning",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:5"
+   ]
+  },
+  {
+   "rubrik": "Ärendenas avgörande",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:6",
+    "4:7"
+   ]
+  },
+  {
+   "rubrik": "Uppföljning och utvärdering",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:8"
+   ]
+  },
+  {
+   "rubrik": "Offentlighet i kammaren",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:9"
+   ]
+  },
+  {
+   "rubrik": "Ledamöternas ställning",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:10",
+    "4:11",
+    "4:12",
+    "4:13"
+   ]
+  },
+  {
+   "rubrik": "Ytterligare bestämmelser",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:14"
+   ]
+  },
+  {
+   "rubrik": "Regeringens sammansättning",
+   "kapitel": "6",
+   "paragrafer": [
+    "6:1",
+    "6:2"
+   ]
+  },
+  {
+   "rubrik": "Statsministeromröstning efter val",
+   "kapitel": "6",
+   "paragrafer": [
+    "6:3"
+   ]
+  },
+  {
+   "rubrik": "Regeringsbildningen",
+   "kapitel": "6",
+   "paragrafer": [
+    "6:4",
+    "6:5",
+    "6:6"
+   ]
+  },
+  {
+   "rubrik": "Entledigande av statsministern eller annat statsråd",
+   "kapitel": "6",
+   "paragrafer": [
+    "6:7",
+    "6:8",
+    "6:9"
+   ]
+  },
+  {
+   "rubrik": "Ställföreträdare för statsministern",
+   "kapitel": "6",
+   "paragrafer": [
+    "6:10"
+   ]
+  },
+  {
+   "rubrik": "Övergångsregering",
+   "kapitel": "6",
+   "paragrafer": [
+    "6:11"
+   ]
+  },
+  {
+   "rubrik": "Förhinder för talmannen",
+   "kapitel": "6",
+   "paragrafer": [
+    "6:12"
+   ]
+  },
+  {
+   "rubrik": "Regeringskansliet och dess uppgifter",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:1"
+   ]
+  },
+  {
+   "rubrik": "Ärendenas beredning",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:2",
+    "7:3",
+    "7:4",
+    "7:5"
+   ]
+  },
+  {
+   "rubrik": "Protokoll och skiljaktig mening",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:6",
+    "7:7"
+   ]
+  },
+  {
+   "rubrik": "Föreskrifter som meddelas genom lag",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:2"
+   ]
+  },
+  {
+   "rubrik": "Föreskrifter som meddelas av regeringen",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:3",
+    "8:4",
+    "8:5",
+    "8:6",
+    "8:7",
+    "8:8"
+   ]
+  },
+  {
+   "rubrik": "Föreskrifter som meddelas av andra än riksdagen och regeringen",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:9",
+    "8:10",
+    "8:11",
+    "8:12",
+    "8:13"
+   ]
+  },
+  {
+   "rubrik": "Stiftande av grundlag och riksdagsordningen",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:14",
+    "8:15",
+    "8:16",
+    "8:17"
+   ]
+  },
+  {
+   "rubrik": "Ändring och upphävande av lag",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:18"
+   ]
+  },
+  {
+   "rubrik": "Utfärdande och kungörande av föreskrifter",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:19"
+   ]
+  },
+  {
+   "rubrik": "Lagrådet",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:20",
+    "8:21",
+    "8:22"
+   ]
+  },
+  {
+   "rubrik": "Beslut om statens inkomster och utgifter",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:1"
+   ]
+  },
+  {
+   "rubrik": "Förslag till budget",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:2"
+   ]
+  },
+  {
+   "rubrik": "Beslut om budget",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:3",
+    "9:4",
+    "9:5"
+   ]
+  },
+  {
+   "rubrik": "Riktlinjebeslut",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:6"
+   ]
+  },
+  {
+   "rubrik": "Användning av anslag och inkomster",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:7"
+   ]
+  },
+  {
+   "rubrik": "Statens tillgångar och åtaganden",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:8",
+    "9:9"
+   ]
+  },
+  {
+   "rubrik": "Årsredovisning för staten",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:10"
+   ]
+  },
+  {
+   "rubrik": "Ytterligare bestämmelser om budgeten",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:11"
+   ]
+  },
+  {
+   "rubrik": "Valutapolitiken",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:12"
+   ]
+  },
+  {
+   "rubrik": "Riksbanken",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:13",
+    "9:14",
+    "9:15",
+    "9:16"
+   ]
+  },
+  {
+   "rubrik": "Regeringens behörighet att ingå internationella överenskommelser",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:1",
+    "10:2"
+   ]
+  },
+  {
+   "rubrik": "Riksdagens godkännande av internationella överenskommelser",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:3",
+    "10:4"
+   ]
+  },
+  {
+   "rubrik": "Andra internationella förpliktelser samt uppsägning",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:5"
+   ]
+  },
+  {
+   "rubrik": "Överlåtelse av beslutanderätt inom EU-samarbetet",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:6"
+   ]
+  },
+  {
+   "rubrik": "Överlåtelse av beslutanderätt utanför EU-samarbetet",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:7",
+    "10:8"
+   ]
+  },
+  {
+   "rubrik": "Framtida ändringar i internationella överenskommelser",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:9"
+   ]
+  },
+  {
+   "rubrik": "Riksdagens rätt till information och samråd om EU-samarbetet",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:10"
+   ]
+  },
+  {
+   "rubrik": "Utrikesnämnden",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:11",
+    "10:12"
+   ]
+  },
+  {
+   "rubrik": "Statliga myndigheters underrättelseskyldighet",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:13"
+   ]
+  },
+  {
+   "rubrik": "Mellanfolkliga brottmålsdomstolar",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:14"
+   ]
+  },
+  {
+   "rubrik": "Domstolarna",
+   "kapitel": "11",
+   "paragrafer": [
+    "11:1",
+    "11:2"
+   ]
+  },
+  {
+   "rubrik": "Rättskipningens självständighet",
+   "kapitel": "11",
+   "paragrafer": [
+    "11:3",
+    "11:4",
+    "11:5"
+   ]
+  },
+  {
+   "rubrik": "Utnämningen av ordinarie domare",
+   "kapitel": "11",
+   "paragrafer": [
+    "11:6"
+   ]
+  },
+  {
+   "rubrik": "Ordinarie domares rättsställning",
+   "kapitel": "11",
+   "paragrafer": [
+    "11:7",
+    "11:8",
+    "11:9",
+    "11:10"
+   ]
+  },
+  {
+   "rubrik": "Krav på medborgarskap",
+   "kapitel": "11",
+   "paragrafer": [
+    "11:11"
+   ]
+  },
+  {
+   "rubrik": "Andra anställda vid domstolarna",
+   "kapitel": "11",
+   "paragrafer": [
+    "11:12"
+   ]
+  },
+  {
+   "rubrik": "Resning och återställande av försutten tid",
+   "kapitel": "11",
+   "paragrafer": [
+    "11:13"
+   ]
+  },
+  {
+   "rubrik": "Lagprövning",
+   "kapitel": "11",
+   "paragrafer": [
+    "11:14"
+   ]
+  },
+  {
+   "rubrik": "Den statliga förvaltningsorganisationen",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:1"
+   ]
+  },
+  {
+   "rubrik": "Förvaltningens självständighet",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:2",
+    "12:3"
+   ]
+  },
+  {
+   "rubrik": "Överlämnande av förvaltningsuppgifter",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:4"
+   ]
+  },
+  {
+   "rubrik": "Särskilda bestämmelser om statligt anställda",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:5",
+    "12:6",
+    "12:7"
+   ]
+  },
+  {
+   "rubrik": "Dispens och nåd",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:8",
+    "12:9"
+   ]
+  },
+  {
+   "rubrik": "Lagprövning",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:10"
+   ]
+  },
+  {
+   "rubrik": "Konstitutionsutskottets granskning",
+   "kapitel": "13",
+   "paragrafer": [
+    "13:1",
+    "13:2"
+   ]
+  },
+  {
+   "rubrik": "Åtal mot statsråd",
+   "kapitel": "13",
+   "paragrafer": [
+    "13:3"
+   ]
+  },
+  {
+   "rubrik": "Misstroendeförklaring",
+   "kapitel": "13",
+   "paragrafer": [
+    "13:4"
+   ]
+  },
+  {
+   "rubrik": "Interpellationer och frågor",
+   "kapitel": "13",
+   "paragrafer": [
+    "13:5"
+   ]
+  },
+  {
+   "rubrik": "Riksdagens ombudsmän",
+   "kapitel": "13",
+   "paragrafer": [
+    "13:6"
+   ]
+  },
+  {
+   "rubrik": "Riksrevisionen",
+   "kapitel": "13",
+   "paragrafer": [
+    "13:7",
+    "13:8",
+    "13:9"
+   ]
+  },
+  {
+   "rubrik": "Inkallande av riksdagen",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:1"
+   ]
+  },
+  {
+   "rubrik": "Krigsdelegationen",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:2",
+    "15:3"
+   ]
+  },
+  {
+   "rubrik": "Regeringsbildning och regeringens arbetsformer",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:4"
+   ]
+  },
+  {
+   "rubrik": "Regeringens befogenheter",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:5",
+    "15:6"
+   ]
+  },
+  {
+   "rubrik": "Begränsningar av fri- och rättigheter",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:7"
+   ]
+  },
+  {
+   "rubrik": "Befogenheter för andra myndigheter än regeringen",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:8"
+   ]
+  },
+  {
+   "rubrik": "Förhållanden under ockupation",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:9"
+   ]
+  },
+  {
+   "rubrik": "Statschefen",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:10"
+   ]
+  },
+  {
+   "rubrik": "Val till riksdagen",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:11"
+   ]
+  },
+  {
+   "rubrik": "Beslutanderätten i kommunerna",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:12"
+   ]
+  },
+  {
+   "rubrik": "Rikets försvar",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:13"
+   ]
+  },
+  {
+   "rubrik": "Krigsförklaring",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:14"
+   ]
+  },
+  {
+   "rubrik": "Vapenstillestånd",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:15"
+   ]
+  },
+  {
+   "rubrik": "Insättande av väpnade styrkor",
+   "kapitel": "15",
+   "paragrafer": [
+    "15:16"
+   ]
+  }
+ ]
+}

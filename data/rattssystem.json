@@ -12,21 +12,17 @@
           "id": "statsratt",
           "namn": "Statsrätt",
           "beskrivning": "Statsskickets grunder: grundlagarna, normhierarkin och fri- och rättigheterna.",
-          "nar": "Frågan rör lagars giltighet, normhierarkin eller grundläggande rättigheter. Inga lagrum ur appens register. Kartan pekar bara ut området.",
+          "nar": "Frågan rör lagars giltighet, normhierarkin eller grundläggande rättigheter.",
           "lagar": [
             {
               "forkortning": "RF",
-              "namn": "Regeringsformen",
-              "sfs": "1974:152",
               "beskrivning": "Statsskicket, normgivningsmakten och de grundläggande fri- och rättigheterna.",
-              "referens": true
+              "nar": "Frågan gäller vem som får besluta en regel, om en regel strider mot grundlagen eller om det allmänna får begränsa en rättighet."
             },
             {
               "forkortning": "TF",
-              "namn": "Tryckfrihetsförordningen",
-              "sfs": "1949:105",
               "beskrivning": "Tryckfriheten och offentlighetsprincipen (handlingsoffentlighet).",
-              "referens": true
+              "nar": "Någon vill ta del av en handling hos en myndighet, eller frågan gäller tryckta skrifter och den som lämnar uppgifter till dem."
             },
             {
               "forkortning": "YGL",

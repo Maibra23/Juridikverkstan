@@ -45,7 +45,7 @@ _DISCLAIMER = (
 class LagPost:
     """En lag i kartan: appens förkortning plus kartans pedagogiska texter.
 
-    ``ar_referens`` skiljer registerlagar (de 22 i lagrumsregistret, som rättningen
+    ``ar_referens`` skiljer registerlagar (de 24 i lagrumsregistret, som rättningen
     graderar) från referenslagar: kartnoder som ger överblick över svensk rätt
     men står utanför appens urval. En referenslag bär sitt ``namn`` och ``sfs`` inline
     (den finns inte i registret att hämta dem ur) och rättningen ser den aldrig.

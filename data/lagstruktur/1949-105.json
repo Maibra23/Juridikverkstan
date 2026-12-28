@@ -1,0 +1,1233 @@
+{
+ "forkortning": "TF",
+ "namn": "Tryckfrihetsförordningen",
+ "sfs": "1949:105",
+ "kalla": "https://data.riksdagen.se/dokument/sfs-1949-105.json",
+ "kallnamn": "Riksdagens öppna data",
+ "hamtad": "2026-12-27",
+ "licens": "Författningstext, undantagen upphovsrätt enligt 9 § upphovsrättslagen. Hämtad från Riksdagens öppna data. Källa: Sveriges riksdag.",
+ "kapitelindelad": true,
+ "kapitel": [
+  {
+   "nummer": "1",
+   "rubrik": "Tryckfriheten",
+   "paragrafer": [
+    "1:1",
+    "1:2",
+    "1:3",
+    "1:4",
+    "1:5",
+    "1:6",
+    "1:7",
+    "1:8",
+    "1:9",
+    "1:10",
+    "1:11",
+    "1:12",
+    "1:13",
+    "1:14"
+   ]
+  },
+  {
+   "nummer": "2",
+   "rubrik": "Allmänna handlingars offentlighet",
+   "paragrafer": [
+    "2:1",
+    "2:2",
+    "2:3",
+    "2:4",
+    "2:5",
+    "2:6",
+    "2:7",
+    "2:8",
+    "2:9",
+    "2:10",
+    "2:11",
+    "2:12",
+    "2:13",
+    "2:14",
+    "2:15",
+    "2:16",
+    "2:17",
+    "2:18",
+    "2:19",
+    "2:20",
+    "2:21",
+    "2:22",
+    "2:23"
+   ]
+  },
+  {
+   "nummer": "3",
+   "rubrik": "Rätten till anonymitet",
+   "paragrafer": [
+    "3:1",
+    "3:2",
+    "3:3",
+    "3:4",
+    "3:5",
+    "3:6",
+    "3:7",
+    "3:8"
+   ]
+  },
+  {
+   "nummer": "4",
+   "rubrik": "Rätten att trycka skrifter",
+   "paragrafer": [
+    "4:1",
+    "4:2",
+    "4:3",
+    "4:4",
+    "4:5",
+    "4:6",
+    "4:7",
+    "4:8",
+    "4:9"
+   ]
+  },
+  {
+   "nummer": "5",
+   "rubrik": "Rätten att ge ut periodiska skrifter",
+   "paragrafer": [
+    "5:1",
+    "5:2",
+    "5:3",
+    "5:4",
+    "5:5",
+    "5:6",
+    "5:7",
+    "5:8",
+    "5:9",
+    "5:10",
+    "5:11",
+    "5:12",
+    "5:13",
+    "5:14",
+    "5:15",
+    "5:16",
+    "5:17",
+    "5:18",
+    "5:19"
+   ]
+  },
+  {
+   "nummer": "6",
+   "rubrik": "Rätten att sprida tryckta skrifter",
+   "paragrafer": [
+    "6:1",
+    "6:2",
+    "6:3",
+    "6:4",
+    "6:5",
+    "6:6"
+   ]
+  },
+  {
+   "nummer": "7",
+   "rubrik": "Tryckfrihetsbrott, meddelarbrott och anskaffarbrott",
+   "paragrafer": [
+    "7:1",
+    "7:2",
+    "7:3",
+    "7:4",
+    "7:5",
+    "7:6",
+    "7:7",
+    "7:8",
+    "7:9",
+    "7:10",
+    "7:11",
+    "7:12",
+    "7:13",
+    "7:14",
+    "7:15",
+    "7:16",
+    "7:17",
+    "7:18",
+    "7:19",
+    "7:20",
+    "7:21",
+    "7:22",
+    "7:23",
+    "7:24",
+    "7:25",
+    "7:26",
+    "7:27",
+    "7:28",
+    "7:29"
+   ]
+  },
+  {
+   "nummer": "8",
+   "rubrik": "Ansvar för tryckfrihetsbrott",
+   "paragrafer": [
+    "8:1",
+    "8:2",
+    "8:3",
+    "8:4",
+    "8:5",
+    "8:6",
+    "8:7",
+    "8:8",
+    "8:9",
+    "8:10",
+    "8:11",
+    "8:12",
+    "8:13",
+    "8:14"
+   ]
+  },
+  {
+   "nummer": "9",
+   "rubrik": "Tillsyn och åtal",
+   "paragrafer": [
+    "9:1",
+    "9:2",
+    "9:3",
+    "9:4",
+    "9:5",
+    "9:6",
+    "9:7",
+    "9:8",
+    "9:9",
+    "9:10"
+   ]
+  },
+  {
+   "nummer": "10",
+   "rubrik": "Särskilda tvångsmedel",
+   "paragrafer": [
+    "10:1",
+    "10:2",
+    "10:3",
+    "10:4",
+    "10:5",
+    "10:6",
+    "10:7",
+    "10:8",
+    "10:9",
+    "10:10",
+    "10:11",
+    "10:12",
+    "10:13",
+    "10:14",
+    "10:15"
+   ]
+  },
+  {
+   "nummer": "11",
+   "rubrik": "Skadestånd",
+   "paragrafer": [
+    "11:1",
+    "11:2",
+    "11:3",
+    "11:4",
+    "11:5",
+    "11:6"
+   ]
+  },
+  {
+   "nummer": "12",
+   "rubrik": "Rättegången i tryckfrihetsmål",
+   "paragrafer": [
+    "12:1",
+    "12:2",
+    "12:3",
+    "12:4",
+    "12:5",
+    "12:6",
+    "12:7",
+    "12:8",
+    "12:9",
+    "12:10",
+    "12:11",
+    "12:12",
+    "12:13",
+    "12:14",
+    "12:15",
+    "12:16",
+    "12:17",
+    "12:18",
+    "12:19",
+    "12:20",
+    "12:21",
+    "12:22",
+    "12:23"
+   ]
+  },
+  {
+   "nummer": "13",
+   "rubrik": "Skrifter tryckta utomlands",
+   "paragrafer": [
+    "13:1",
+    "13:2",
+    "13:3",
+    "13:4",
+    "13:5",
+    "13:6",
+    "13:7",
+    "13:8",
+    "13:9",
+    "13:10"
+   ]
+  },
+  {
+   "nummer": "14",
+   "rubrik": "Allmänna bestämmelser",
+   "paragrafer": [
+    "14:1",
+    "14:2",
+    "14:3",
+    "14:4",
+    "14:5",
+    "14:6"
+   ]
+  }
+ ],
+ "moment": [
+  {
+   "rubrik": "Olika typer av skrifter",
+   "kapitel": "1",
+   "paragrafer": [
+    "1:2"
+   ]
+  },
+  {
+   "rubrik": "Tryckta skrifter",
+   "kapitel": "1",
+   "paragrafer": [
+    "1:3"
+   ]
+  },
+  {
+   "rubrik": "Periodiska skrifter",
+   "kapitel": "1",
+   "paragrafer": [
+    "1:4"
+   ]
+  },
+  {
+   "rubrik": "Bilagor i form av program eller tekniska upptagningar",
+   "kapitel": "1",
+   "paragrafer": [
+    "1:5",
+    "1:6"
+   ]
+  },
+  {
+   "rubrik": "Meddelarfrihet och anskaffarfrihet",
+   "kapitel": "1",
+   "paragrafer": [
+    "1:7"
+   ]
+  },
+  {
+   "rubrik": "Censurförbud och förbud mot andra hindrande åtgärder",
+   "kapitel": "1",
+   "paragrafer": [
+    "1:8"
+   ]
+  },
+  {
+   "rubrik": "Exklusivitetsprincipen",
+   "kapitel": "1",
+   "paragrafer": [
+    "1:9"
+   ]
+  },
+  {
+   "rubrik": "Instruktion för tillämpningen",
+   "kapitel": "1",
+   "paragrafer": [
+    "1:10"
+   ]
+  },
+  {
+   "rubrik": "Vissa frågor som får regleras i lag",
+   "kapitel": "1",
+   "paragrafer": [
+    "1:11",
+    "1:12",
+    "1:13"
+   ]
+  },
+  {
+   "rubrik": "Undantag för barnpornografi",
+   "kapitel": "1",
+   "paragrafer": [
+    "1:14"
+   ]
+  },
+  {
+   "rubrik": "Handlingsoffentlighet",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:1"
+   ]
+  },
+  {
+   "rubrik": "Begränsning av handlingsoffentligheten",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:2"
+   ]
+  },
+  {
+   "rubrik": "Handling",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:3"
+   ]
+  },
+  {
+   "rubrik": "Allmän handling",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:4"
+   ]
+  },
+  {
+   "rubrik": "Med myndighet jämställda organ",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:5"
+   ]
+  },
+  {
+   "rubrik": "Handling som förvaras hos myndighet",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:6",
+    "2:7",
+    "2:8"
+   ]
+  },
+  {
+   "rubrik": "Inkommen handling",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:9"
+   ]
+  },
+  {
+   "rubrik": "Upprättad handling",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:10"
+   ]
+  },
+  {
+   "rubrik": "Överlämnad handling inom en myndighet",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:11"
+   ]
+  },
+  {
+   "rubrik": "Minnesanteckning, utkast och koncept",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:12"
+   ]
+  },
+  {
+   "rubrik": "Handlingar som inte anses som allmänna",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:13",
+    "2:14"
+   ]
+  },
+  {
+   "rubrik": "Rätten att ta del av allmänna handlingar",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:15"
+   ]
+  },
+  {
+   "rubrik": "Kopior av allmänna handlingar",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:16"
+   ]
+  },
+  {
+   "rubrik": "Prövning av begäran",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:17",
+    "2:18",
+    "2:19",
+    "2:20"
+   ]
+  },
+  {
+   "rubrik": "Allmänna handlingar hos enskilda organ",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:21",
+    "2:22"
+   ]
+  },
+  {
+   "rubrik": "Bevarande och gallring",
+   "kapitel": "2",
+   "paragrafer": [
+    "2:23"
+   ]
+  },
+  {
+   "rubrik": "Tystnadsplikt",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:3",
+    "3:4"
+   ]
+  },
+  {
+   "rubrik": "Efterforskningsförbud",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:5"
+   ]
+  },
+  {
+   "rubrik": "Repressalieförbud",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:6"
+   ]
+  },
+  {
+   "rubrik": "Straff",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:7"
+   ]
+  },
+  {
+   "rubrik": "Andra upphovsmän än författare",
+   "kapitel": "3",
+   "paragrafer": [
+    "3:8"
+   ]
+  },
+  {
+   "rubrik": "Ursprungsuppgifter",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:2",
+    "4:3"
+   ]
+  },
+  {
+   "rubrik": "Skyldighet att bevara exemplar",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:4"
+   ]
+  },
+  {
+   "rubrik": "Straff",
+   "kapitel": "4",
+   "paragrafer": [
+    "4:5",
+    "4:6",
+    "4:7",
+    "4:8",
+    "4:9"
+   ]
+  },
+  {
+   "rubrik": "Ägare och utgivare",
+   "kapitel": "5",
+   "paragrafer": [
+    "5:1",
+    "5:2",
+    "5:3"
+   ]
+  },
+  {
+   "rubrik": "Utgivarens befogenhet",
+   "kapitel": "5",
+   "paragrafer": [
+    "5:4"
+   ]
+  },
+  {
+   "rubrik": "Anmälan om utgivare",
+   "kapitel": "5",
+   "paragrafer": [
+    "5:5",
+    "5:6"
+   ]
+  },
+  {
+   "rubrik": "Ställföreträdare för utgivare",
+   "kapitel": "5",
+   "paragrafer": [
+    "5:7",
+    "5:8"
+   ]
+  },
+  {
+   "rubrik": "Uppgift om utgivare",
+   "kapitel": "5",
+   "paragrafer": [
+    "5:9"
+   ]
+  },
+  {
+   "rubrik": "Utfärdande",
+   "kapitel": "5",
+   "paragrafer": [
+    "5:10",
+    "5:11"
+   ]
+  },
+  {
+   "rubrik": "Giltighet och förnyelse",
+   "kapitel": "5",
+   "paragrafer": [
+    "5:12"
+   ]
+  },
+  {
+   "rubrik": "Återkallelse",
+   "kapitel": "5",
+   "paragrafer": [
+    "5:13",
+    "5:14",
+    "5:15"
+   ]
+  },
+  {
+   "rubrik": "Straff",
+   "kapitel": "5",
+   "paragrafer": [
+    "5:16",
+    "5:17",
+    "5:18",
+    "5:19"
+   ]
+  },
+  {
+   "rubrik": "Undantag",
+   "kapitel": "6",
+   "paragrafer": [
+    "6:2",
+    "6:3"
+   ]
+  },
+  {
+   "rubrik": "Skyldighet att befordra tryckta skrifter",
+   "kapitel": "6",
+   "paragrafer": [
+    "6:4"
+   ]
+  },
+  {
+   "rubrik": "Straff",
+   "kapitel": "6",
+   "paragrafer": [
+    "6:5",
+    "6:6"
+   ]
+  },
+  {
+   "rubrik": "Vad som anses vara tryckfrihetsbrott",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:1"
+   ]
+  },
+  {
+   "rubrik": "Olaga hot",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:2"
+   ]
+  },
+  {
+   "rubrik": "Förtal",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:3"
+   ]
+  },
+  {
+   "rubrik": "Förolämpning",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:4"
+   ]
+  },
+  {
+   "rubrik": "Uppvigling",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:5"
+   ]
+  },
+  {
+   "rubrik": "Hets mot folkgrupp",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:6"
+   ]
+  },
+  {
+   "rubrik": "Olaga våldsskildring",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:7"
+   ]
+  },
+  {
+   "rubrik": "Hot mot tjänsteman",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:8"
+   ]
+  },
+  {
+   "rubrik": "Övergrepp i rättssak",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:9"
+   ]
+  },
+  {
+   "rubrik": "Uppror",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:10"
+   ]
+  },
+  {
+   "rubrik": "Brott mot medborgerlig frihet",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:11"
+   ]
+  },
+  {
+   "rubrik": "Högförräderi",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:12"
+   ]
+  },
+  {
+   "rubrik": "Krigsanstiftan",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:13"
+   ]
+  },
+  {
+   "rubrik": "Spioneri",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:14"
+   ]
+  },
+  {
+   "rubrik": "Obehörig befattning med hemlig uppgift",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:15"
+   ]
+  },
+  {
+   "rubrik": "Vårdslöshet med hemlig uppgift",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:16"
+   ]
+  },
+  {
+   "rubrik": "Landsförräderi eller landssvek",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:17"
+   ]
+  },
+  {
+   "rubrik": "Landsskadlig vårdslöshet",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:18"
+   ]
+  },
+  {
+   "rubrik": "Ryktesspridning till fara för rikets säkerhet",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:19"
+   ]
+  },
+  {
+   "rubrik": "Offentliggörandebrott",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:20"
+   ]
+  },
+  {
+   "rubrik": "Undantag",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:21"
+   ]
+  },
+  {
+   "rubrik": "Brott av meddelare",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:22"
+   ]
+  },
+  {
+   "rubrik": "Brott av anskaffare",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:23"
+   ]
+  },
+  {
+   "rubrik": "Påföljd",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:24"
+   ]
+  },
+  {
+   "rubrik": "Publicering av domen",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:25"
+   ]
+  },
+  {
+   "rubrik": "Konfiskering",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:26"
+   ]
+  },
+  {
+   "rubrik": "Borttagande ur en databas som innehåller bilagor",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:27",
+    "7:28"
+   ]
+  },
+  {
+   "rubrik": "Utgivningsförbud",
+   "kapitel": "7",
+   "paragrafer": [
+    "7:29"
+   ]
+  },
+  {
+   "rubrik": "Utgivare och ställföreträdare",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:1",
+    "8:2"
+   ]
+  },
+  {
+   "rubrik": "Ägare",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:3"
+   ]
+  },
+  {
+   "rubrik": "Tryckare",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:4"
+   ]
+  },
+  {
+   "rubrik": "Spridare",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:5"
+   ]
+  },
+  {
+   "rubrik": "Författare",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:6"
+   ]
+  },
+  {
+   "rubrik": "Utgivare",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:7"
+   ]
+  },
+  {
+   "rubrik": "Förläggare",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:8"
+   ]
+  },
+  {
+   "rubrik": "Tryckare",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:9"
+   ]
+  },
+  {
+   "rubrik": "Spridare",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:10"
+   ]
+  },
+  {
+   "rubrik": "Övergång av ansvar i vissa fall",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:11",
+    "8:12"
+   ]
+  },
+  {
+   "rubrik": "Invändning mot ansvar",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:13"
+   ]
+  },
+  {
+   "rubrik": "Ansvarets innebörd",
+   "kapitel": "8",
+   "paragrafer": [
+    "8:14"
+   ]
+  },
+  {
+   "rubrik": "Justitiekanslern och Riksdagens ombudsmän",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:1",
+    "9:2",
+    "9:3"
+   ]
+  },
+  {
+   "rubrik": "Regeringens anmälan och medgivande till åtal",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:4"
+   ]
+  },
+  {
+   "rubrik": "Preskription vid allmänt åtal",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:5",
+    "9:6"
+   ]
+  },
+  {
+   "rubrik": "Angivelse och enskilt åtal",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:7"
+   ]
+  },
+  {
+   "rubrik": "Konfiskering och borttagande utan åtal",
+   "kapitel": "9",
+   "paragrafer": [
+    "9:8",
+    "9:9",
+    "9:10"
+   ]
+  },
+  {
+   "rubrik": "Beslag inför konfiskering och åtal",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:1",
+    "10:2",
+    "10:3"
+   ]
+  },
+  {
+   "rubrik": "Tidsfrister",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:4"
+   ]
+  },
+  {
+   "rubrik": "Beslag efter åtal eller ansökan om konfiskering",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:5"
+   ]
+  },
+  {
+   "rubrik": "Prövning av beslag när ett mål avgörs",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:6"
+   ]
+  },
+  {
+   "rubrik": "Uppgifter i beslut om beslag",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:7"
+   ]
+  },
+  {
+   "rubrik": "Verkställighet av beslag",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:8",
+    "10:9",
+    "10:10",
+    "10:11"
+   ]
+  },
+  {
+   "rubrik": "Utredningsbeslag",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:12"
+   ]
+  },
+  {
+   "rubrik": "Tillfälligt utgivningsförbud",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:13"
+   ]
+  },
+  {
+   "rubrik": "Förvar i avvaktan på beslag",
+   "kapitel": "10",
+   "paragrafer": [
+    "10:14",
+    "10:15"
+   ]
+  },
+  {
+   "rubrik": "Allmänna förutsättningar",
+   "kapitel": "11",
+   "paragrafer": [
+    "11:1"
+   ]
+  },
+  {
+   "rubrik": "Vem som är ansvarig",
+   "kapitel": "11",
+   "paragrafer": [
+    "11:2",
+    "11:3",
+    "11:4",
+    "11:5"
+   ]
+  },
+  {
+   "rubrik": "Skadestånd när straff för brottet inte kan dömas ut",
+   "kapitel": "11",
+   "paragrafer": [
+    "11:6"
+   ]
+  },
+  {
+   "rubrik": "Tryckfrihetsmål",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:1",
+    "12:2"
+   ]
+  },
+  {
+   "rubrik": "Prövningen",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:3",
+    "12:4",
+    "12:5",
+    "12:6"
+   ]
+  },
+  {
+   "rubrik": "Jurygrupper",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:7"
+   ]
+  },
+  {
+   "rubrik": "Val",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:8",
+    "12:9"
+   ]
+  },
+  {
+   "rubrik": "Behörighetskrav och andra krav på juryledamöter",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:10"
+   ]
+  },
+  {
+   "rubrik": "Juryledamöters avgång och ersättare",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:11",
+    "12:12"
+   ]
+  },
+  {
+   "rubrik": "Överklagande av val av juryledamot",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:13"
+   ]
+  },
+  {
+   "rubrik": "Förfarandet när jury bildas",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:14",
+    "12:15",
+    "12:16",
+    "12:17"
+   ]
+  },
+  {
+   "rubrik": "Förfarandet vid jäv eller laga förfall för juryledamot",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:18"
+   ]
+  },
+  {
+   "rubrik": "Gemensam jury",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:19"
+   ]
+  },
+  {
+   "rubrik": "Talan om skadestånd eller konfiskering",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:20",
+    "12:21"
+   ]
+  },
+  {
+   "rubrik": "Närmare föreskrifter om rättegången",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:22"
+   ]
+  },
+  {
+   "rubrik": "Krig eller krigsfara",
+   "kapitel": "12",
+   "paragrafer": [
+    "12:23"
+   ]
+  },
+  {
+   "rubrik": "Grundlagens tillämplighet",
+   "kapitel": "13",
+   "paragrafer": [
+    "13:1",
+    "13:2",
+    "13:3",
+    "13:4"
+   ]
+  },
+  {
+   "rubrik": "Ansvar för den som har lämnat ut skriften för spridning",
+   "kapitel": "13",
+   "paragrafer": [
+    "13:5"
+   ]
+  },
+  {
+   "rubrik": "Skyldighet att bevara exemplar samt pliktleverans",
+   "kapitel": "13",
+   "paragrafer": [
+    "13:6"
+   ]
+  },
+  {
+   "rubrik": "Meddelar- och anskaffarfrihet",
+   "kapitel": "13",
+   "paragrafer": [
+    "13:7",
+    "13:8",
+    "13:9",
+    "13:10"
+   ]
+  },
+  {
+   "rubrik": "Resning i tryckfrihetsmål",
+   "kapitel": "14",
+   "paragrafer": [
+    "14:1"
+   ]
+  },
+  {
+   "rubrik": "Tillsättande av en ny jury",
+   "kapitel": "14",
+   "paragrafer": [
+    "14:2"
+   ]
+  },
+  {
+   "rubrik": "Skyndsam handläggning",
+   "kapitel": "14",
+   "paragrafer": [
+    "14:3"
+   ]
+  },
+  {
+   "rubrik": "Internationellt rättsligt bistånd",
+   "kapitel": "14",
+   "paragrafer": [
+    "14:4"
+   ]
+  },
+  {
+   "rubrik": "Andra än svenska medborgare och svenska juridiska personer",
+   "kapitel": "14",
+   "paragrafer": [
+    "14:5"
+   ]
+  },
+  {
+   "rubrik": "Frågor som inte regleras i grundlagen",
+   "kapitel": "14",
+   "paragrafer": [
+    "14:6"
+   ]
+  }
+ ]
+}

@@ -826,6 +826,86 @@
       "igenkanning": "Leta efter flera datum i samma scenario: beslutsdag, dagen då parten fick del av beslutet och dagen då överklagandet kom in. Kontrollera också vart överklagandet skickades.",
       "lagrum": ["44 § FL", "45 § FL", "43 § FL"],
       "se_aven": ["ratt-att-overklaga-beslut"]
+    },
+    {
+      "id": "normgivningsmakt",
+      "term": "Normgivningsmakt och bemyndigande",
+      "omrade_id": "statsratt",
+      "kapitel": "Kap. 2",
+      "modul_sida": "sidor/18_Statsratt.py",
+      "definition": "Normgivningsmakten är rätten att besluta föreskrifter. Riksdagen beslutar lagar och regeringen beslutar förordningar. Ett bemyndigande är ett uppdrag att besluta föreskrifter som ges i lag eller förordning.",
+      "forklaring": "Vissa ämnen kräver lag, till exempel regler om enskildas skyldigheter mot det allmänna. En del av dem får riksdagen lämna över till regeringen genom ett bemyndigande. Utan bemyndigande får regeringen besluta föreskrifter om verkställighet av lag och sådant som inte enligt grundlag ska beslutas av riksdagen.",
+      "exempel": "Regeringen vill införa en anmälningsplikt för en viss verksamhet. Det är en skyldighet för enskilda. Regeringen behöver därför ett bemyndigande från riksdagen.",
+      "igenkanning": "Leta efter en förordning eller en myndighetsföreskrift som ger någon en skyldighet. Signalord: regeringen har beslutat, myndigheten kräver, utan stöd i lag. Fråga sedan var bemyndigandet finns.",
+      "lagrum": ["8 kap. 1 § RF", "8 kap. 2 § RF", "8 kap. 3 § RF", "8 kap. 7 § RF"],
+      "se_aven": ["lagprovning"]
+    },
+    {
+      "id": "lagprovning",
+      "term": "Lagprövning",
+      "omrade_id": "statsratt",
+      "kapitel": "Kap. 2",
+      "modul_sida": "sidor/18_Statsratt.py",
+      "definition": "En domstol eller ett annat offentligt organ som finner att en föreskrift strider mot grundlag eller annan överordnad författning får inte tillämpa föreskriften.",
+      "forklaring": "Detsamma gäller om föreskriften har kommit till på ett sätt som i något väsentligt hänseende avviker från den ordning som gäller. När det är en lag som prövas ska det särskilt beaktas att riksdagen är folkets främsta företrädare och att grundlag går före lag. Prövningen leder till att föreskriften inte tillämpas i fallet. Den upphävs inte.",
+      "exempel": "En förordning innehåller en regel som strider mot en lag. Domstolen dömer efter lagen och bortser från regeln i förordningen.",
+      "igenkanning": "Leta efter två regler på olika nivåer som inte går att förena. Signalord: strider mot grundlagen, överordnad, får den tillämpas? Bestäm först vem som prövar: en domstol eller ett annat offentligt organ.",
+      "skillnaden": "11 kap. 14 § RF gäller domstolar. 12 kap. 10 § RF gäller andra offentliga organ, till exempel förvaltningsmyndigheter.",
+      "lagrum": ["11 kap. 14 § RF", "12 kap. 10 § RF"],
+      "se_aven": ["normgivningsmakt"]
+    },
+    {
+      "id": "retroaktiv-lagstiftning",
+      "term": "Förbud mot retroaktiv lag",
+      "omrade_id": "statsratt",
+      "kapitel": "Kap. 3",
+      "modul_sida": "sidor/18_Statsratt.py",
+      "definition": "Ingen får dömas till straff för en gärning som inte var straffbelagd när den begicks, och inte heller till ett svårare straff än det som var föreskrivet då.",
+      "forklaring": "Förbudet gäller också förverkande och andra särskilda rättsverkningar av brott. För skatt och statliga avgifter finns ett liknande skydd, men där finns undantag. Riksdagen får vid särskilda skäl låta en lag omfatta tiden före ikraftträdandet om ett förslag, eller ett meddelande om att ett förslag är att vänta, redan hade lämnats till riksdagen. Ett annat undantag gäller vid krig, krigsfara och svår ekonomisk kris.",
+      "exempel": "En handling blir straffbar den 1 juni. Den som gjorde samma sak i maj får inte dömas till straff för det.",
+      "igenkanning": "Leta efter flera datum: när gärningen begicks, när lagen trädde i kraft och när domstolen dömer. Signalord: ny lag, skärpt straff, gäller även tidigare.",
+      "lagrum": ["2 kap. 10 § RF"],
+      "se_aven": ["lagprovning"]
+    },
+    {
+      "id": "begransning-av-fri-och-rattigheter",
+      "term": "Begränsning av yttrandefriheten",
+      "omrade_id": "statsratt",
+      "kapitel": "Kap. 3",
+      "modul_sida": "sidor/18_Statsratt.py",
+      "definition": "Yttrandefriheten får begränsas genom lag, men bara för godtagbara ändamål och aldrig mer än vad som är nödvändigt.",
+      "forklaring": "Prövningen sker i steg. Formen ska vara lag, med vissa undantag efter bemyndigande. Ändamålet ska vara godtagbart i ett demokratiskt samhälle. Begränsningen får inte gå utöver vad som är nödvändigt eller hota den fria åsiktsbildningen, och den får inte göras enbart på grund av åskådning. För yttrandefriheten räknar regeringsformen dessutom upp vilka intressen som kan motivera en begränsning. I övrigt krävs särskilt viktiga skäl.",
+      "exempel": "En lag förbjuder högtalare på torg nattetid oavsett vad som sägs. Regeln gäller sättet att sprida yttranden och anses inte som en begränsning. Ett förbud mot vissa åsikter är däremot en begränsning som måste prövas steg för steg.",
+      "igenkanning": "Leta efter ett förbud från det allmänna som träffar vad människor får säga. Signalord: förbjuder, tillstånd, budskap. Fråga först om regeln gäller innehållet eller bara sättet att sprida det.",
+      "lagrum": ["2 kap. 1 § RF", "2 kap. 20 § RF", "2 kap. 21 § RF", "2 kap. 23 § RF"],
+      "se_aven": ["lagprovning"]
+    },
+    {
+      "id": "allman-handling",
+      "term": "Allmän handling",
+      "omrade_id": "statsratt",
+      "kapitel": "Kap. 3",
+      "modul_sida": "sidor/18_Statsratt.py",
+      "definition": "En handling är allmän om den förvaras hos en myndighet och är inkommen dit eller upprättad där.",
+      "forklaring": "En handling har kommit in när den har anlänt till myndigheten. Den är upprättad när den har expedierats, när ärendet är slutbehandlat eller när den har färdigställts på annat sätt. Utkast och minnesanteckningar som inte har expedierats är som huvudregel inte allmänna. Att en handling är allmän betyder inte att allt i den får lämnas ut, eftersom sekretess kan gälla.",
+      "exempel": "Ett brev kommer till en myndighet på måndagen. Det är allmänt från och med då, även om det registreras först på onsdagen. Handläggarens utkast till svar är inte allmänt.",
+      "igenkanning": "Ställ tre frågor i ordning: är det en handling, förvaras den hos myndigheten och är den inkommen eller upprättad? Signalord: utkast, minnesanteckning, brev, diarium.",
+      "skillnaden": "Allmän = handlingen omfattas av reglerna om insyn. Offentlig = den omfattas inte av sekretess och får lämnas ut.",
+      "lagrum": ["2 kap. 3 § TF", "2 kap. 4 § TF", "2 kap. 9 § TF", "2 kap. 10 § TF", "2 kap. 12 § TF"],
+      "se_aven": ["utlamnande-av-allman-handling"]
+    },
+    {
+      "id": "utlamnande-av-allman-handling",
+      "term": "Rätten att ta del av en allmän handling",
+      "omrade_id": "statsratt",
+      "kapitel": "Kap. 3",
+      "modul_sida": "sidor/18_Statsratt.py",
+      "definition": "Den som begär en allmän handling som får lämnas ut ska få läsa den på plats genast eller så snart det är möjligt, utan avgift.",
+      "forklaring": "En kopia får kosta enligt en fastställd avgift och ska behandlas skyndsamt. Myndigheten får inte fråga vem du är eller varför du vill ha handlingen mer än vad som behövs för att pröva om det finns hinder mot att lämna ut den. Om bara en del är hemlig ska resten lämnas ut i avskrift eller kopia. Ett avslag får överklagas.",
+      "exempel": "En kommun kräver att den som vill läsa ett protokoll ska förklara sitt syfte. Protokollet innehåller inget hemligt. Då finns inget skäl att fråga.",
+      "igenkanning": "Leta efter villkor som myndigheten ställer. Signalord: varför vill du ha den, vem är du, det kostar, du får vänta. Skilj mellan att läsa på plats och att få en kopia.",
+      "lagrum": ["2 kap. 15 § TF", "2 kap. 16 § TF", "2 kap. 18 § TF", "2 kap. 19 § TF"],
+      "se_aven": ["allman-handling"]
     }
   ]
 }

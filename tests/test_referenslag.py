@@ -14,28 +14,28 @@ from utils.rattskarta import _bygg_lagpost
 
 
 def test_referenslag_byggs_utan_registerkrav():
-    """RF finns inte i kursregistret men ska ändå gå att bygga som referens."""
+    """YGL finns inte i kursregistret men ska ändå gå att bygga som referens."""
     post = _bygg_lagpost(
         {
-            "forkortning": "RF",
-            "namn": "Regeringsformen",
-            "sfs": "1974:152",
-            "beskrivning": "Statsskicket och de grundläggande fri- och rättigheterna.",
+            "forkortning": "YGL",
+            "namn": "Yttrandefrihetsgrundlagen",
+            "sfs": "1991:1469",
+            "beskrivning": "Yttrandefriheten i radio, tv, film och andra medier utöver tryck.",
             "referens": True,
         }
     )
     assert post.ar_referens is True
-    assert post.forkortning == "RF"
-    assert post.namn == "Regeringsformen"
-    assert post.sfs == "1974:152"
+    assert post.forkortning == "YGL"
+    assert post.namn == "Yttrandefrihetsgrundlagen"
+    assert post.sfs == "1991:1469"
 
 
 def test_referenslag_med_sfs_far_lagen_nu_lank():
     post = _bygg_lagpost(
-        {"forkortning": "RF", "namn": "Regeringsformen", "sfs": "1974:152",
+        {"forkortning": "YGL", "namn": "Yttrandefrihetsgrundlagen", "sfs": "1991:1469",
          "beskrivning": "x", "referens": True}
     )
-    assert post.url == "https://lagen.nu/1974:152"
+    assert post.url == "https://lagen.nu/1991:1469"
 
 
 def test_referenslag_med_explicit_url_behover_ingen_sfs():
@@ -53,10 +53,10 @@ def test_referenslag_med_explicit_url_behover_ingen_sfs():
 def test_referenslag_kraver_namn_och_lankkalla():
     """Utan namn, och utan antingen SFS eller url, går ingen länk att bygga."""
     with pytest.raises(ValueError):
-        _bygg_lagpost({"forkortning": "RF", "beskrivning": "x", "referens": True})
+        _bygg_lagpost({"forkortning": "YGL", "beskrivning": "x", "referens": True})
     with pytest.raises(ValueError):
         _bygg_lagpost(
-            {"forkortning": "RF", "namn": "Regeringsformen",
+            {"forkortning": "YGL", "namn": "Yttrandefrihetsgrundlagen",
              "beskrivning": "x", "referens": True}
         )
 
@@ -64,15 +64,15 @@ def test_referenslag_kraver_namn_och_lankkalla():
 def test_registerlag_kraver_fortfarande_registermedlemskap():
     """Grundningsprincipen står kvar för icke-referenslagar: okänd lag = fel."""
     with pytest.raises(ValueError):
-        _bygg_lagpost({"forkortning": "RF", "beskrivning": "x", "nar": "y"})
+        _bygg_lagpost({"forkortning": "YGL", "beskrivning": "x", "nar": "y"})
 
 
 def test_referenslag_lacker_inte_in_i_kursregistret():
-    """Registret ska förbli exakt appens 22 lagar även med referensnoder i trädet."""
+    """Registret ska förbli exakt appens 24 lagar även med referensnoder i trädet."""
     from utils.lagrum import giltiga_forkortningar
 
-    assert len(giltiga_forkortningar()) == 22
-    assert "RF" not in giltiga_forkortningar()
+    assert len(giltiga_forkortningar()) == 24
+    assert "YGL" not in giltiga_forkortningar()
 
 
 def test_referensnoder_ar_klickbara_lagen_nu_lankar():
@@ -81,10 +81,10 @@ def test_referensnoder_ar_klickbara_lagen_nu_lankar():
     graf = bygg_taxonomigraf()
     referens = [n for n in graf["noder"] if n["grupp"] == GRUPP_REFERENS]
     assert referens, "Inga referensnoder i grafen"
-    rf = next((n for n in referens if n.get("forkortning") == "RF"), None)
-    assert rf is not None, "Regeringsformen saknas som referensnod"
-    assert rf["url"] == "https://lagen.nu/1974:152"
-    assert "utanför appens urval" in rf["titel"].lower()
+    ygl = next((n for n in referens if n.get("forkortning") == "YGL"), None)
+    assert ygl is not None, "Yttrandefrihetsgrundlagen saknas som referensnod"
+    assert ygl["url"] == "https://lagen.nu/1991:1469"
+    assert "utanför appens urval" in ygl["titel"].lower()
 
 
 def test_toggle_doljer_referenslagar_och_deras_tomma_grenar():
@@ -106,11 +106,12 @@ def test_toggle_doljer_referenslagar_och_deras_tomma_grenar():
     kurs_utan = {n["id"] for n in utan["noder"] if n["grupp"] == GRUPP_LAG}
     assert kurs_med == kurs_utan
 
-    # Rena referensgrenar (statsrätt, skatterätt, EU-rätt) städas bort helt.
+    # Rena referensgrenar (skatterätt, EU-rätt) städas bort helt.
     labels_utan = {n["label"] for n in utan["noder"]}
-    for borta in ("Statsrätt", "Skatterätt", "Internationell rätt & EU-rätt"):
+    for borta in ("Skatterätt", "Internationell rätt & EU-rätt"):
         assert borta not in labels_utan, f"{borta} borde vara dold utan referens"
     # Grenar med registerlag finns kvar.
+    assert "Statsrätt" in labels_utan
     assert "Straffrätt" in labels_utan
     assert "Civilrätt" in labels_utan
 
@@ -132,7 +133,7 @@ def test_referenslag_ar_inte_verifierbara_i_rattningen():
     """En referenslag ska aldrig kunna bli VERIFIERAD i en lagrumsjakt."""
     from utils.lagrum import STATUS_VERIFIERAD, extrahera_lagrum, validera_lagrum
 
-    refs = extrahera_lagrum("regeringsformen 2 §")
+    refs = extrahera_lagrum("yttrandefrihetsgrundlagen 2 §")
     # Antingen ingen träff alls, eller en träff som inte är verifierad.
     if refs:
         assert validera_lagrum(refs[0]) != STATUS_VERIFIERAD
