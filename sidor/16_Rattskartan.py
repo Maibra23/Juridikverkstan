@@ -116,7 +116,7 @@ with flik_system:
         value=True,
         help=(
             "Referenslagar är klickbara översiktsnoder utanför appens urval, t.ex. "
-            "grundlagarna, skatterätten och EU-rätten. "
+            "skatterätten, socialrätten och EU-rätten. "
             "Avmarkera för en karta med bara de lagar appen rättar mot."
         ),
     )

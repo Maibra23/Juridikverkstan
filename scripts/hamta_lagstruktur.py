@@ -54,7 +54,10 @@ from hamta_lagtext import (  # noqa: E402
     riksdagen_url,
 )
 
-from utils.lagstruktur_extrahering import extrahera_struktur  # noqa: E402
+from utils.lagstruktur_extrahering import (  # noqa: E402
+    extrahera_struktur,
+    gallande_dokument,
+)
 
 LAGRUM_PATH = ROT / "data" / "lagrum.json"
 STRUKTUR_DIR = ROT / "data" / "lagstruktur"
@@ -101,7 +104,7 @@ def _form(kapitel: list[dict], moment: list[dict]) -> str:
 
 def hamta_lag(lag: dict, *, tyst: bool = False) -> tuple[int, int]:
     """Hämta och spara en lags struktur. Returnerar (antal kapitel, antal moment)."""
-    html = hamta_riksdagen_html(lag["sfs"])
+    html = gallande_dokument(hamta_riksdagen_html(lag["sfs"]), date.today())
     kapitel, moment = extrahera_struktur(
         html, kapitelindelad=bool(lag["kapitelindelad"])
     )

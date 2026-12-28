@@ -26,16 +26,17 @@ from utils.lagrum import (
 
 # --- Register ---------------------------------------------------------------
 
-def test_register_laddas_med_22_lagar():
+def test_register_laddas_med_24_lagar():
     """Antalet har vuxit med de moduler som tillkommit efter granskningen.
 
     18 -> 20: GFL och LFF med Personrätt och Allmän förmögenhetsrätt.
     20 -> 21: PreskL med Fordringsrätt.
-    21 -> 22: FL med Förvaltningsrätt. Testet är ett skydd mot att lagar
+    21 -> 22: FL med Förvaltningsrätt.
+    22 -> 24: RF och TF med Statsrätt. Testet är ett skydd mot att lagar
     tappas bort vid redigering av lagrum.json.
     """
     reg = lagrum_register()
-    assert len(reg) == 22
+    assert len(reg) == 24
 
 
 def test_register_innehaller_forvantade_forkortningar():
@@ -302,6 +303,28 @@ def test_lagen_nu_url_paragraflag():
 
 def test_lagen_nu_url_kapitellag():
     assert lagen_nu_url("3 kap. 1 § SkL") == "https://lagen.nu/1972:207#K3P1"
+
+
+def test_lagen_nu_url_kapitel_utan_ankare():
+    """Grundlagarnas första kapitel saknar kapitelankare hos lagen.nu."""
+    assert lagen_nu_url("1 kap. 9 § RF") == "https://lagen.nu/1974:152#P9"
+    assert lagen_nu_url("1 kap. 8 § TF") == "https://lagen.nu/1949:105#P8"
+    assert lagen_nu_url("2 kap. 1 § RF") == "https://lagen.nu/1974:152#K2P1"
+
+
+def test_ogiltigt_kapitel_utan_ankare_avvisas():
+    from utils.lagrum import _validera_ra_lag
+
+    rad = {
+        "forkortning": "XL", "namn": "Testlag", "sfs": "2000:1",
+        "lagen_nu_bas_url": "https://lagen.nu/2000:1", "kapitelindelad": True,
+        "lagavsnitt": [
+            {"kapitel": "1", "paragraf_fran": 1, "paragraf_till": 2, "beskrivning": "x"}
+        ],
+        "kapitel_utan_ankare": ["K1"],
+    }
+    with pytest.raises(ValueError, match="kapitel utan ankare"):
+        _validera_ra_lag(rad)
 
 
 def test_lagen_nu_url_okand_lag_ar_none():

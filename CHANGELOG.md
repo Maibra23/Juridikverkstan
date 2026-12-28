@@ -7,10 +7,13 @@ versionen först.
 
 ### Nytt
 
+- Ny modul, Statsrätt, med sex rättsfall, åtta flervalsfrågor och fyra uppgifter
+  i lagrumsjakten. Regeringsformen och tryckfrihetsförordningen finns i registret
+  med lagtext, i Rättskartan och med sex nyckelbegrepp.
 - Ny modul, Förvaltningsrätt, med fyra rättsfall, åtta flervalsfrågor och fyra
   uppgifter i lagrumsjakten. Förvaltningslagen finns i registret med hela
   lagtexten, i Rättskartan och med fem nyckelbegrepp.
-- Arton nya rättsfall. Varje modul har nu minst tre, och appen har fyrtioen.
+- Arton nya rättsfall. Varje modul har nu minst tre. Med Statsrätt har appen fyrtiosju.
 - Lagtexten rymmer även paragrafer med bokstav, till exempel 6 kap. 2 a § FB.
 - Du kan spara dina framsteg som en fil på startsidan och öppna den nästa gång.
 - När en paragraf har ändrats kan du läsa den tidigare lydelsen under den
@@ -26,6 +29,8 @@ versionen först.
 
 ### Rättat
 
+- Tre paragrafer visade en annan regel som sin tidigare lydelse: 4 a § LAS,
+  2 kap. 2 § KonkL och 8 kap. 52 § ABL. De hade bytt nummer när lagen ändrades.
 - Facit i fastighetsrättens första rättsfall sade att en muntlig
   överenskommelse aldrig kan ge köparen någon rätt. Det skiljer nu mellan
   villkoren som måste stå i köpehandlingen och övriga villkor.

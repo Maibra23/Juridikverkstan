@@ -4,7 +4,7 @@
  "sfs": "2005:551",
  "kalla": "https://data.riksdagen.se/dokument/sfs-2005-551.json",
  "kallnamn": "Riksdagens öppna data",
- "hamtad": "2026-07-31",
+ "hamtad": "2026-12-27",
  "licens": "Författningstext, undantagen upphovsrätt enligt 9 § upphovsrättslagen. Hämtad från Riksdagens öppna data. Källa: Sveriges riksdag.",
  "kapitelindelad": true,
  "kapitel": [
@@ -4051,13 +4051,6 @@
    "kapitel": "19",
    "paragrafer": [
     "19:31"
-   ]
-  },
-  {
-   "rubrik": "Överlåtelse av egna aktier på en reglerad marknad eller en motsvarande marknad utanför Europeiska ekonomiska samarbetsområdet",
-   "kapitel": "19",
-   "paragrafer": [
-    "19:32"
    ]
   },
   {

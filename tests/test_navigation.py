@@ -125,9 +125,13 @@ def test_sida_for_namn_okant_namn_ger_none():
     assert sida_for_namn("Påhittad modul") is None
 
 
-def test_sida_for_namn_planerad_modul_ger_none():
-    """Statsrätt saknar sida i trädet och kan därför aldrig slås upp."""
-    assert sida_for_namn("Statsrätt") is None
+def test_sida_for_namn_planerad_modul_ger_none(monkeypatch):
+    """En planerad modul saknar sida i trädet och kan därför aldrig slås upp."""
+    from utils import navigation
+
+    trad = (navigation.Grupp("OFFENTLIG RÄTT", (navigation.Modul("Skatterätt"),)),)
+    monkeypatch.setattr(navigation, "NAV_TRAD", trad)
+    assert sida_for_namn("Skatterätt") is None
 
 
 # --- registrera_besok ---------------------------------------------------------
@@ -181,7 +185,7 @@ def test_nasta_ovningsmodul_utan_framsteg_ger_forsta():
 
 def test_nasta_ovningsmodul_hoppar_over_paborjade():
     nasta = nasta_ovningsmodul(
-        frozenset({"Juridisk metod", "Förvaltningsrätt", "Personrätt"})
+        frozenset({"Juridisk metod", "Statsrätt", "Förvaltningsrätt", "Personrätt"})
     )
     assert nasta.namn == "Allmän förmögenhetsrätt"
 
@@ -206,7 +210,7 @@ def test_cta_mal_ny_session_ger_appens_forsta_modul():
 def test_cta_mal_foredrar_nasta_i_kursordning_framfor_senast_besokt():
     """Kärnan i ändringen: senast besökta modul får inte låsa studenten."""
     mal = cta_mal("Associationsrätt", pabborjade=frozenset({"Juridisk metod"}))
-    assert mal.titel == "Förvaltningsrätt"
+    assert mal.titel == "Statsrätt"
     assert mal.ateruppta is False
     assert mal.skal != NY_STUDENT_SKAL
 

@@ -692,22 +692,19 @@ def test_planerade_moduler_i_samma_grupp_delar_rad(monkeypatch):
     """Två obyggda moduler behöver inte två rader (design_system.md 4.1)."""
     rader: list[str] = []
     monkeypatch.setattr(ui.st, "html", rader.append)
-    ui._rendera_barn((Modul("Statsrätt"), Modul("Skatterätt")), 1, frozenset())
+    ui._rendera_barn((Modul("Skatterätt"), Modul("Socialrätt")), 1, frozenset())
     assert rader == [
-        '<div class="jok-nav-kommer">Statsrätt och skatterätt (kommer)</div>'
+        '<div class="jok-nav-kommer">Skatterätt och socialrätt (kommer)</div>'
     ]
 
 
-def test_planerad_modul_visas_men_ar_ingen_lank(monkeypatch):
-    """Appens omfattning ska synas, även de delar som inte är byggda."""
+def test_alla_moduler_i_panelen_ar_byggda(monkeypatch):
+    """Statsrätt var den sista planerade modulen. Nu är varje rad en länk."""
     html_rader, lanknamn = _sidopanel_rader(monkeypatch)
 
-    kommer = [rad for rad in html_rader if "(kommer)" in rad]
-    assert len(kommer) == 1, f"Förväntade en enda (kommer)-rad, fick {kommer}"
-    assert "Statsrätt" in kommer[0]
+    assert not [rad for rad in html_rader if "(kommer)" in rad]
     assert _har_rubrik(html_rader, "OFFENTLIG RÄTT")
-    assert "Förvaltningsrätt" in lanknamn
-    assert "Statsrätt" not in lanknamn, "En planerad modul får aldrig bli en länk"
+    assert {"Statsrätt", "Förvaltningsrätt"} <= set(lanknamn)
 
 
 def test_kondenseringen_ritar_farre_rader_an_tradet_har_noder(monkeypatch):

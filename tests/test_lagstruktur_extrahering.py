@@ -11,12 +11,14 @@ test som beror på det är inte ett test utan en väderleksrapport.
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 
 import pytest
 
 from utils.lagstruktur_extrahering import (
     extrahera_struktur,
+    gallande_dokument,
     paragrafnyckel,
     rensa_html,
 )
@@ -150,3 +152,71 @@ def test_paragrafer_forekommer_bara_en_gang_per_rubrik(kkopl):
     kapitel, moment = kkopl
     for post in [*kapitel, *moment]:
         assert len(post["paragrafer"]) == len(set(post["paragrafer"]))
+
+
+# --- Bara den gällande versionen --------------------------------------------
+
+IDAG = date(2026, 12, 25)
+
+
+def _del(kapitel: int, rubrik: str) -> str:
+    return (
+        f'<h3 name="K{kapitel}">{kapitel} kap. {rubrik}</h3>'
+        f'<a class="paragraf" name="K{kapitel}P1"><b>1 §</b></a> Text.'
+    )
+
+
+def _rubriker(html: str, idag: date = IDAG) -> list[str]:
+    kapitel, _moment = extrahera_struktur(
+        gallande_dokument(html, idag), kapitelindelad=True
+    )
+    return [k["rubrik"] for k in kapitel]
+
+
+def test_omtryckt_lag_lases_bara_i_den_gallande_versionen():
+    """Regeringsformen låg två gånger i samma dokument i december 2026."""
+    html = (
+        _del(1, "Gammal") + "/Omtryck träder i kraft I:2027-01-01/" + _del(1, "Ny")
+    )
+    assert _rubriker(html) == ["Gammal"]
+    assert _rubriker(html, date(2027, 1, 1)) == ["Ny"]
+
+
+@pytest.mark.parametrize("ord_", ["Kapitlet", "Kaptlet"])
+def test_kapitel_som_inte_tratt_i_kraft_faller_bort(ord_: str):
+    html = (
+        _del(1, "Ett")
+        + f"/{ord_} träder i kraft I:2027-07-01/"
+        + _del(2, "Kommande")
+        + _del(3, "Tre")
+    )
+    assert _rubriker(html) == ["Ett", "Tre"]
+    assert _rubriker(html, date(2027, 7, 1)) == ["Ett", "Kommande", "Tre"]
+
+
+def test_kapitel_som_upphort_faller_bort():
+    html = _del(1, "Ett") + "/Kapitlet upphör att gälla U:2026-01-01/" + _del(2, "Två")
+    assert _rubriker(html) == ["Ett"]
+    assert _rubriker(html, date(2025, 12, 31)) == ["Ett", "Två"]
+
+
+def test_markning_utan_datum_galler_inte_an():
+    html = (
+        _del(1, "Ett")
+        + "/Kapitlet träder i kraft I:den dag som regeringen bestämmer/"
+        + _del(2, "Kommande")
+    )
+    assert _rubriker(html) == ["Ett"]
+
+
+def test_kommande_rubrik_faller_bort_men_paragraferna_blir_kvar():
+    html = (
+        "/Rubriken upphör att gälla U:2027-01-01/<h4>Gammal rubrik</h4>"
+        "/Rubriken träder i kraft I:2027-01-01/<h4>Ny rubrik</h4>"
+        '<a class="paragraf" name="K1P1"><b>1 §</b></a> Text.'
+    )
+    fore = gallande_dokument(html, IDAG)
+    assert "Gammal rubrik" in fore and "Ny rubrik" not in fore
+    assert "K1P1" in fore
+    efter = gallande_dokument(html, date(2027, 1, 1))
+    assert "Ny rubrik" in efter and "Gammal rubrik" not in efter

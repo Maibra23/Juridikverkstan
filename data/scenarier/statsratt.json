@@ -1,0 +1,438 @@
+{
+  "_beskrivning": "Deterministiska basscenarier för modulen Statsrätt (kap 2 och 3). Läses av utils/scenarier.py. Varje lagrum måste verifieras mot data/lagrum.json.",
+  "modul": "Statsrätt",
+  "omrade": "Grundlagarna, normgivningsmakten och lagprövningen, förbudet mot retroaktiva straff, yttrandefrihetens gränser, myndigheternas självständighet samt rätten att ta del av allmänna handlingar.",
+  "lagar": ["RF", "TF"],
+  "case": [
+    {
+      "id": "sta-case-1",
+      "rubrik": "Straffet som kom efteråt",
+      "svarighetsgrad": "grund",
+      "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
+      "scenariotext": "Den 3 mars 2026 flyger Sami en drönare över en badplats. Då finns ingen regel som förbjuder det. Den 1 juni träder en ny lag i kraft som ger böter för sådana flygningar. I lagen står att den även ska användas på flygningar som gjordes tidigare under samma år. Den 5 juli flyger Sami över badplatsen igen. Den 1 september skärps lagen, så att straffet blir fängelse i stället för böter. I oktober prövar domstolen båda flygningarna, och åklagaren yrkar fängelse för dem. Lagen är påhittad för övningen.",
+      "facit": {
+        "rattsfraga": "Får domstolen döma Sami för de två flygningarna, och i så fall till vilket straff?",
+        "lagrum": [
+          "2 kap. 10 § RF",
+          "11 kap. 14 § RF"
+        ],
+        "tillampningspunkter": [
+          "Det avgörande är vilka regler som gällde den dag då varje gärning begicks, inte den dag då domstolen dömer (2 kap. 10 § RF). Flygningarna måste därför prövas var för sig.",
+          "Den 3 mars var gärningen inte belagd med någon brottspåföljd. Då får ingen dömas till straff för den (2 kap. 10 § RF).",
+          "Lagen säger visserligen att den gäller även tidigare flygningar. Den delen strider mot grundlagen, och en domstol får inte tillämpa en föreskrift som strider mot en bestämmelse i grundlag (11 kap. 14 § RF).",
+          "När domstolen prövar en lag ska den särskilt beakta att riksdagen är folkets främsta företrädare och att grundlag går före lag (11 kap. 14 § RF). Här är konflikten tydlig, eftersom paragrafen inte har något undantag för straff.",
+          "Den 5 juli var gärningen straffbar. Sami kan därför dömas för den flygningen, om övriga krav för straff är uppfyllda.",
+          "Straffet får inte vara svårare än det som var föreskrivet när gärningen begicks (2 kap. 10 § RF). I juli var det böter. Skärpningen från den 1 september får därför inte användas."
+        ],
+        "slutsats": "Sami får inte dömas för flygningen den 3 mars. För flygningen den 5 juli kan Sami dömas, men bara till böter. Det följer av 2 kap. 10 § RF. Den del av lagen som gäller äldre flygningar får domstolen inte tillämpa enligt 11 kap. 14 § RF. Regeringsformen avgör inte om Sami faktiskt har begått brottet eller hur höga böterna ska bli. Det prövas enligt straffreglerna."
+      }
+    },
+    {
+      "id": "sta-case-2",
+      "rubrik": "Förordningen utan stöd i lag",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
+      "scenariotext": "Regeringen beslutar en förordning. Alla privatpersoner som hyr ut en stuga till turister ska anmäla det till en statlig myndighet och varje månad lämna uppgifter om sina gäster. Ingen lag handlar om sådana uthyrningar, och riksdagen har inte gett regeringen något bemyndigande i ämnet. Lena hyr ut sin stuga. Myndigheten vill besluta att hon ska lämna uppgifterna. Lena invänder att regeringen inte fick besluta reglerna på egen hand. Myndigheten svarar att den måste följa en förordning och att bara domstolar kan pröva sådana invändningar. Inga EU-regler är aktuella.",
+      "facit": {
+        "rattsfraga": "Får myndigheten tillämpa förordningen mot Lena?",
+        "lagrum": [
+          "8 kap. 2 § RF",
+          "8 kap. 3 § RF",
+          "8 kap. 7 § RF",
+          "12 kap. 10 § RF"
+        ],
+        "tillampningspunkter": [
+          "Börja med vad reglerna handlar om. De ger enskilda skyldigheter mot det allmänna. Sådana föreskrifter ska meddelas genom lag (8 kap. 2 § RF, första stycket 2).",
+          "Riksdagen kan bemyndiga regeringen att besluta föreskrifter av det här slaget (8 kap. 3 § RF). Något bemyndigande finns inte, så den vägen är stängd.",
+          "Regeringen får utan bemyndigande besluta föreskrifter om verkställighet av lag (8 kap. 7 § RF, första stycket 1). Här finns ingen lag att verkställa.",
+          "Regeringen får också besluta föreskrifter som inte enligt grundlag ska meddelas av riksdagen (8 kap. 7 § RF, första stycket 2). Skyldigheter för enskilda ska som huvudregel beslutas av riksdagen, så inte heller den punkten passar.",
+          "Myndigheten har fel om vem som får pröva frågan. Ett offentligt organ som finner att en föreskrift strider mot grundlag får inte tillämpa den (12 kap. 10 § RF). Domstolarna har en egen bestämmelse med samma innehåll (11 kap. 14 § RF).",
+          "Den särskilda hänsynen till riksdagen gäller när en lag prövas (12 kap. 10 § RF). Här prövas en förordning från regeringen."
+        ],
+        "slutsats": "Nej. Skyldigheten att lämna uppgifter kräver lag eller ett bemyndigande i lag enligt 8 kap. 2 § RF och 8 kap. 3 § RF, och 8 kap. 7 § RF ger inget eget stöd. Förordningen strider därför mot regeringsformen, och myndigheten får inte tillämpa den enligt 12 kap. 10 § RF. Riksdagen kan i stället besluta reglerna i lag eller ge regeringen ett bemyndigande. Paragrafen upphäver inte förordningen. Den säger bara att föreskriften inte får tillämpas."
+      }
+    },
+    {
+      "id": "sta-case-3",
+      "rubrik": "Talaren på torget",
+      "svarighetsgrad": "avancerad",
+      "uppskattad_tid_min": 20,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
+      "scenariotext": "Riksdagen antar en lag med två förbud. Det första gör det straffbart att på allmän plats muntligen kritisera Sveriges försvarspolitik. Motiveringen är rikets säkerhet. Det andra förbjuder högtalare på torg mellan klockan 22 och 07, oavsett vad som sägs. Nadia ställer sig ensam på ett torg klockan 23 och säger genom en högtalare att försvaret får för mycket pengar. Hon avslöjar inga hemliga uppgifter. Hon åtalas för brott mot båda förbuden. Hennes tal är varken en demonstration eller en sammankomst, och det sprids inte i något medium. Lagen är påhittad för övningen.",
+      "facit": {
+        "rattsfraga": "Är de två förbuden tillåtna begränsningar av Nadias yttrandefrihet, och får domstolen tillämpa dem?",
+        "lagrum": [
+          "2 kap. 1 § RF",
+          "2 kap. 20 § RF",
+          "2 kap. 21 § RF",
+          "2 kap. 23 § RF",
+          "11 kap. 14 § RF"
+        ],
+        "tillampningspunkter": [
+          "Nadia uttrycker en åsikt i tal och är skyddad av yttrandefriheten mot det allmänna (2 kap. 1 § RF). Tryckfrihetsförordningen och yttrandefrihetsgrundlagen blir inte aktuella, eftersom talet inte sprids i något medium.",
+          "Yttrandefriheten får begränsas genom lag (2 kap. 20 § RF). Formkravet är uppfyllt för båda förbuden, men det räcker inte. Även innehållet måste klara kraven i 2 kap. 21 § RF och 2 kap. 23 § RF.",
+          "Det första förbudet hänvisar till rikets säkerhet, som är ett godtaget skäl (2 kap. 23 § RF). Det måste ändå vara nödvändigt för ändamålet och får inte hota den fria åsiktsbildningen (2 kap. 21 § RF). Förbudet träffar all kritik, även sådan som inte avslöjar något hemligt. Det talar starkt för att det går för långt.",
+          "Vikten av vidaste möjliga yttrandefrihet i politiska angelägenheter ska särskilt beaktas (2 kap. 23 § RF, andra stycket). Försvarspolitik är en sådan angelägenhet. En begränsning får inte heller göras enbart på grund av politisk åskådning (2 kap. 21 § RF), och förbudet riktar sig bara mot den som är kritisk.",
+          "Det andra förbudet gäller hur yttranden sprids och tar ingen hänsyn till innehållet. En sådan föreskrift anses inte som en begränsning av yttrandefriheten (2 kap. 23 § RF, tredje stycket).",
+          "Domstolen får inte tillämpa en föreskrift som strider mot grundlag (11 kap. 14 § RF). Eftersom det är en lag ska den särskilt beakta riksdagens ställning, men också att grundlag går före lag."
+        ],
+        "slutsats": "Det första förbudet strider enligt den här bedömningen mot 2 kap. 21 § RF, eftersom det träffar all kritik på ett politiskt område. Domstolen ska då inte tillämpa det enligt 11 kap. 14 § RF. Högtalarförbudet är ingen begränsning av yttrandefriheten enligt 2 kap. 23 § RF och kan tillämpas. Vad som är nödvändigt är en bedömning, inte en mekanisk regel. Ett snävare förbud, till exempel mot att avslöja hemliga försvarsuppgifter, kan därför bedömas på ett annat sätt."
+      }
+    },
+    {
+      "id": "sta-case-4",
+      "rubrik": "Vem är du och vad ska du ha den till?",
+      "svarighetsgrad": "grund",
+      "uppskattad_tid_min": 12,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
+      "scenariotext": "En kommuns miljönämnd har inspekterat en restaurang och skickat inspektionsrapporten till ägaren. Omar vill läsa rapporten och mejlar nämnden, som förvarar en kopia. Handläggaren svarar att Omar först måste uppge sitt fullständiga namn och förklara varför han vill ha den. Hon skriver också att det kostar 200 kronor att läsa rapporten på plats och att han får vänta två månader, eftersom det är så nämnden brukar göra. Inga uppgifter i rapporten omfattas av sekretess, den är lätt att ta fram och det finns inget hinder mot att läsa den på plats.",
+      "facit": {
+        "rattsfraga": "Har Omar rätt att läsa rapporten, och får nämnden ställa de tre villkoren?",
+        "lagrum": [
+          "2 kap. 4 § TF",
+          "2 kap. 10 § TF",
+          "2 kap. 15 § TF",
+          "2 kap. 18 § TF",
+          "2 kap. 19 § TF"
+        ],
+        "tillampningspunkter": [
+          "Rapporten är en framställning i skrift och därmed en handling (2 kap. 3 § TF). Den är allmän om den förvaras hos myndigheten och är inkommen eller upprättad där (2 kap. 4 § TF).",
+          "Nämnden har skrivit rapporten och skickat den till ägaren. När en handling har expedierats anses den upprättad (2 kap. 10 § TF). Den är alltså allmän, och inget i den omfattas av sekretess.",
+          "Nämnden får inte efterforska vem Omar är eller vilket syfte han har i större utsträckning än vad som behövs för att pröva om det finns hinder mot att lämna ut rapporten (2 kap. 18 § TF). Något sådant hinder finns inte, så kravet på svar saknar stöd.",
+          "Den som vill läsa en allmän handling på plats ska få göra det utan avgift (2 kap. 15 § TF). Avgiften på 200 kronor är därför inte tillåten. En kopia får däremot kosta enligt en fastställd avgift (2 kap. 16 § TF).",
+          "Rapporten ska visas genast eller så snart det är möjligt (2 kap. 15 § TF). Den är lätt att ta fram, och en vana hos nämnden är inget skäl att vänta två månader.",
+          "Om nämnden avslår begäran får Omar överklaga beslutet till domstol, och överklagandet ska prövas skyndsamt (2 kap. 19 § TF)."
+        ],
+        "slutsats": "Ja, Omar har rätt att läsa rapporten. Den är en allmän handling enligt 2 kap. 4 § TF och 2 kap. 10 § TF och får lämnas ut. Inget av nämndens tre villkor är tillåtet. Kravet på namn och syfte strider mot 2 kap. 18 § TF, och både avgiften och väntetiden strider mot 2 kap. 15 § TF. Om rapporten hade innehållit uppgifter som kan omfattas av sekretess hade nämnden kunnat behöva ställa vissa frågor. När sekretess gäller framgår inte av tryckfrihetsförordningen, utan av den lag som den hänvisar till."
+      }
+    },
+    {
+      "id": "sta-case-5",
+      "rubrik": "Brevet, utkastet och anteckningen",
+      "svarighetsgrad": "avancerad",
+      "uppskattad_tid_min": 20,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
+      "scenariotext": "Journalisten Eva begär att få se tre handlingar i ett pågående ärende hos en statlig myndighet. Den första är ett brev från ett bolag som kom till myndigheten i går och ännu inte har registrerats. Den andra är ett utkast till beslut. Den tredje är en anteckning som handläggaren har gjort för att föredra ärendet. I den finns handläggarens egna tankar, men också ett mätvärde från ett telefonsamtal som inte finns någon annanstans i ärendet. Utkastet och anteckningen har inte skickats till någon. En månad senare är ärendet slutbehandlat och Eva frågar igen. Inget av de två har tagits om hand för arkivering. Inga uppgifter omfattas av sekretess.",
+      "facit": {
+        "rattsfraga": "Vilka av handlingarna är allmänna medan ärendet pågår, och vad ändras när det är slutbehandlat?",
+        "lagrum": [
+          "2 kap. 4 § TF",
+          "2 kap. 9 § TF",
+          "2 kap. 10 § TF",
+          "2 kap. 12 § TF"
+        ],
+        "tillampningspunkter": [
+          "Alla tre förvaras hos myndigheten. Frågan är därför om de också är inkomna eller upprättade (2 kap. 4 § TF).",
+          "Brevet har kommit in, eftersom det har anlänt till myndigheten (2 kap. 9 § TF). Paragrafen kräver inte att brevet är registrerat. Det är allmänt redan första gången Eva frågar.",
+          "Utkastet till beslut har inte expedierats. Ett sådant utkast är inte allmänt om det inte tas om hand för arkivering (2 kap. 12 § TF, andra stycket). Det gäller både under ärendet och efteråt.",
+          "Anteckningen är inte upprättad medan ärendet pågår, eftersom den varken har expedierats eller hör till ett slutbehandlat ärende (2 kap. 10 § TF). Den är därför inte allmän första gången Eva frågar.",
+          "När ärendet är slutbehandlat är huvudregeln att handlingar i det anses upprättade (2 kap. 10 § TF). En minnesanteckning som har kommit till endast för föredragning eller beredning är undantagen även då (2 kap. 12 § TF, första stycket).",
+          "Undantaget gäller inte den del som har tillfört ärendet en sakuppgift (2 kap. 12 § TF, första stycket). Mätvärdet är en sådan uppgift och finns bara i anteckningen. Handläggarens egna tankar är det inte."
+        ],
+        "slutsats": "Medan ärendet pågår är bara brevet allmänt, enligt 2 kap. 4 § TF och 2 kap. 9 § TF. När ärendet är slutbehandlat blir också den del av anteckningen som innehåller mätvärdet allmän, enligt 2 kap. 10 § TF och 2 kap. 12 § TF. Handläggarens egna tankar och utkastet till beslut är inte allmänna vid något av tillfällena. Var gränsen går mellan sakuppgift och egna överväganden får avgöras i det enskilda fallet."
+      }
+    },
+    {
+      "id": "sta-case-6",
+      "rubrik": "Samtalet från statsrådet",
+      "svarighetsgrad": "medel",
+      "uppskattad_tid_min": 15,
+      "granskning": {"granskad": false, "av": "", "datum": ""},
+      "scenariotext": "Karim söker tillstånd hos en statlig myndighet för att öppna en verksamhet. Han uppfyller alla krav i lagen. Karim har tidigare kritiserat ett statsråd i en debatt. Statsrådet ringer handläggaren och säger att regeringen har bestämt att Karim ska få avslag. Handläggaren tvekar. Hennes chef säger att myndigheten lyder under regeringen och därför måste göra som regeringen vill. Kritiken i debatten har ingen betydelse för kraven i lagen, och ingen regel låter regeringen avgöra ärendet.",
+      "facit": {
+        "rattsfraga": "Får regeringen bestämma att Karim ska få avslag, och hur ska myndigheten hantera samtalet?",
+        "lagrum": [
+          "12 kap. 2 § RF",
+          "12 kap. 1 § RF",
+          "1 kap. 9 § RF"
+        ],
+        "tillampningspunkter": [
+          "Chefen har rätt i att statliga förvaltningsmyndigheter lyder under regeringen (12 kap. 1 § RF). Frågan är om det räcker för att styra ett enskilt beslut.",
+          "Ingen myndighet får bestämma hur en förvaltningsmyndighet i ett särskilt fall ska besluta i ett ärende som rör myndighetsutövning mot en enskild eller tillämpningen av lag (12 kap. 2 § RF). Även regeringen räknas som myndighet här. Ordvalet syns i 8 kap. 1 § RF, som talar om andra myndigheter än regeringen.",
+          "Karims ansökan är ett särskilt fall. Ett tillståndsbeslut avgör vad en enskild får göra och bygger på kraven i en lag. Förbudet gäller därför.",
+          "Handläggaren ska bortse från samtalet och pröva ansökan mot lagens krav. Karim uppfyller dem alla.",
+          "Förvaltningsmyndigheter ska beakta allas likhet inför lagen och vara sakliga och opartiska (1 kap. 9 § RF). Kritiken i debatten har inget med kraven att göra. Ett avslag av det skälet skulle strida även mot den regeln."
+        ],
+        "slutsats": "Nej. Myndigheten lyder under regeringen enligt 12 kap. 1 § RF, men regeringen får inte bestämma utgången i ett särskilt fall enligt 12 kap. 2 § RF. Myndigheten ska själv pröva ansökan efter lagens krav, sakligt och opartiskt enligt 1 kap. 9 § RF. Regeringen kan i stället styra med generella föreskrifter, inom de gränser som 8 kap. sätter. Paragraferna säger inte vilka följder samtalet får för statsrådet."
+      }
+    }
+  ],
+  "flervalsfragor": [
+    {
+      "id": "sta-mc-1",
+      "fraga": "Vilka är Sveriges grundlagar?",
+      "alternativ": [
+        {
+          "text": "Regeringsformen, successionsordningen, tryckfrihetsförordningen och yttrandefrihetsgrundlagen",
+          "korrekt": true,
+          "forklaring": "De fyra räknas upp i paragrafen.",
+          "lagrum": "1 kap. 3 § RF"
+        },
+        {
+          "text": "Regeringsformen, riksdagsordningen, tryckfrihetsförordningen och yttrandefrihetsgrundlagen",
+          "korrekt": false,
+          "forklaring": "Riksdagsordningen finns inte med i uppräkningen. Den fjärde grundlagen är successionsordningen.",
+          "lagrum": "1 kap. 3 § RF"
+        },
+        {
+          "text": "Bara regeringsformen",
+          "korrekt": false,
+          "forklaring": "Regeringsformen är en av fyra grundlagar.",
+          "lagrum": "1 kap. 3 § RF"
+        },
+        {
+          "text": "Regeringsformen, brottsbalken och förvaltningslagen",
+          "korrekt": false,
+          "forklaring": "Brottsbalken och förvaltningslagen är vanliga lagar.",
+          "lagrum": "1 kap. 3 § RF"
+        }
+      ]
+    },
+    {
+      "id": "sta-mc-2",
+      "fraga": "Vem beslutar lagar och vem beslutar förordningar?",
+      "alternativ": [
+        {
+          "text": "Regeringen beslutar lagar och riksdagen beslutar förordningar",
+          "korrekt": false,
+          "forklaring": "Det är tvärtom.",
+          "lagrum": "8 kap. 1 § RF"
+        },
+        {
+          "text": "Riksdagen beslutar båda",
+          "korrekt": false,
+          "forklaring": "Förordningar är regeringens föreskrifter.",
+          "lagrum": "8 kap. 1 § RF"
+        },
+        {
+          "text": "Riksdagen beslutar lagar och regeringen beslutar förordningar",
+          "korrekt": true,
+          "forklaring": "Andra myndigheter och kommuner kan besluta föreskrifter efter bemyndigande.",
+          "lagrum": "8 kap. 1 § RF"
+        },
+        {
+          "text": "Domstolarna beslutar förordningar när en lag är oklar",
+          "korrekt": false,
+          "forklaring": "Domstolar tillämpar föreskrifter. De finns inte med bland dem som beslutar sådana här.",
+          "lagrum": "8 kap. 1 § RF"
+        }
+      ]
+    },
+    {
+      "id": "sta-mc-3",
+      "fraga": "Riksdagen vill bemyndiga regeringen att besluta föreskrifter om enskildas skyldigheter mot det allmänna. Vilket ämne får bemyndigandet inte omfatta?",
+      "alternativ": [
+        {
+          "text": "Böter för den som bryter mot föreskriften",
+          "korrekt": false,
+          "forklaring": "Böter är den rättsverkan av brott som regeringen får föreskriva efter bemyndigande.",
+          "lagrum": "8 kap. 3 § RF"
+        },
+        {
+          "text": "Skatt, utom tull på införsel av varor",
+          "korrekt": true,
+          "forklaring": "Skatt är ett av de ämnen som riksdagen inte får lämna över.",
+          "lagrum": "8 kap. 3 § RF"
+        },
+        {
+          "text": "Tull på införsel av varor",
+          "korrekt": false,
+          "forklaring": "Tull på införsel är ett uttryckligt undantag från förbudet mot att lämna över skatt.",
+          "lagrum": "8 kap. 3 § RF"
+        },
+        {
+          "text": "Skyldighet att anmäla en verksamhet",
+          "korrekt": false,
+          "forklaring": "Det är en skyldighet för enskilda och får omfattas av ett bemyndigande.",
+          "lagrum": "8 kap. 2 § RF"
+        }
+      ]
+    },
+    {
+      "id": "sta-mc-4",
+      "fraga": "Riksdagen vill begränsa religionsfriheten med stöd av samma paragraf som används för yttrandefriheten. Går det?",
+      "alternativ": [
+        {
+          "text": "Ja, om lagen antas med enkel majoritet",
+          "korrekt": false,
+          "forklaring": "Religionsfriheten är inte en av de friheter som paragrafen låter riksdagen begränsa.",
+          "lagrum": "2 kap. 20 § RF"
+        },
+        {
+          "text": "Ja, om regeringen beslutar en förordning",
+          "korrekt": false,
+          "forklaring": "Religionsfriheten finns inte med i uppräkningen, och en förordning ger inte mer utrymme än en lag.",
+          "lagrum": "2 kap. 20 § RF"
+        },
+        {
+          "text": "Ja, eftersom den inte är skyddad i regeringsformen",
+          "korrekt": false,
+          "forklaring": "Religionsfriheten är skyddad mot det allmänna.",
+          "lagrum": "2 kap. 1 § RF"
+        },
+        {
+          "text": "Nej, religionsfriheten finns inte med i uppräkningen av friheter som får begränsas genom lag",
+          "korrekt": true,
+          "forklaring": "Uppräkningen omfattar punkterna 1 till 5 i 2 kap. 1 § RF. Religionsfriheten är punkt 6.",
+          "lagrum": "2 kap. 20 § RF"
+        }
+      ]
+    },
+    {
+      "id": "sta-mc-5",
+      "fraga": "Riksdagen höjer en statlig avgift. Den som blev skyldig att betala före höjningen krävs på det högre beloppet. Inget förslag eller meddelande om höjningen hade lämnats då, och det råder varken krig eller kris. Vad gäller?",
+      "alternativ": [
+        {
+          "text": "Avgiften får inte tas ut med mer än vad som följde av reglerna när skyldigheten uppstod",
+          "korrekt": true,
+          "forklaring": "Det avgörande är vad som gällde när den omständighet inträffade som utlöste avgiften.",
+          "lagrum": "2 kap. 10 § RF"
+        },
+        {
+          "text": "Höjningen får tas ut, eftersom förbudet bara gäller straff",
+          "korrekt": false,
+          "forklaring": "Paragrafens andra stycke gäller skatt och statliga avgifter.",
+          "lagrum": "2 kap. 10 § RF"
+        },
+        {
+          "text": "Höjningen får tas ut om riksdagen anser att staten behöver pengarna",
+          "korrekt": false,
+          "forklaring": "Särskilda skäl räcker inte ensamt. Ett förslag eller ett meddelande om det måste ha lämnats till riksdagen i förväg.",
+          "lagrum": "2 kap. 10 § RF"
+        },
+        {
+          "text": "Ingen avgift alls får tas ut",
+          "korrekt": false,
+          "forklaring": "Den avgift som följde av de äldre reglerna får fortfarande tas ut.",
+          "lagrum": "2 kap. 10 § RF"
+        }
+      ]
+    },
+    {
+      "id": "sta-mc-6",
+      "fraga": "När anses ett vanligt brev ha kommit in till en myndighet?",
+      "alternativ": [
+        {
+          "text": "När det har registrerats i diariet",
+          "korrekt": false,
+          "forklaring": "Registreringen avgör inte om handlingen har kommit in.",
+          "lagrum": "2 kap. 9 § TF"
+        },
+        {
+          "text": "När det har anlänt till myndigheten eller kommit behörig befattningshavare till handa",
+          "korrekt": true,
+          "forklaring": "Något krav på registrering finns inte i paragrafen.",
+          "lagrum": "2 kap. 9 § TF"
+        },
+        {
+          "text": "När ärendet är slutbehandlat",
+          "korrekt": false,
+          "forklaring": "Slutbehandlingen har betydelse för när myndighetens egna handlingar anses upprättade.",
+          "lagrum": "2 kap. 10 § TF"
+        },
+        {
+          "text": "När handläggaren har läst det",
+          "korrekt": false,
+          "forklaring": "Det räcker att brevet har anlänt till myndigheten.",
+          "lagrum": "2 kap. 9 § TF"
+        }
+      ]
+    },
+    {
+      "id": "sta-mc-7",
+      "fraga": "En kommunal nämnd avslår en begäran att få ta del av en allmän handling. Var kan beslutet överklagas?",
+      "alternativ": [
+        {
+          "text": "Hos regeringen",
+          "korrekt": false,
+          "forklaring": "Regeringen prövar överklaganden av beslut som ett statsråd har fattat.",
+          "lagrum": "2 kap. 19 § TF"
+        },
+        {
+          "text": "Hos riksdagen",
+          "korrekt": false,
+          "forklaring": "Riksdagen prövar inte sådana överklaganden.",
+          "lagrum": "2 kap. 19 § TF"
+        },
+        {
+          "text": "Hos domstol",
+          "korrekt": true,
+          "forklaring": "Beslut av andra myndigheter än riksdagen och regeringen överklagas till domstol. Beslut av ett statsråd överklagas till regeringen.",
+          "lagrum": "2 kap. 19 § TF"
+        },
+        {
+          "text": "Ingenstans, ett sådant beslut är slutligt",
+          "korrekt": false,
+          "forklaring": "Den som har fått avslag får överklaga, och överklagandet ska prövas skyndsamt.",
+          "lagrum": "2 kap. 19 § TF"
+        }
+      ]
+    },
+    {
+      "id": "sta-mc-8",
+      "fraga": "En tidning har skrivit om brister på en myndighet. Chefen vill ta reda på vem som lämnade uppgifterna. Inget brott är aktuellt. Vad gäller?",
+      "alternativ": [
+        {
+          "text": "Chefen får fråga, men ingen är skyldig att svara",
+          "korrekt": false,
+          "forklaring": "Själva efterforskningen är förbjuden, oavsett om någon svarar.",
+          "lagrum": "3 kap. 5 § TF"
+        },
+        {
+          "text": "Chefen får efterforska om uppgifterna skadar myndighetens rykte",
+          "korrekt": false,
+          "forklaring": "Skadat rykte är inget undantag från förbudet.",
+          "lagrum": "3 kap. 5 § TF"
+        },
+        {
+          "text": "Friheten att lämna uppgifter gäller bara journalister",
+          "korrekt": false,
+          "forklaring": "Meddelarfriheten gäller var och en.",
+          "lagrum": "1 kap. 7 § TF"
+        },
+        {
+          "text": "Myndigheten får inte efterforska vem som är meddelare",
+          "korrekt": true,
+          "forklaring": "Förbudet gäller myndigheter och andra allmänna organ. Undantaget för åtal och andra ingripanden passar inte här.",
+          "lagrum": "3 kap. 5 § TF"
+        }
+      ]
+    }
+  ],
+  "lagrumsjakt": [
+    {
+      "id": "sta-lj-1",
+      "situation": "En domstol kommer fram till att en bestämmelse i en förordning strider mot en lag. Domstolen undrar om den ändå måste använda bestämmelsen.",
+      "facit_lagrum": [
+        "11 kap. 14 § RF"
+      ],
+      "ledtrad": "Lagprövning i domstol. Andra offentliga organ har en egen bestämmelse i ett senare kapitel."
+    },
+    {
+      "id": "sta-lj-2",
+      "situation": "Tolv riksdagsledamöter vill att ett lagförslag som begränsar demonstrationsfriheten ska vila i minst tolv månader innan riksdagen antar det.",
+      "facit_lagrum": [
+        "2 kap. 22 § RF"
+      ],
+      "ledtrad": "Den särskilda beslutsordningen för lagar som begränsar fri- och rättigheter."
+    },
+    {
+      "id": "sta-lj-3",
+      "situation": "En kommun kräver att få läsa och godkänna en föreningstidning innan den trycks.",
+      "facit_lagrum": [
+        "1 kap. 8 § TF"
+      ],
+      "ledtrad": "Förbudet mot censur i tryckfrihetsförordningens första kapitel."
+    },
+    {
+      "id": "sta-lj-4",
+      "situation": "Ida vill läsa en allmän handling som förvaras hos en kommunal nämnd. Hon undrar vilken myndighet som ska ta emot och pröva hennes begäran.",
+      "facit_lagrum": [
+        "2 kap. 17 § TF"
+      ],
+      "ledtrad": "Regeln om var begäran görs och vem som prövar den."
+    }
+  ]
+}

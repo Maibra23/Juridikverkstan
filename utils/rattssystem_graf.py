@@ -121,7 +121,7 @@ def bygg_taxonomigraf(inkludera_referens: bool = True) -> Taxonomigraf:
 
     Med ``inkludera_referens=False`` byggs en ren kurskarta: referenslagarna
     utelämnas, och grenar vars hela underträd saknar registerlag städas bort så att
-    inga tomma översiktsboxar (statsrätt, skatterätt, EU-rätt ...) blir kvar.
+    inga tomma översiktsboxar (skatterätt, socialrätt, EU-rätt ...) blir kvar.
     """
     register = lagrum_register()
     noder: list[TaxNod] = [

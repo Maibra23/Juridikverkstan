@@ -61,6 +61,8 @@ class Lag:
     aliaser: tuple[str, ...] = ()
     # Paragrafer med bokstav som finns i lagen, "6:2a" eller "5a".
     bokstavsparagrafer: frozenset[str] = frozenset()
+    # Kapitel vars ankare hos lagen.nu saknar kapitlet: "#P9", inte "#K1P9".
+    kapitel_utan_ankare: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -198,6 +200,13 @@ def _validera_ra_lag(rad: dict) -> Lag:
                 f"Ogiltig bokstavsparagraf i {rad['forkortning']}: {nyckel!r}"
             )
 
+    kapitel_utan_ankare = rad.get("kapitel_utan_ankare", [])
+    for kapitel in kapitel_utan_ankare:
+        if not re.fullmatch(r"\d+", kapitel):
+            raise ValueError(
+                f"Ogiltigt kapitel utan ankare i {rad['forkortning']}: {kapitel!r}"
+            )
+
     ra_aliaser = rad.get("aliaser", [])
     if not isinstance(ra_aliaser, list):
         raise ValueError(
@@ -218,6 +227,7 @@ def _validera_ra_lag(rad: dict) -> Lag:
         lagavsnitt=tuple(avsnitt),
         aliaser=tuple(ra_aliaser),
         bokstavsparagrafer=frozenset(bokstavsparagrafer),
+        kapitel_utan_ankare=frozenset(kapitel_utan_ankare),
     )
 
 
@@ -400,9 +410,9 @@ def lagen_nu_url(ref: Lagrumsref | str) -> str | None:
     if lag is None:
         return None
 
-    if lag.kapitelindelad:
-        if parsad.kapitel is None:
-            return lag.lagen_nu_bas_url
+    if lag.kapitelindelad and parsad.kapitel is None:
+        return lag.lagen_nu_bas_url
+    if lag.kapitelindelad and parsad.kapitel not in lag.kapitel_utan_ankare:
         return f"{lag.lagen_nu_bas_url}#K{parsad.kapitel}P{parsad.nummer}"
     return f"{lag.lagen_nu_bas_url}#P{parsad.nummer}"
 

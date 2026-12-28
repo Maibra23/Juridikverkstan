@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROT / "scripts"))
 import hamta_lagtext as hamtare  # noqa: E402
 
 from utils.lagtext_extrahering import (  # noqa: E402
+    andrade_paragrafen,
     las_andringar,
     las_lagen_nu,
     las_riksdagen,
@@ -66,6 +67,13 @@ def test_avstavning_lagas_men_inte_forkortade_sammansattningar():
     html = _ln("5", "<p>ränte- eller miss- förhållande, vil- ken post- och</p>")
     version = las_lagen_nu(html, kapitelindelad=False, idag=IDAG)
     assert version.gallande == {"5": "ränte- eller missförhållande, vilken post- och"}
+
+
+def test_paragrafer_fore_forsta_kapitelrubriken_hor_till_kapitel_ett():
+    """Grundlagarnas första kapitel har ingen kapitelrubrik hos lagen.nu."""
+    html = "<p>1 kap.</p>" + _ln("1", "<p>Ett.</p>") + _kap(2) + _ln("1", "<p>Två.</p>")
+    version = las_lagen_nu(html, kapitelindelad=True, idag=IDAG)
+    assert version.gallande == {"1:1": "Ett.", "2:1": "Två."}
 
 
 def test_lopande_numrering_far_inget_kapitel():
@@ -291,6 +299,40 @@ LAG_HEL = LAG | {
     "namn": "Testlag",
     "lagavsnitt": [{"paragraf_fran": 1, "paragraf_till": 4}],
 }
+
+
+# Registertexterna följer lagen.nu:s ändringsregister, nedkortade.
+RF_2010 = (
+    "upph. 2, 3, 8, 9, 10, 11 kap., 12 kap. 8 §; nuvarande 12, 13 kap. betecknas "
+    "13, 15 kap.; ändr. 1 kap. 2, 4, 5, 7, 9 §§; nya 1 kap. 10 §, "
+    "nya kap. 2, 3, 8, 9, 10, 11, 12, 14"
+)
+TF_2018 = (
+    "nuvarande 2 kap. 4 § betecknas 2 kap. 8 §, nuvarande 2 kap. 6, 7 §§ betecknas "
+    "2 kap. 9, 10 §§; ändr. 2 kap. 1, 2, 3, 5 §§, 3 kap. 1, 2, 3 §§"
+)
+
+
+@pytest.mark.parametrize(
+    ("omfattning", "nyckel", "svar"),
+    [
+        (RF_2010, "1:9", True),
+        # Kapitlet är nytt: gamla 2 kap. 10 § handlade om något annat.
+        (RF_2010, "2:10", False),
+        (RF_2010, "1:10", False),
+        (RF_2010, "13:1", False),
+        (TF_2018, "2:3", True),
+        (TF_2018, "2:9", False),
+        ("nuvarande 4 a § betecknas 4 b §; ändr. 4 a, 5 §§", "5", True),
+        ("nuvarande 4 a § betecknas 4 b §; ändr. 4 b §", "4b", False),
+        ("ändr. 3, 7 §§; ny 8 §", "7", True),
+        ("ändr. 3, 7 §§; ny 8 §", "8", False),
+    ],
+)
+def test_bara_en_andrad_paragraf_har_en_tidigare_lydelse(
+    omfattning: str, nyckel: str, svar: bool
+):
+    assert andrade_paragrafen(omfattning, nyckel) is svar
 
 
 def test_riksdagen_tar_vid_nar_lagen_nu_inte_svarar(lagmapp, monkeypatch):

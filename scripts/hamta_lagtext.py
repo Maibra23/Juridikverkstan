@@ -67,6 +67,7 @@ sys.path.insert(0, str(ROT))
 
 from utils.lagtext_extrahering import (  # noqa: E402
     Lagversion,
+    andrade_paragrafen,
     dela_nyckel,
     las_andringar,
     las_lagen_nu,
@@ -242,6 +243,8 @@ def tidigare_lydelser(
         andrad = senast_andrad_genom(text)
         post = register.get(andrad) if andrad else None
         if andrad is None or post is None or post.i_kraft is None:
+            continue
+        if not andrade_paragrafen(post.omfattning, nyckel):
             continue
         aldre = [v for v in versioner if sfs_ordning(v) < sfs_ordning(andrad)]
         dagen_fore = date.fromisoformat(post.i_kraft) - timedelta(days=1)

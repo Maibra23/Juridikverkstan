@@ -20,7 +20,7 @@ därefter öppnas facit. En handledare driven av språkmodell kommenterar det du
 faktiskt skrev, i stället för att lösa uppgiften åt dig.
 
 Det som skiljer appen från en vanlig chattbot är grundningen. Varje lagrum som
-nämns, ditt eget såväl som handledarens, valideras mot ett register med 22
+nämns, ditt eget såväl som handledarens, valideras mot ett register med 24
 lagar innan det visas. Ett lagrum som inte kan verifieras blir en synlig
 varning, inte en tystad felaktighet. Registret är i sin tur kontrollerat mot
 lagarnas egen kapitelindelning hämtad från Riksdagens öppna data, så att ett
@@ -35,12 +35,12 @@ Innehållet i siffror:
 
 | Innehåll | Antal |
 |---|---|
-| Övningsmoduler | 13 |
-| Lagar i registret | 22 |
-| Rättsfall med facit | 41 |
-| Flervalsfrågor | 94 |
-| Uppgifter i lagrumsjakten | 47 |
-| Nyckelbegrepp | 63 |
+| Övningsmoduler | 14 |
+| Lagar i registret | 24 |
+| Rättsfall med facit | 47 |
+| Flervalsfrågor | 102 |
+| Uppgifter i lagrumsjakten | 51 |
+| Nyckelbegrepp | 69 |
 | Delområden i Rättskartan | 30 |
 
 **Teknik.** Python och [Streamlit](https://streamlit.io) för hela gränssnittet.
@@ -102,7 +102,7 @@ streamlit run streamlit_app.py
 
 Appen öppnas på `http://localhost:8501`. Ingen inloggning behövs.
 
-**Utan nyckel** fungerar tretton övningsmoduler, alla flervalsfrågor, hela
+**Utan nyckel** fungerar fjorton övningsmoduler, alla flervalsfrågor, hela
 lagrumsjakten, facit, Rättskartan, Kunskapskartan och exporten. Det enda som
 kräver nyckel är de genererade förklaringarna och de nya rättsfallen i
 Kunskapsutmaningen.
@@ -162,7 +162,7 @@ Vill du bidra med kod:
 3. Kör hela kvalitetsgrinden lokalt innan du öppnar en *pull request*:
 
 ```bash
-python -m pytest -q                              # 1959 godkända, 136 överhoppade
+python -m pytest -q                              # 2006 godkända, 148 överhoppade
 python -m ruff check .                           # lint
 python -m mypy --ignore-missing-imports utils    # typkontroll
 node --test tests/js/                            # grafens skiktlogik

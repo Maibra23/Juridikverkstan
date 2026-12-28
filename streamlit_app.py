@@ -42,6 +42,7 @@ SIDOR = [
     st.Page("sidor/0_Hem.py", title="Hem", default=True),
     st.Page("sidor/1_Juridisk_metod.py", title="Juridisk metod"),
     st.Page("sidor/16_Rattskartan.py", title="Rättskartan"),
+    st.Page("sidor/18_Statsratt.py", title="Statsrätt"),
     st.Page("sidor/17_Forvaltningsratt.py", title="Förvaltningsrätt"),
     st.Page("sidor/12_Personratt.py", title="Personrätt"),
     st.Page("sidor/13_Allman_formogenhetsratt.py", title="Allmän förmögenhetsrätt"),
@@ -71,7 +72,7 @@ st.session_state["_jok_aktiv_sida"] = aktiv_sida.title
 registrera_besok(st.session_state, aktiv_sida.title)
 render_sidebar()
 # Registret ritas före sidan men ligger efter den i dokumentet. Då syns flikarna
-# direkt, och tangentbordet når sidans innehåll före de tretton genvägarna.
+# direkt, och tangentbordet når sidans innehåll före de fjorton genvägarna.
 sidplats = st.container()
 with st.container():
     rendera_register(aktiv_sida.title)
