@@ -13,6 +13,7 @@ Det gör den testbar mot sparade fixturer i stället för mot lagen.nu.
 from __future__ import annotations
 
 import re
+from datetime import date
 from html import unescape
 
 # Rubriker och paragrafankare plockas i dokumentordning ur samma svep, så att
@@ -33,6 +34,65 @@ _KAPITELRUBRIK = re.compile(r"^(?P<nummer>\d+)\s*kap\.\s*(?P<rubrik>.*)$")
 _ANKARE = re.compile(r"^(?:K(?P<kapitel>\d+))?P(?P<paragraf>\d+)$")
 
 _TAGG = re.compile(r"<[^>]+>")
+
+
+# När en lag trycks om lägger Riksdagen hela den kommande lydelsen efter den
+# gällande, i samma dokument. Skarven är märkt med dagen då den tar över.
+_OMTRYCK = re.compile(r"/Omtryck träder i kraft\s*I:(?P<nar>[^/<\n]*)/?")
+
+# Rubriker och hela kapitel har egna märkningar, precis som paragrafer. Datumet
+# kan saknas ("den dag som regeringen bestämmer"), och då gäller ändringen inte
+# än. Riksdagen skriver ibland "Kaptlet", och snedstrecket sist kan saknas.
+_MARKNING = re.compile(
+    r"/(?P<vad>Rubriken|Kap\w+) (?P<hur>träder i kraft|upphör att gälla)\s*"
+    r"[IU]:(?P<nar>[^/<\n]*)/?"
+)
+_NASTA_RUBRIK = re.compile(r"<h(?P<niva>[34])[^>]*>.*?</h(?P=niva)>", re.DOTALL)
+_DATUM = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def _har_passerat(nar: str, idag: date) -> bool:
+    datum = _DATUM.search(nar)
+    return datum is not None and date.fromisoformat(datum.group()) <= idag
+
+
+def gallande_dokument(html: str, idag: date) -> str:
+    """Riksdagens dokument med bara den version av lagen som gäller i dag.
+
+    Utan det här steget läses varje kapitel i en omtryckt grundlag två
+    gånger, och en rubrik eller ett kapitel som inte har trätt i kraft ser ut
+    som gällande.
+    """
+    start = 0
+    slut = len(html)
+    for skarv in _OMTRYCK.finditer(html):
+        if not _har_passerat(skarv.group("nar"), idag):
+            slut = skarv.start()
+            break
+        start = skarv.end()
+    html = html[start:slut]
+
+    delar: list[str] = []
+    last = 0
+    for markning in _MARKNING.finditer(html):
+        if markning.start() < last:
+            continue
+        delar.append(html[last : markning.start()])
+        last = markning.end()
+        passerat = _har_passerat(markning.group("nar"), idag)
+        if passerat == markning.group("hur").startswith("träder"):
+            continue
+        rubrik = _NASTA_RUBRIK.search(html, last)
+        if rubrik is None:
+            continue
+        delar.append(html[last : rubrik.start()])
+        last = rubrik.end()
+        if markning.group("vad") != "Rubriken":
+            # Kapitlet räcker till nästa kapitelrubrik.
+            nasta = html.find("<h3", last)
+            last = nasta if nasta != -1 else len(html)
+    delar.append(html[last:])
+    return "".join(delar)
 
 
 def rensa_html(html: str) -> str:

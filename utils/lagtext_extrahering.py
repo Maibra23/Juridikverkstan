@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from html import unescape
 
-from utils.lagstruktur_extrahering import paragrafnyckel
+from utils.lagstruktur_extrahering import gallande_dokument, paragrafnyckel
 
 
 @dataclass
@@ -133,13 +133,17 @@ def las_lagen_nu(html: str, *, kapitelindelad: bool, idag: date) -> Lagversion:
 
     Bara ``<section class="paragraf">`` läses. Kommentarer, rättsfall och
     förarbeten ligger utanför dem och kan därför aldrig följa med.
+
+    Grundlagarnas första kapitel har ingen kapitelrubrik hos lagen.nu, bara ett
+    stycke med texten "1 kap.". Paragraferna före den första rubriken i en
+    kapitelindelad lag hör därför till 1 kap.
     """
     # Under ändringsregistret står övergångsbestämmelser, inte lagens paragrafer.
     lag = html.split('<section class="andringar"', 1)[0]
     tom = _ANDRAD_TOM.search(html)
     version = Lagversion(andrad_tom=tom.group(1) if tom else None)
 
-    kapitel: str | None = None
+    kapitel = "1"
     for traff in _LAGEN_NU.finditer(lag):
         if traff.group("kapitel"):
             kapitel = traff.group("kapitel")
@@ -149,7 +153,7 @@ def las_lagen_nu(html: str, *, kapitelindelad: bool, idag: date) -> Lagversion:
         if nummer is None or kropp is None:
             continue
         nr = re.sub(r"\s", "", nummer.group("nr"))
-        nyckel = f"{kapitel}:{nr}" if kapitelindelad and kapitel else nr
+        nyckel = f"{kapitel}:{nr}" if kapitelindelad else nr
         text = _UPPHAVD_GRANNE.sub("", _lagen_nu_text(kropp.group("kropp")))
         if not _UPPHAVD.match(text):
             _placera(version, nyckel, text, idag)
@@ -222,6 +226,7 @@ def las_riksdagen(
 ) -> Lagversion:
     """Paragraferna ur Riksdagens HTML-fält."""
     version = Lagversion(andrad_tom=andrad_tom)
+    html = gallande_dokument(html, idag)
     traffar = list(_RIKSDAGEN.finditer(html))
     for i, traff in enumerate(traffar):
         nyckel = paragrafnyckel(traff.group("id"), kapitelindelad=kapitelindelad)
@@ -313,3 +318,30 @@ def omfattar(omfattning: str, nyckel: str) -> bool:
         if traff:
             return True
     return False
+
+
+_ANDRADE = re.compile(r"ändr\.(?P<del>[^;]*)")
+_BETECKNAS = re.compile(r"betecknas(?P<del>.*?)(?=,?\s*nuvarande\b|;|\Z)", re.DOTALL)
+
+
+def andrade_paragrafen(omfattning: str, nyckel: str) -> bool:
+    """Sant om ändringen gav paragrafen ny lydelse under samma nummer.
+
+    En ny paragraf har ingen äldre lydelse. En paragraf som "betecknas" om får
+    ett nummer som tidigare hörde till en annan regel, som när 2 kap.
+    regeringsformen skrevs om 2011. Då vore den gamla texten under numret inte
+    en tidigare lydelse utan en annan bestämmelse.
+    """
+    kapitel = nyckel.rpartition(":")[0]
+    for traff in _BETECKNAS.finditer(omfattning):
+        mal = traff.group("del")
+        if "§" in mal:
+            if omfattar(mal, nyckel):
+                return False
+        elif kapitel and kapitel in re.findall(r"\d+", mal):
+            # Hela kapitlet fick nytt nummer: "betecknas 13, 15 kap."
+            return False
+    return any(
+        omfattar(traff.group("del").split("rubr.", 1)[0], nyckel)
+        for traff in _ANDRADE.finditer(omfattning)
+    )

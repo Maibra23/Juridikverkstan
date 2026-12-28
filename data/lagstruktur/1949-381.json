@@ -4,7 +4,7 @@
  "sfs": "1949:381",
  "kalla": "https://data.riksdagen.se/dokument/sfs-1949-381.json",
  "kallnamn": "Riksdagens öppna data",
- "hamtad": "2026-07-31",
+ "hamtad": "2026-12-27",
  "licens": "Författningstext, undantagen upphovsrätt enligt 9 § upphovsrättslagen. Hämtad från Riksdagens öppna data. Källa: Sveriges riksdag.",
  "kapitelindelad": true,
  "kapitel": [
@@ -361,20 +361,6 @@
     "17:4",
     "17:5",
     "17:6"
-   ]
-  },
-  {
-   "nummer": "18",
-   "rubrik": "Ställföreträdarregistret",
-   "paragrafer": [
-    "18:1",
-    "18:2",
-    "18:3",
-    "18:4",
-    "18:5",
-    "18:6",
-    "18:7",
-    "18:8"
    ]
   },
   {
@@ -1210,62 +1196,6 @@
    ]
   },
   {
-   "rubrik": "Ett ställföreträdarregister",
-   "kapitel": "18",
-   "paragrafer": [
-    "18:1"
-   ]
-  },
-  {
-   "rubrik": "Förhållandet till annan reglering",
-   "kapitel": "18",
-   "paragrafer": [
-    "18:2"
-   ]
-  },
-  {
-   "rubrik": "Personuppgiftsansvar",
-   "kapitel": "18",
-   "paragrafer": [
-    "18:3"
-   ]
-  },
-  {
-   "rubrik": "Ändamålet med behandlingen av personuppgifter",
-   "kapitel": "18",
-   "paragrafer": [
-    "18:4"
-   ]
-  },
-  {
-   "rubrik": "Känsliga personuppgifter",
-   "kapitel": "18",
-   "paragrafer": [
-    "18:5"
-   ]
-  },
-  {
-   "rubrik": "Sökbegränsningar",
-   "kapitel": "18",
-   "paragrafer": [
-    "18:6"
-   ]
-  },
-  {
-   "rubrik": "Elektroniskt utlämnande av personuppgifter",
-   "kapitel": "18",
-   "paragrafer": [
-    "18:7"
-   ]
-  },
-  {
-   "rubrik": "Upplysning om föreskrifter",
-   "kapitel": "18",
-   "paragrafer": [
-    "18:8"
-   ]
-  },
-  {
    "rubrik": "Om överförmyndare och överförmyndarnämnd",
    "kapitel": "19",
    "paragrafer": [
@@ -1331,13 +1261,6 @@
    "paragrafer": [
     "19:18",
     "19:19",
-    "19:20"
-   ]
-  },
-  {
-   "rubrik": "Ansvariga länsstyrelser",
-   "kapitel": "19",
-   "paragrafer": [
     "19:20"
    ]
   },
